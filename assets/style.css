@@ -231,3 +231,5 @@ dialog .close { float: right; width: 44px; height: 44px; font-size: 24px; backgr
 .chip.tagchip.on .ring.gender { border-color: var(--gender) }
 .badge.tag.gender { color: var(--gender); border-color: currentColor }
 .tagmark .ring { width: 9px; height: 9px; margin-right: 3px }
+
+.leader { stroke: var(--muted); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .7; pointer-events: none }

@@ -148,11 +148,36 @@
     gPins.selectAll("circle.pin").attr("r", (d) => pinR(d) / k);
     gPins.selectAll("circle.pulse").attr("r", (d) => pinR(d) / k);
     gPins.selectAll("circle.tagring").attr("r", (d) => (pinR(d) + 3.5) / k);
-  });
+  }).on("end", () => spreadPins());
   svg.call(zoom).on("dblclick.zoom", null);
   $("zoom-in").onclick = () => svg.transition().duration(250).call(zoom.scaleBy, 1.6);
   $("zoom-out").onclick = () => svg.transition().duration(250).call(zoom.scaleBy, 1 / 1.6);
   $("zoom-reset").onclick = () => svg.transition().duration(350).call(zoom.transform, d3.zoomIdentity);
+
+  // Pins that would overlap at the current zoom are nudged apart (anchored to their true
+  // location); a thin leader line joins a moved pin to its real position.
+  let pos = new Map();
+  const PX = (d) => (pos.get(d.id) || projection(d.coords))[0];
+  const PY = (d) => (pos.get(d.id) || projection(d.coords))[1];
+  function spreadPins() {
+    const data = ENTRIES.filter(visible);
+    const nodes = data.map((d) => { const [ax, ay] = projection(d.coords); return { d, ax, ay, x: ax, y: ay }; });
+    const sim = d3.forceSimulation(nodes)
+      .force("x", d3.forceX((n) => n.ax).strength(0.35))
+      .force("y", d3.forceY((n) => n.ay).strength(0.35))
+      .force("collide", d3.forceCollide((n) => (pinR(n.d) + 4.5) / k).iterations(3))
+      .stop();
+    for (let i = 0; i < 160; i++) sim.tick();
+    pos = new Map(nodes.map((n) => [n.d.id, [n.x, n.y]]));
+    applyPositions();
+  }
+  function applyPositions() {
+    gPins.selectAll("circle").attr("cx", PX).attr("cy", PY);
+    gPins.selectAll("line.leader")
+      .attr("x1", (d) => projection(d.coords)[0]).attr("y1", (d) => projection(d.coords)[1])
+      .attr("x2", PX).attr("y2", PY)
+      .style("display", (d) => Math.hypot(PX(d) - projection(d.coords)[0], PY(d) - projection(d.coords)[1]) * k > 3 ? null : "none");
+  }
 
   const pinR = (d) => (d.layer === "conflict" ? 7 : d.layer === "economy" ? 5.5 : 6);
 
@@ -164,7 +189,7 @@
     gSphere.datum({ type: "Sphere" }).attr("d", path);
     gGrat.datum(graticule).attr("d", path);
     gCountries.selectAll("path").attr("d", path);
-    gPins.selectAll("circle").attr("cx", (d) => projection(d.coords)[0]).attr("cy", (d) => projection(d.coords)[1]);
+    spreadPins();
   }
   const ro = new ResizeObserver(layout);
   ro.observe($("map"));
@@ -210,24 +235,26 @@
   function drawPins() {
     const data = ENTRIES.filter(visible);
     const pulses = data.filter((d) => d.layer === "conflict" && /^active/i.test(d.status || ""));
+    gPins.selectAll("line.leader").data(data, (d) => d.id).join("line").attr("class", "leader").lower();
     gPins.selectAll("circle.tagring").data(data.filter((d) => (d.tags || []).includes("gender")), (d) => d.id).join("circle")
       .attr("class", "tagring gender")
       .attr("r", (d) => (pinR(d) + 3.5) / k)
-      .attr("cx", (d) => projection(d.coords)[0]).attr("cy", (d) => projection(d.coords)[1]);
+      .attr("cx", PX).attr("cy", PY);
     gPins.selectAll("circle.pulse").data(pulses, (d) => d.id).join("circle")
       .attr("class", (d) => "pulse " + d.layer)
       .attr("r", (d) => pinR(d) / k)
-      .attr("cx", (d) => projection(d.coords)[0]).attr("cy", (d) => projection(d.coords)[1]);
+      .attr("cx", PX).attr("cy", PY);
     gPins.selectAll("circle.pin").data(data, (d) => d.id).join("circle")
       .attr("class", (d) => `pin ${d.layer}${d.verified ? "" : " unverified"}${state.selected === d.id ? " active" : ""}`)
       .attr("r", (d) => pinR(d) / k)
-      .attr("cx", (d) => projection(d.coords)[0]).attr("cy", (d) => projection(d.coords)[1])
+      .attr("cx", PX).attr("cy", PY)
       .attr("tabindex", 0).attr("role", "button").attr("aria-label", (d) => d.title)
       .on("mousemove", (ev, d) => placeTooltip(ev, `<strong>${esc(d.title)}</strong><div>${esc(d.type)} · ${esc(d.status)}</div>`))
       .on("mouseleave", hideTooltip)
       .on("click", (ev, d) => { ev.stopPropagation(); select(d.id); })
       .on("keydown", (ev, d) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); select(d.id); } })
       .raise();
+    spreadPins();
     gCountries.selectAll("path").classed("selected", (f) => !!state.country && (String(f.id) === state.country.id || f.properties.name === state.country.name));
   }
 
