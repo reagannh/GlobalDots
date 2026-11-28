@@ -2,15 +2,16 @@
 
 *Being comprehensive and prudent.*
 
-An open, sourced, interactive world map of **armed conflicts**, **geopolitical flashpoints** and **global activism**.
+An open, sourced, interactive world map of **armed conflicts**, **geopolitical flashpoints**, their **economic impact**, and **global activism**.
 
 Every entry cites its sources, lists the stated positions of the main parties side by side, and carries a review date. Entries that have not yet been checked against current sources are clearly marked as *Needs review*.
 
-> Data last updated: 28 November 2026 · Version 0.1.0 (seed dataset, 41 entries)
+> Data last updated: 28 November 2026 · Version 0.1.0 (seed dataset)
 
 ## Features
 
-- Three switchable layers: Conflicts, Geopolitics (disputes, chokepoints, blocs), Activism
+- Four switchable layers: Conflicts, Geopolitics (disputes, chokepoints, blocs), Economic impact (energy, trade, food, sanctions), Activism
+- Related entries are cross-linked (e.g. a war and its economic effects)
 - Click a country to see every entry that involves it
 - Full-text search across titles, summaries and actors
 - "Reviewed entries only" filter

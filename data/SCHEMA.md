@@ -5,7 +5,7 @@ Entries live in `data/entries.js` as objects in the `window.ATLAS_ENTRIES` array
 | Field | Required | Type | Notes |
 |---|---|---|---|
 | `id` | yes | string | Lowercase, digits, hyphens. Used in URLs (`#id`). Never change after publishing. |
-| `layer` | yes | `"conflict"` \| `"geopolitics"` \| `"activism"` | Which map layer. |
+| `layer` | yes | `"conflict"` \| `"geopolitics"` \| `"economy"` \| `"activism"` | Which map layer. |
 | `type` | yes | string | e.g. *Civil war*, *Insurgency*, *Ceasefire (fragile)*, *Territorial dispute*, *Strategic chokepoint*, *Alliance / bloc*, *Youth-led protest*, *Climate action*. |
 | `title` | yes | string | Short, neutral. |
 | `countries` | yes | string[] | ISO 3166-1 **numeric** codes as 3-digit strings, e.g. `"804"` (Ukraine), `"050"` (Bangladesh). These highlight countries on the map and power the country filter. |
@@ -19,6 +19,8 @@ Entries live in `data/entries.js` as objects in the `window.ATLAS_ENTRIES` array
 | `sources` | yes | `{title, publisher, url, date}[]` | `url` must be `https://`. `date` as `YYYY-MM-DD`, `YYYY-MM` or `YYYY`. |
 | `verified` | yes | boolean | `true` only when checked against ≥2 independent, dated, current sources. |
 | `reviewNote` | no | string | What still needs checking. Shown in the panel. |
+| `related` | no | string[] | Ids of related entries, shown as links in the panel (e.g. a conflict and its economic impact). |
+| `hidden` | no | boolean | `true` keeps the entry in the file but hides it from the site. Note: the repository is public, so hidden entries can still be read on GitHub. |
 | `lastReviewed` | yes | `YYYY-MM-DD` | Update whenever you check an entry. |
 
 ## Example

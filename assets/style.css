@@ -22,6 +22,7 @@
   --conflict: #c0392b;
   --geopolitics: #1f5f99;
   --activism: #b9770e;
+  --economy: #0f7b6c;
   --warn: #8a5a00;
   --focus: #1f5f99;
 }
@@ -42,6 +43,8 @@
     --conflict: #ff6b5e;
     --geopolitics: #5fa8ef;
     --activism: #f4b942;
+  --economy: #3fc1ad;
+    --economy: #3fc1ad;
     --warn: #f4b942;
     --focus: #8cc4ff;
   }
@@ -63,6 +66,7 @@
   --conflict: #ff6b5e;
   --geopolitics: #5fa8ef;
   --activism: #f4b942;
+  --economy: #3fc1ad;
   --warn: #f4b942;
   --focus: #8cc4ff;
 }
@@ -100,6 +104,7 @@ button, input { font: inherit; color: inherit }
 .dot.conflict { background: var(--conflict) }
 .dot.geopolitics { background: var(--geopolitics) }
 .dot.activism { background: var(--activism) }
+.dot.economy { background: var(--economy) }
 .search input {
   min-height: 40px; width: 240px; padding: 0 12px; font-size: 16px;
   border: 1px solid var(--line); border-radius: 8px; background: var(--bg);
@@ -124,10 +129,12 @@ button, input { font: inherit; color: inherit }
 .pin.conflict { fill: var(--conflict) }
 .pin.geopolitics { fill: var(--geopolitics) }
 .pin.activism { fill: var(--activism) }
+.pin.economy { fill: var(--economy) }
 .pin.unverified { fill: var(--panel); stroke-width: 2.5 }
 .pin.unverified.conflict { stroke: var(--conflict) }
 .pin.unverified.geopolitics { stroke: var(--geopolitics) }
 .pin.unverified.activism { stroke: var(--activism) }
+.pin.unverified.economy { stroke: var(--economy) }
 .pin.active, .pin.unverified.active { stroke: var(--ink); stroke-width: 3 }
 .pulse { fill: none; stroke-width: 1.5; vector-effect: non-scaling-stroke; opacity: .6; pointer-events: none; animation: pulse 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center }
 .pulse.conflict { stroke: var(--conflict) }
@@ -176,6 +183,10 @@ button, input { font: inherit; color: inherit }
 .badge.conflict { color: var(--conflict); border-color: currentColor }
 .badge.geopolitics { color: var(--geopolitics); border-color: currentColor }
 .badge.activism { color: var(--activism); border-color: currentColor }
+.badge.economy { color: var(--economy); border-color: currentColor }
+.related { list-style: none; padding: 0; margin: 0 }
+.related li { margin-bottom: 6px }
+.related a { display: inline-flex; gap: 8px; align-items: center; min-height: 32px }
 .badge.warn { color: var(--warn); border-color: currentColor }
 .facts { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 4px 12px; margin: 0 0 6px; font-size: 15px }
 .facts dt { color: var(--muted) }

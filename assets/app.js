@@ -2,9 +2,10 @@
 (() => {
   "use strict";
 
-  const ENTRIES = (window.ATLAS_ENTRIES || []).slice();
+  // Entries with `hidden: true` stay in the data file but are not shown on the site.
+  const ENTRIES = (window.ATLAS_ENTRIES || []).filter((e) => !e.hidden);
   const META = window.ATLAS_META || {};
-  const LAYERS = { conflict: "Conflict", geopolitics: "Geopolitics", activism: "Activism" };
+  const LAYERS = { conflict: "Conflict", geopolitics: "Geopolitics", economy: "Economic impact", activism: "Activism" };
 
   // Base-map sources, tried in order (CDN first, then a local copy in data/ if you add one).
   const MAP_SOURCES = [
@@ -50,7 +51,6 @@
     "Kosovo": "Declared independence from Serbia in 2008; recognized by about half of UN member states.",
     "Northern Cyprus": "Self-declared state recognized only by Türkiye; internationally considered part of the Republic of Cyprus.",
     "Somaliland": "Declared independence from Somalia in 1991; has very limited international recognition.",
-    "Taiwan": "Governed separately since 1949 and claimed by the People's Republic of China; formal diplomatic recognition is limited.",
     "State of Palestine": "UN non-member observer state recognized by a majority of UN member states; parts are under Israeli occupation.",
     "Falkland Islands (Malvinas)": "Administered by the United Kingdom; sovereignty claimed by Argentina."
   };
@@ -134,7 +134,7 @@
   $("zoom-out").onclick = () => svg.transition().duration(250).call(zoom.scaleBy, 1 / 1.6);
   $("zoom-reset").onclick = () => svg.transition().duration(350).call(zoom.transform, d3.zoomIdentity);
 
-  const pinR = (d) => (d.layer === "conflict" ? 7 : 6);
+  const pinR = (d) => (d.layer === "conflict" ? 7 : d.layer === "economy" ? 5.5 : 6);
 
   function layout() {
     const el = $("map");
@@ -221,6 +221,7 @@
   function renderDetail(e) {
     const persp = (e.perspectives || []).filter((p) => p && p.actor);
     const facts = (e.keyFacts || []).filter(Boolean);
+    const related = (e.related || []).map((id) => ENTRIES.find((x) => x.id === id)).filter(Boolean);
     $("detail").innerHTML = `
       <button class="back" id="back">← Back to list</button>
       <div class="meta">
@@ -236,10 +237,12 @@
       <p>${esc(e.summary)}</p>
       ${facts.length ? `<h3>Key facts</h3><ul class="keyfacts">${facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
       ${persp.length ? `<h3>Stated positions</h3><ul class="persp">${persp.map((p) => `<li><b>${esc(p.actor)}</b>${esc(p.position)}</li>`).join("")}</ul>` : ""}
+      ${related.length ? `<h3>Related</h3><ul class="related">${related.map((r) => `<li><a href="#${esc(r.id)}" data-rel="${esc(r.id)}"><i class="dot ${esc(r.layer)}"></i>${esc(r.title)}</a></li>`).join("")}</ul>` : ""}
       <h3>Sources</h3>
       <ol class="sources">${(e.sources || []).map((s) => `<li><a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a><br><small>${esc(s.publisher)}${s.date ? " · " + esc(s.date) : ""}</small></li>`).join("")}</ol>
       <p class="reviewed">Last reviewed ${esc(e.lastReviewed || "—")}.${e.reviewNote ? " " + esc(e.reviewNote) : ""} Spotted an error? Open an issue on GitHub.</p>`;
     $("back").onclick = () => select(null);
+    $("detail").querySelectorAll("a[data-rel]").forEach((a) => a.addEventListener("click", (ev) => { ev.preventDefault(); select(a.dataset.rel); }));
   }
 
   function render() {

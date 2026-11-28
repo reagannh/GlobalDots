@@ -43,6 +43,7 @@ window.ATLAS_ENTRIES = [
       { title: "Russian Offensive Campaign Assessment, 18 Nov 2026", publisher: "ISW / Critical Threats", url: "https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-november-18-2026", date: "2026-11-18" },
       { title: "Russia's demands come from 'different reality' as war effort stagnates", publisher: "Al Jazeera", url: "https://aljazeera.com/news/2026/11/13/russias-demands-come-from-different-reality-as-war-efforts-stagnates", date: "2026-11-13" }
     ],
+    related: ["econ-black-sea-grain", "econ-russia-oil-revenue"],
     verified: true,
     lastReviewed: "2026-11-28"
   },
@@ -178,6 +179,7 @@ window.ATLAS_ENTRIES = [
       { title: "Sahel security crisis 2026", publisher: "The Rio Times", url: "https://www.riotimesonline.com/sahel-security-crisis-2026/", date: "2026-09-07" },
       { title: "Is Mali's capital really blockaded?", publisher: "Peoples Dispatch", url: "https://peoplesdispatch.org/2026/05/22/is-malis-capital-really-blockaded/", date: "2026-05-22" }
     ],
+    related: ["econ-sahel-fuel"],
     verified: true,
     lastReviewed: "2026-11-28"
   },
@@ -224,8 +226,10 @@ window.ATLAS_ENTRIES = [
       { actor: "Critics, including some arms-control experts", position: "Argue the initial attack violated international law." }
     ],
     keyFacts: [
-      "Israel said the April ceasefire did not cover its fighting with Hezbollah in Lebanon."
+      "Israel said the April ceasefire did not cover its fighting with Hezbollah in Lebanon.",
+      "The US and Iran traded attacks over the Strait of Hormuz again in July 2026, after the June agreement (Al Jazeera)."
     ],
+    related: ["strait-of-hormuz", "econ-hormuz-oil-shock"],
     sources: [
       { title: "Fighting mars US-Iranian pledges to end war, restart nuclear talks", publisher: "Arms Control Association", url: "https://www.armscontrol.org/act/2026-07/news/fighting-mars-us-iranian-pledges-end-war-restart-nuclear-talks", date: "2026-07" },
       { title: "Much remains unclear after US, Israel and Iran agree to a 2-week ceasefire", publisher: "PBS / AP", url: "https://www.pbs.org/newshour/world/much-remains-unclear-after-u-s-israel-and-iran-agree-to-a-2-week-ceasefire", date: "2026-04-08" },
@@ -278,6 +282,7 @@ window.ATLAS_ENTRIES = [
     sources: [
       { title: "Global Conflict Tracker", publisher: "Council on Foreign Relations", url: "https://www.cfr.org/global-conflict-tracker", date: "" }
     ],
+    related: ["econ-suez-red-sea"],
     verified: false,
     reviewNote: "Needs current (Nov 2026) sources.",
     lastReviewed: "2026-11-28"
@@ -441,6 +446,7 @@ window.ATLAS_ENTRIES = [
   /* ===================== GEOPOLITICS ===================== */
   {
     id: "taiwan-strait",
+    hidden: true,   // hidden from the public map; set to false to show
     layer: "geopolitics",
     type: "Sovereignty dispute",
     title: "Cross-Strait relations (Taiwan Strait)",
@@ -464,6 +470,7 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "south-china-sea",
+    hidden: true,   // hidden from the public map; set to false to show
     layer: "geopolitics",
     type: "Maritime dispute",
     title: "South China Sea disputes",
@@ -487,6 +494,7 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "kashmir",
+    hidden: true,   // hidden from the public map; set to false to show
     layer: "geopolitics",
     type: "Territorial dispute",
     title: "Kashmir: India–Pakistan dispute",
@@ -604,8 +612,8 @@ window.ATLAS_ENTRIES = [
     countries: ["364", "512"],
     coords: [56.4, 26.6],
     since: "",
-    status: "Reopened after 2026 war (check)",
-    summary: "A narrow passage between Iran and Oman through which a large share of the world's seaborne oil passes. During the 2026 war Iran restricted traffic and charged fees for passage, and the US imposed a naval blockade on Iranian ports; the mid-June 2026 agreement provided for reopening the strait. The US rejects any Iranian tolling system.",
+    status: "Contested; renewed clashes after June 2026 deal",
+    summary: "A narrow passage between Iran and Oman through which a large share of the world's seaborne oil passes. During the 2026 war Iran restricted traffic and charged fees for passage, and the US imposed a naval blockade on Iranian ports; the mid-June 2026 agreement provided for reopening the strait. The US rejects any Iranian tolling system. In July 2026 the US and Iran again traded attacks over control of the strait, and Iran's newly created Persian Gulf Strait Authority claimed the right to control traffic.",
     perspectives: [
       { actor: "Iran", position: "Has asserted the right to regulate passage." },
       { actor: "United States and shipping states", position: "Insist on unrestricted transit under international law." }
@@ -613,10 +621,12 @@ window.ATLAS_ENTRIES = [
     keyFacts: [],
     sources: [
       { title: "US and Iran reach tentative deal for 60-day truce extension", publisher: "Al Jazeera", url: "https://www.aljazeera.com/news/2026/5/28/us-and-iran-reach-tentative-deal-for-60-day-truce-extension-officials-say", date: "2026-05-28" },
-      { title: "US and Iran reach deal to end war, stop naval blockade", publisher: "Christian Science Monitor", url: "https://www.csmonitor.com/World/2026/0614/US-and-Iran-reach-deal-to-end-war-stop-naval-blockade", date: "2026-06-14" }
+      { title: "US and Iran reach deal to end war, stop naval blockade", publisher: "Christian Science Monitor", url: "https://www.csmonitor.com/World/2026/0614/US-and-Iran-reach-deal-to-end-war-stop-naval-blockade", date: "2026-06-14" },
+      { title: "Oil prices jump as US and Iran trade attacks over Strait of Hormuz", publisher: "Al Jazeera", url: "https://www.aljazeera.com/economy/2026/7/13/oil-prices-jump-as-us-and-iran-trade-attacks-over-strait-of-hormuz", date: "2026-07-13" }
     ],
+    related: ["iran-war-2026", "econ-hormuz-oil-shock"],
     verified: false,
-    reviewNote: "Check shipping status after June 2026.",
+    reviewNote: "Check shipping status after July 2026.",
     lastReviewed: "2026-11-28"
   },
   {
@@ -634,6 +644,7 @@ window.ATLAS_ENTRIES = [
     sources: [
       { title: "Global Conflict Tracker", publisher: "Council on Foreign Relations", url: "https://www.cfr.org/global-conflict-tracker", date: "" }
     ],
+    related: ["econ-suez-red-sea"],
     verified: false,
     reviewNote: "Needs current (Nov 2026) sources.",
     lastReviewed: "2026-11-28"
@@ -936,6 +947,134 @@ window.ATLAS_ENTRIES = [
     ],
     verified: false,
     reviewNote: "Add the final outcome.",
+    lastReviewed: "2026-11-28"
+  },
+  /* ===================== ECONOMIC IMPACT ===================== */
+  {
+    id: "econ-hormuz-oil-shock",
+    layer: "economy",
+    type: "Energy price shock",
+    title: "Oil and gas shock from the 2026 Iran war",
+    countries: ["364", "682", "784", "368", "414"],
+    coords: [55.0, 25.6],
+    since: "Feb 2026",
+    status: "Prices elevated; supply still disrupted (check)",
+    summary: "Before the war, about a fifth of the world's oil and liquefied natural gas passed through the Strait of Hormuz. Its near-closure after the war began halted shipments from major Gulf producers. Brent crude rose from about $70 a barrel before the war to nearly $120 by late March, and briefly touched $126 on 30 April, its highest intraday level since 2022. Renewed US–Iran clashes over the strait in July 2026 pushed prices up again. To ease prices, the US temporarily waived sanctions on Russian oil in March 2026.",
+    perspectives: [],
+    keyFacts: [
+      "Oxford Economics forecast in March 2026 that Brent would average $114 a barrel in the second quarter and raised its European gas price forecast to 61% above its pre-war baseline.",
+      "Pakistan raised retail petrol prices in July 2026, citing the rise in global oil prices (Al Jazeera)."
+    ],
+    sources: [
+      { title: "Hormuz: Oil havoc", publisher: "Business Recorder", url: "https://www.brecorder.com/news/amp/40414133", date: "2026-04-01" },
+      { title: "Oil temporarily surges above $126 per barrel", publisher: "Euronews", url: "https://www.euronews.com/business/2026/04/30/oil-temporarily-surges-above-126-per-barrel-as-us-iran-conflict-seemingly-intensifies", date: "2026-04-30" },
+      { title: "Oil prices jump as US and Iran trade attacks over Strait of Hormuz", publisher: "Al Jazeera", url: "https://www.aljazeera.com/economy/2026/7/13/oil-prices-jump-as-us-and-iran-trade-attacks-over-strait-of-hormuz", date: "2026-07-13" },
+      { title: "Iran war will upend energy markets for the rest of the year", publisher: "Oxford Economics", url: "https://www.oxfordeconomics.com/resource/iran-war-will-upend-energy-markets-for-the-rest-of-the-year/", date: "2026-03-24" },
+      { title: "Russian oil exports slump as Ukraine hammers ports and refineries", publisher: "Al Jazeera", url: "https://www.aljazeera.com/news/2026/4/24/russian-oil-exports-slump-as-ukraine-hammers-ports-and-refineries", date: "2026-04-24" }
+    ],
+    related: ["iran-war-2026", "strait-of-hormuz"],
+    verified: true,
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "econ-suez-red-sea",
+    layer: "economy",
+    type: "Trade route disruption",
+    title: "Suez Canal revenues and Red Sea shipping",
+    countries: ["818", "887"],
+    coords: [32.5, 30.0],
+    since: "Late 2023",
+    status: "Partial recovery",
+    summary: "Attacks on shipping in the southern Red Sea from late 2023 led many carriers to sail around Africa instead. According to Egypt's prime minister, canal revenue fell from about $10 billion a year before the disruption to $3.3 billion, and had recovered to about $4.4 billion by October 2026. Part of the 2026 recovery came from oil tankers rerouted by the closure of the Strait of Hormuz rather than from a return to normal traffic.",
+    perspectives: [],
+    keyFacts: [
+      "The Suez Canal Authority reported revenue of $4.67 billion in fiscal year 2025/26, up 23% (Ahram Online).",
+      "Revenue in July 2026 was 42% higher than a year earlier as more ships used the canal (Transport Topics)."
+    ],
+    sources: [
+      { title: "Suez Canal revenue still far below peak, Egypt says", publisher: "The Rio Times", url: "https://www.riotimesonline.com/egypt-suez-canal-revenue-below-peak-2026/", date: "2026-10-05" },
+      { title: "Suez Canal revenue rises 23% to $4.6 billion in FY 2025/26", publisher: "Ahram Online", url: "https://english.ahram.org.eg/News/571808.aspx", date: "2026-06-28" },
+      { title: "Suez Canal revenue rises as Hormuz crisis reroutes ships", publisher: "Transport Topics", url: "https://www.ttnews.com/articles/suez-canal-revenue-rises", date: "2026-08" }
+    ],
+    related: ["yemen-red-sea", "bab-el-mandeb", "strait-of-hormuz"],
+    verified: true,
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "econ-black-sea-grain",
+    layer: "economy",
+    type: "Food supply disruption",
+    title: "Black Sea grain exports under attack",
+    countries: ["804", "643"],
+    coords: [30.7, 46.0],
+    since: "2022 (escalation since July 2026)",
+    status: "Disrupted",
+    summary: "Ukraine ships more than 90% of its agricultural exports through its Black Sea corridor. Ukraine reported 67 attacks on port facilities in July 2026, and Russian strikes on Odesa-region ports removed about a third of Ukraine's grain export capacity, according to S&P Global. Ukraine has also attacked Russian ports, grain terminals and vessels in the Black Sea and Sea of Azov. The disruption has raised concern about global food prices and food security.",
+    perspectives: [
+      { actor: "Ukraine", position: "Says Russia is trying to make the Black Sea unsafe for civilian shipping; aims to keep exports at last season's level." },
+      { actor: "Russian grain industry", position: "The Rusgrain Union warned that attacks on vessels and ports could close export corridors." }
+    ],
+    keyFacts: [
+      "Before the escalation, Ukraine forecast grain exports of about 43 million tonnes in the 2026/27 season, up from just over 37 million the previous season."
+    ],
+    sources: [
+      { title: "Black Sea grain trade strained by escalating Russia–Ukraine conflict", publisher: "S&P Global", url: "https://www.spglobal.com/energy/en/news-research/latest-news/agriculture/082026-factbox-black-sea-grain-trade-strained-by-escalating-russia-ukraine-conflict", date: "2026-08-20" },
+      { title: "Grain under fire: Russian, Ukrainian Black Sea attacks threaten food supply", publisher: "Al Jazeera", url: "https://www.aljazeera.com/news/2026/11/3/disruptions-of-black-sea-grain-exports-spike-global-prices", date: "2026-11-03" },
+      { title: "Russian-Ukrainian attacks in Black Sea disrupt global grain shipments", publisher: "Anadolu Agency", url: "https://www.aa.com.tr/en/world/russian-ukrainian-attacks-in-black-sea-disrupt-global-grain-shipments/4020942", date: "2026-08-07" }
+    ],
+    related: ["russia-ukraine-war"],
+    verified: true,
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "econ-russia-oil-revenue",
+    layer: "economy",
+    type: "Sanctions and energy revenue",
+    title: "Russia's oil revenue: sanctions and refinery strikes",
+    countries: ["643"],
+    coords: [44.0, 55.5],
+    since: "2022",
+    status: "Under pressure",
+    summary: "Western sanctions since 2022 have pushed Russia to sell oil at discounts to new buyers. In 2025 and 2026 Ukraine expanded long-range drone strikes on Russian refineries and export ports. The IEA says a Russian refinery was hit on average once every three days in the first eight months of 2026, and it lowered its forecast for Russian refinery throughput. These strikes limited how much Russia could gain from the high oil prices caused by the Iran war.",
+    perspectives: [
+      { actor: "Ukraine", position: "Frames the strikes as cutting the revenue that funds Russia's war." },
+      { actor: "Russia", position: "Describes the strikes as attacks on civilian infrastructure." }
+    ],
+    keyFacts: [
+      "The Moscow refinery was so badly damaged in June 2026 that it was reported to be offline until early 2027 (IEA).",
+      "Ukraine estimated Russia's oil revenue losses from its long-range strikes at no less than $2.3 billion in March 2026 alone (as reported by Al Jazeera)."
+    ],
+    sources: [
+      { title: "Russian refining sector struggles amid intensifying Ukrainian attacks", publisher: "International Energy Agency", url: "https://www.iea.org/commentaries/russian-refining-sector-struggles-amid-intensifying-ukrainian-attacks", date: "2026" },
+      { title: "Sanctions and the Russian Economy: 2026 Mid-Year Assessment", publisher: "KSE Institute", url: "https://sanctions.kse.ua/en/sanctions-and-the-russian-economy-2026-mid-year-assessment/", date: "2026-08-04" },
+      { title: "Russian oil exports slump as Ukraine hammers ports and refineries", publisher: "Al Jazeera", url: "https://www.aljazeera.com/news/2026/4/24/russian-oil-exports-slump-as-ukraine-hammers-ports-and-refineries", date: "2026-04-24" }
+    ],
+    related: ["russia-ukraine-war", "econ-hormuz-oil-shock"],
+    verified: false,
+    reviewNote: "Russia's stated position needs a direct source.",
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "econ-sahel-fuel",
+    layer: "economy",
+    type: "Blockade economy",
+    title: "Mali: economic impact of the fuel blockade",
+    countries: ["466"],
+    coords: [-8.0, 12.65],
+    since: "Sep 2025",
+    status: "Ongoing",
+    summary: "Since September 2025 JNIM has attacked fuel tankers on the main import routes into landlocked Mali, especially from Senegal and Côte d'Ivoire. The blockade has brought Mali's economy to a near standstill; schools and universities were suspended in late 2025 because of fuel shortages. Fuel still reaches Bamako through smuggling routes, at several times the normal price.",
+    perspectives: [],
+    keyFacts: [
+      "Modern Diplomacy reported in August 2026 that fuel was getting through at five times the normal price."
+    ],
+    sources: [
+      { title: "Mali's economy near standstill amid JNIM fuel attacks", publisher: "Yahoo News", url: "https://www.yahoo.com/news/articles/mali-economy-near-standstill-amid-104917642.html", date: "2025" },
+      { title: "Inside the Sahel's war economy", publisher: "Modern Diplomacy", url: "https://moderndiplomacy.eu/2026/08/31/sahel-war-economy-fuel-smuggling-juntas-jihadists/", date: "2026-08-31" },
+      { title: "Bamako under siege (The Conversation)", publisher: "The Standard", url: "https://standardmedia.co.ke/business/amp/africa/article/2001533345/bamako-under-siege-why-malis-army-is-struggling-to-break-jihadist-blockade", date: "2025-11-03" }
+    ],
+    related: ["central-sahel", "alliance-of-sahel-states"],
+    verified: true,
     lastReviewed: "2026-11-28"
   }
 ];

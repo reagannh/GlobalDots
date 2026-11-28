@@ -10,7 +10,7 @@ const sandbox = { window: {} };
 vm.runInNewContext(fs.readFileSync(file, "utf8"), sandbox, { filename: "entries.js" });
 const entries = sandbox.window.ATLAS_ENTRIES;
 
-const LAYERS = ["conflict", "geopolitics", "activism"];
+const LAYERS = ["conflict", "geopolitics", "economy", "activism"];
 // Loaded words that NEUTRALITY.md asks contributors to avoid in the summary voice (quote them with attribution instead).
 const LOADED = ["terrorist regime", "freedom fighters", "puppet", "so-called", "evil", "heroic", "savage", "thugs", "martyr"];
 const errors = [], warnings = [];
@@ -39,11 +39,15 @@ entries.forEach((e, i) => {
   if (e.verified && (e.sources || []).every((s) => !s.date)) warnings.push(`${where}: verified entry has no dated source`);
   if ((e.layer === "conflict" || e.type === "Territorial dispute" || e.type === "Sovereignty dispute") && (e.perspectives || []).length < 2)
     warnings.push(`${where}: conflicts and disputes should list at least two parties' stated positions`);
+  if (e.hidden !== undefined && typeof e.hidden !== "boolean") errors.push(`${where}: hidden must be true or false`);
   const text = (e.summary || "").toLowerCase();
   for (const w of LOADED) if (text.includes(w)) warnings.push(`${where}: summary contains loaded term "${w}"; attribute it or rephrase`);
   if ((e.summary || "").length > 900) warnings.push(`${where}: summary is long (${e.summary.length} chars); aim for under 900`);
 });
 
+const allIds = new Set(entries.map((e) => e.id));
+entries.forEach((e) => (e.related || []).forEach((r) => { if (!allIds.has(r)) errors.push(`entry ${e.id}: related id "${r}" does not exist`); }));
+console.log(`${entries.filter((e) => e.hidden).length} hidden: ${entries.filter((e) => e.hidden).map((e) => e.id).join(", ") || "none"}`);
 warnings.forEach((w) => console.warn("warn  " + w));
 errors.forEach((x) => console.error("error " + x));
 console.log(`\n${entries.length} entries checked: ${errors.length} errors, ${warnings.length} warnings.`);
