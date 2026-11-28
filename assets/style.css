@@ -23,7 +23,7 @@
   color-scheme: dark;
   --bg: #0a0a0a; --sea: #0a0a0a; --land: #1a1a1a; --land-hi: #2a2a2a; --land-hover: #363636; --land-sel: #444444;
   --grat: #141414; --border: #4a4a4a; --ink: #f2f2f2; --muted: #9a9a9a; --panel: #0f0f0f; --line: #242424;
-  --conflict: #e8b84a; --geopolitics: #ffffff; --economy: #b08d57; --activism: #d4d4d4; --warn: #e8b84a; --focus: #e8b84a;
+  --conflict: #e8b84a; --geopolitics: #ffffff; --economy: #a35b2e; --activism: #d4d4d4; --warn: #e8b84a; --focus: #e8b84a;
   --map-bg: #0a0a0a;
   --border-opacity: 1; --pin-glow: none;
   --font-head: "Space Grotesk", "IBM Plex Sans", sans-serif; --font-data: "JetBrains Mono", ui-monospace, monospace;
