@@ -14,7 +14,7 @@
 window.ATLAS_META = {
   title: "The GlobalPol Project",
   lastUpdated: "2026-11-28",
-  version: "0.8.0"
+  version: "0.9.3"
 };
 
 window.ATLAS_ENTRIES = [
@@ -814,22 +814,29 @@ window.ATLAS_ENTRIES = [
   {
     id: "indonesia-protests",
     layer: "activism",
-    type: "Youth-led protest",
-    title: "Indonesia: protests over lawmakers' perks",
+    type: "Student-led protest",
+    title: "Indonesia: protests against Prabowo's policies",
     countries: ["360"],
     coords: [106.8, -6.2],
-    since: "Aug 2025",
-    status: "Check current status",
-    summary: "Protests broke out in August 2025 over allowances for members of parliament and escalated after a delivery rider was killed by a police vehicle. They are among the cases Newlines Institute lists as part of the Gen Z protest wave.",
-    perspectives: [],
-    keyFacts: [],
-    sources: [
-      { title: "The transformative potential of the global Gen Z movement", publisher: "Newlines Institute", url: "https://newlinesinstitute.org/intl-law-peace/the-transformative-potential-of-the-global-gen-z-movement/", date: "2025" }
+    since: "Feb 2025",
+    status: "Recurring",
+    summary: "Protests have recurred through President Prabowo Subianto's first two years in office, from the 'Dark Indonesia' movement against budget cuts in early 2025 to nationwide unrest in August 2025, in which at least 13 people died in clashes with security forces. On 12 June 2026 students held 'Heading to Bankrupt Indonesia' rallies in Jakarta and other cities over fuel and food prices, costly flagship programmes and the military's growing civilian role, as the rupiah hit a record low. Further protests marked Prabowo's second anniversary in office in October 2026.",
+    perspectives: [
+      { actor: "Student organisers", position: "Demand an end to the free-meals and village cooperative programmes, lower fuel and staple prices, and limits on the military's role in civilian affairs." },
+      { actor: "Prabowo government", position: "Defends the free-meals programme as a tool against poverty and malnutrition; the president fired the programme's head amid a graft investigation." }
     ],
-    verified: false,
-    reviewNote: "Check 2026 developments.",
+    keyFacts: [
+      "The rupiah hit a historic low of 18,000 to the US dollar in June 2026 (Australian Associated Press)."
+    ],
+    sources: [
+      { title: "Indonesian students protest gov't policies amid economic strain", publisher: "Al Jazeera", url: "https://www.aljazeera.com/news/2026/6/12/indonesian-students-protest-govt-policies-amid-economic-strain", date: "2026-06-12" },
+      { title: "Students hold 'Heading to Bankrupt Indonesia' protests (Reuters)", publisher: "The Star", url: "https://www.thestar.com.my/news/world/2026/06/12/students-hold-heading-to-bankrupt-indonesia-protests-against-prabowo039s-policies", date: "2026-06-12" },
+      { title: "Indonesians protest graft, economic woes and wildfire haze (AFP)", publisher: "Deccan Chronicle", url: "https://www.deccanchronicle.com/world/eat-the-rich-indonesians-protest-graft-economic-woes-and-choking-wildfire-haze-1999645", date: "2026-10-20" }
+    ],
+    verified: true,
     lastReviewed: "2026-11-28"
   },
+
   {
     id: "philippines-anti-corruption",
     layer: "activism",
@@ -1433,6 +1440,109 @@ window.ATLAS_ENTRIES = [
       { title: "More than 500 Sudan sexual violence cases verified in 2025, UN says", publisher: "Sudan Tribune", url: "https://sudantribune.com/article/315220", date: "2026-06-18" }
     ],
     related: ["sudan-civil-war"],
+    verified: true,
+    lastReviewed: "2026-11-28"
+  },
+  /* ===================== SOUTHEAST ASIA ===================== */
+  {
+    id: "singapore-politics",
+    layer: "geopolitics",
+    type: "Domestic politics",
+    title: "Singapore: politics after GE2025",
+    countries: ["702"],
+    coords: [103.82, 1.35],
+    since: "May 2025 general election",
+    status: "PAP government; ASEAN chair in 2027",
+    summary: "The People's Action Party (PAP), in power since independence, won Singapore's May 2025 general election under Prime Minister Lawrence Wong, while the Workers' Party (WP) remained the only opposition party in Parliament. In early 2026 Parliament took up a motion to review WP chief Pritam Singh's suitability as Leader of the Opposition after his conviction for lying to a parliamentary committee. Cost of living, housing and identity politics were prominent issues. Singapore takes over the ASEAN chairmanship in 2027.",
+    perspectives: [
+      { actor: "PAP government", position: "Emphasises stability and economic renewal; PM Wong has said the PAP must 'set the tone' and call out politics that crosses the line." },
+      { actor: "Workers' Party and other opposition", position: "Argue for a stronger opposition presence as a check on the government; Singh has contested his conviction." }
+    ],
+    keyFacts: [
+      "Singapore's core inflation cooled to 0.7% in 2025, from 2.8% the year before (Institute of Policy Studies)."
+    ],
+    sources: [
+      { title: "Singapore 2026 outlook: what's next for politics (The Straits Times)", publisher: "Asia News Network", url: "https://asianews.network/?p=248531", date: "2026-01" },
+      { title: "Singapore's Leader of the House files motion to review Pritam Singh's suitability", publisher: "Malay Mail", url: "https://www.malaymail.com/news/singapore/2026/01?pgno=5", date: "2026-01" },
+      { title: "The year in review: policy and political development in 2025", publisher: "Institute of Policy Studies, NUS", url: "https://lkyspp.nus.edu.sg/docs/default-source/ips/the-year-in-review-policy-and-political-development-in-2025.pdf", date: "2026" }
+    ],
+    related: ["asean-2026", "strait-of-malacca"],
+    verified: true,
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "malaysia-politics",
+    layer: "geopolitics",
+    type: "Domestic politics",
+    title: "Malaysia: Anwar's unity government heads toward elections",
+    countries: ["458"],
+    coords: [101.69, 3.14],
+    since: "Nov 2022",
+    status: "General election expected by early 2028",
+    summary: "Prime Minister Anwar Ibrahim has led a unity government since November 2022, built on a partnership between his Pakatan Harapan (PH) coalition and its former rival, UMNO-led Barisan Nasional. The coalition has held together, but analysts say compromise has slowed his reform agenda, and PH suffered setbacks in 2026 state elections against rivals campaigning on Malay unity. With coalition partners competing against each other at the polls, Anwar said in September 2026 that calls for an early general election would be considered.",
+    perspectives: [
+      { actor: "Anwar and Pakatan Harapan", position: "Say the government provides stability and economic growth, and that the coalition will last until the end of its term." },
+      { actor: "UMNO youth wing and Malay nationalist opposition", position: "Some in UMNO have called for leaving the government over cooperation with the DAP; the opposition campaigns on Malay unity." },
+      { actor: "Reform advocates", position: "Criticise the pace of institutional reform and what they see as a rightward shift." }
+    ],
+    keyFacts: [],
+    sources: [
+      { title: "The winning 'Malay unity' formula", publisher: "Asialink, University of Melbourne", url: "https://asialink.unimelb.edu.au/diplomacy/insights/winning-malay-unity-formula/", date: "2026-08-27" },
+      { title: "Malaysia enters election mode in 2026", publisher: "East Asia Forum", url: "https://eastasiaforum.org/2026/02/08/malaysia-enters-election-mode-in-2026/", date: "2026-02-08" },
+      { title: "Malaysia's premier says calls for early general election will be considered", publisher: "Saudi Gazette", url: "https://saudigazette.com.sa/article/664314/world/malaysias-anwar-says-calls-for-early-general-election-will-be-considered", date: "2026-09-05" }
+    ],
+    related: ["asean-2026"],
+    verified: true,
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "thailand-cambodia-border",
+    layer: "conflict",
+    type: "Border conflict",
+    title: "Thailand–Cambodia border conflict",
+    countries: ["764", "116"],
+    coords: [103.6, 14.4],
+    since: "Jul 2025 (dispute dates to colonial-era maps)",
+    status: "Fragile truce; recurring incidents",
+    summary: "Thailand and Cambodia have contested parts of their roughly 800 km border, first mapped by colonial France, for over a century. A five-day war in July 2025 displaced hundreds of thousands of people before a ceasefire brokered by Malaysia's Anwar Ibrahim and US President Trump, followed by the Kuala Lumpur Peace Accords in October 2025. Fighting resumed in December 2025, including Thai air strikes, before a new truce. Both sides have since accused each other of violations, including an exchange of fire in February 2026.",
+    perspectives: [
+      { actor: "Thailand", position: "Accuses Cambodia of truce violations and new landmines; prefers bilateral talks and does not recognise ICJ jurisdiction over the border." },
+      { actor: "Cambodia", position: "Accuses Thailand of occupying Cambodian territory and seeks rulings from the International Court of Justice on disputed areas." }
+    ],
+    keyFacts: [
+      "More than 800,000 border residents were displaced during the July 2025 fighting (Thairath)."
+    ],
+    sources: [
+      { title: "Thailand, Cambodia dispute exchange of fire at border", publisher: "Dhaka Tribune / AFP", url: "https://www.dhakatribune.com/world/asia/404067/thailand-cambodia-dispute-exchange-of-fire-at", date: "2026-02-24" },
+      { title: "Thai army says Cambodia claims new border strike was accident amid truce", publisher: "Al Jazeera", url: "https://www.aljazeera.com/news/2026/1/6/thai-army-says-cambodia-claims-new-border-strike-was-accident-amid-truce", date: "2026-01-06" },
+      { title: "Rumors of a third round of fighting between Thailand and Cambodia", publisher: "Thairath", url: "https://en.thairath.co.th/scoop/theissue/2922562", date: "2026-03-25" },
+      { title: "Thailand launches air strikes at Cambodia as border tensions reignite", publisher: "Dawn / Reuters", url: "https://www.dawn.com/news/1959916", date: "2025-12-08" }
+    ],
+    related: ["asean-2026"],
+    verified: true,
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "asean-2026",
+    layer: "geopolitics",
+    type: "Alliance / bloc",
+    title: "ASEAN: an 11-member bloc",
+    countries: ["360", "458", "702", "764", "116", "608", "704", "418", "096", "104", "626"],
+    coords: [113.5, 0.8],
+    since: "1967 (Timor-Leste joined 2025)",
+    status: "Philippines chair 2026; Singapore chair 2027",
+    summary: "The Association of Southeast Asian Nations admitted Timor-Leste as its 11th member at its October 2025 summit in Kuala Lumpur. Under the Philippines' 2026 chairmanship, the 49th ASEAN Summit in Manila in November 2026 discussed Myanmar, the Thailand–Cambodia border conflict and a new digital trade pact, and offered Myanmar's military-backed administration a conditional path back to fuller participation. Singapore chairs ASEAN in 2027, followed by Thailand in 2028 and Timor-Leste in 2029.",
+    perspectives: [
+      { actor: "ASEAN members", position: "Stress consensus, non-interference and 'ASEAN centrality' in regional diplomacy." },
+      { actor: "Critics", position: "Argue that consensus rules limit the bloc's ability to act on crises such as Myanmar." }
+    ],
+    keyFacts: [],
+    sources: [
+      { title: "South China Sea Code of Conduct unresolved as Philippines turns over ASEAN helm", publisher: "Asia News Network", url: "https://asianews.network/?p=314788", date: "2026-11-16" },
+      { title: "ASEAN Summit Day 1: conditional path for Myanmar", publisher: "NewKerala", url: "https://www.newkerala.com/news/a/asean-summit-day-wraps-conditional-path-myanmar-missed-376.htm", date: "2026-11-15" },
+      { title: "From KL to Manila: charting ASEAN's next course", publisher: "Manila Bulletin", url: "https://mb.com.ph/2025/11/03/from-kl-to-manila-charting-aseans-next-course", date: "2025-11-03" }
+    ],
+    related: ["thailand-cambodia-border", "myanmar-civil-war", "singapore-politics", "malaysia-politics"],
     verified: true,
     lastReviewed: "2026-11-28"
   }
