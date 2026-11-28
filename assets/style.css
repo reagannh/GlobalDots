@@ -5,72 +5,37 @@
   COLOUR  sea-slate ground, paper land, three layer inks (red, blue, ochre)
   TYPE    IBM Plex Sans Condensed for headings, Plex Sans for text
 */
-:root {
-  color-scheme: light dark;
-  --bg: #f4f2ec;
-  --sea: #cfdce4;
-  --land: #fbfaf6;
-  --land-hover: #e3dcc6;
-  --land-sel: #d8ccab;
-  --grat: #bccbd4;
-  --land-hi: #ece6d6;
-  --border: #b9b4a6;
-  --ink: #1d232a;
-  --muted: #5d6670;
-  --panel: #ffffff;
-  --line: #e2ded3;
-  --conflict: #c0392b;
-  --geopolitics: #1f5f99;
-  --activism: #b9770e;
-  --economy: #0f7b6c;
-  --warn: #8a5a00;
-  --focus: #1f5f99;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme=light]) {
-    --bg: #11161c;
-    --sea: #0f1720;
-    --land: #273240;
-    --land-hover: #3e5068;
-    --land-sel: #4a6080;
-    --grat: #222d39;
-    --land-hi: #34445a;
-    --border: #4a586b;
-    --ink: #e9edf2;
-    --muted: #9aa7b6;
-    --panel: #161d25;
-    --line: #2b3642;
-    --conflict: #ff6b5e;
-    --geopolitics: #5fa8ef;
-    --activism: #f4b942;
-  --economy: #3fc1ad;
-    --economy: #3fc1ad;
-    --warn: #f4b942;
-    --focus: #8cc4ff;
-  }
-}
-:root[data-theme=dark] {
+/* ---------- Palettes: Signal (default), Aurora, Riso. Switch via <html data-palette="..."> ---------- */
+:root, :root[data-palette=signal] {
   color-scheme: dark;
-  --bg: #11161c;
-  --sea: #0f1720;
-  --land: #273240;
-  --land-hover: #3e5068;
-  --land-sel: #4a6080;
-  --grat: #222d39;
-  --land-hi: #34445a;
-  --border: #4a586b;
-  --ink: #e9edf2;
-  --muted: #9aa7b6;
-  --panel: #161d25;
-  --line: #2b3642;
-  --conflict: #ff6b5e;
-  --geopolitics: #5fa8ef;
-  --activism: #f4b942;
-  --economy: #3fc1ad;
-  --warn: #f4b942;
-  --focus: #8cc4ff;
+  --bg: #070b14; --sea: #070b14; --land: #121a2b; --land-hi: #1b2a44; --land-hover: #22385c; --land-sel: #2a4a7a;
+  --grat: #13203a; --border: #2fd9ff; --ink: #e6f1ff; --muted: #8094b3; --panel: #0b111e; --line: #1c2a44;
+  --conflict: #ff4d6d; --geopolitics: #4cc9f0; --economy: #64f5c8; --activism: #ffd166; --warn: #ffd166; --focus: #2fd9ff;
+  --map-bg: radial-gradient(ellipse at 50% 40%, #0f1b33 0%, #070b14 70%);
+  --border-opacity: .55; --pin-glow: drop-shadow(0 0 4px currentColor);
+  --font-head: "Space Grotesk", "IBM Plex Sans", sans-serif; --font-data: "JetBrains Mono", ui-monospace, monospace;
+  --chip-radius: 999px; --title-transform: none; --title-fill: var(--ink);
 }
-:root[data-theme=light] { color-scheme: light }
+:root[data-palette=aurora] {
+  color-scheme: dark;
+  --bg: #0d0a1f; --sea: #0d0a1f; --land: #1e1838; --land-hi: #2c2352; --land-hover: #3a2e6b; --land-sel: #4b3a8c;
+  --grat: #1d1736; --border: #8a7bff; --ink: #f1ecff; --muted: #a9a0cc; --panel: #120e28; --line: #2a2350;
+  --conflict: #ff3cac; --geopolitics: #2bd2ff; --economy: #7cffcb; --activism: #ffb86b; --warn: #ffb86b; --focus: #ff3cac;
+  --map-bg: radial-gradient(ellipse at 20% 0%, rgb(255 60 172 / .22), transparent 55%), radial-gradient(ellipse at 85% 100%, rgb(43 210 255 / .22), transparent 55%), #0d0a1f;
+  --border-opacity: .5; --pin-glow: drop-shadow(0 0 5px rgb(255 255 255 / .35));
+  --font-head: "Space Grotesk", "IBM Plex Sans", sans-serif; --font-data: "IBM Plex Sans", sans-serif;
+  --chip-radius: 999px; --title-transform: none; --title-fill: transparent;
+}
+:root[data-palette=riso] {
+  color-scheme: light;
+  --bg: #f3efe4; --sea: #f3efe4; --land: #e3ddcd; --land-hi: #d6ccb2; --land-hover: #cfc2a3; --land-sel: #c2b28a;
+  --grat: #e2dac8; --border: #3b3a36; --ink: #141414; --muted: #5b574d; --panel: #f8f5ec; --line: #d9d2c0;
+  --conflict: #e8336f; --geopolitics: #0078bf; --economy: #00a95c; --activism: #e89a00; --warn: #a86a00; --focus: #0078bf;
+  --map-bg: radial-gradient(#d8d1bf 1px, transparent 1px) 0 0 / 6px 6px, #f3efe4;
+  --border-opacity: 1; --pin-glow: none;
+  --font-head: "Space Grotesk", "IBM Plex Sans", sans-serif; --font-data: "IBM Plex Sans", sans-serif;
+  --chip-radius: 4px; --title-transform: uppercase; --title-fill: var(--ink);
+}
 * { box-sizing: border-box; min-width: 0 }
 html, body { height: 100% }
 body {
@@ -78,7 +43,7 @@ body {
   font: 16px/1.55 "IBM Plex Sans", system-ui, sans-serif;
   display: flex; flex-direction: column; overflow-x: clip;
 }
-h1, h2, h3 { font-family: "IBM Plex Sans Condensed", "IBM Plex Sans", sans-serif; line-height: 1.1; text-wrap: balance }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.1; text-wrap: balance }
 a { color: var(--geopolitics) }
 button, input { font: inherit; color: inherit }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px }
@@ -90,14 +55,16 @@ button, input { font: inherit; color: inherit }
   display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between;
   padding: 14px max(2.5vw, 16px); border-bottom: 1px solid var(--line); background: var(--panel);
 }
-.brand h1 { margin: 0; font-size: 28px; font-weight: 600 }
+.brand h1 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -.01em; text-transform: var(--title-transform); color: var(--title-fill); background: linear-gradient(90deg, #ff3cac, #784ba0, #2bd2ff); -webkit-background-clip: text; background-clip: text }
+:root:not([data-palette=aurora]) .brand h1 { background: none }
 .brand .sub { margin: 2px 0 0; color: var(--muted); font-size: 14px }
 .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
 .chip {
   display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px;
-  border: 1px solid var(--line); border-radius: 999px; background: transparent; cursor: pointer; font-size: 14px;
+  border: 1px solid var(--line); border-radius: var(--chip-radius); background: transparent; cursor: pointer; font-size: 14px;
 }
-.chip b { font-weight: 600; color: var(--muted) }
+.chip b { font-weight: 600; color: var(--muted); font-family: var(--font-data) }
+:root[data-palette=riso] .chip { border: 1.5px solid var(--ink) }
 .chip:not(.on) { opacity: .5 }
 .chip:not(.on) .dot { background: transparent !important; box-shadow: inset 0 0 0 2px var(--muted) }
 .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block }
@@ -115,21 +82,22 @@ button, input { font: inherit; color: inherit }
 
 /* Stage */
 .stage { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 400px; min-height: 0 }
-.map-wrap { position: relative; background: var(--sea); min-height: 420px; overflow: hidden }
+.map-wrap { position: relative; background: var(--map-bg); min-height: 420px; overflow: hidden }
 #map { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none }
 #map:active { cursor: grabbing }
-.country { fill: var(--land); stroke: var(--border); stroke-width: .5; vector-effect: non-scaling-stroke; transition: fill .15s }
+.country { fill: var(--land); stroke: var(--border); stroke-opacity: var(--border-opacity); stroke-width: .55; vector-effect: non-scaling-stroke; transition: fill .15s }
 .country.involved { fill: var(--land-hi) }
 .country.hover { fill: var(--land-hover) }
 .country.selected { fill: var(--land-sel) }
 .country.disputed { fill: url(#hatch) }
 .graticule { fill: none; stroke: var(--grat); stroke-width: .5; vector-effect: non-scaling-stroke }
-.sphere { fill: var(--sea) }
-.pin { cursor: pointer; stroke: var(--panel); stroke-width: 1.5; vector-effect: non-scaling-stroke }
-.pin.conflict { fill: var(--conflict) }
-.pin.geopolitics { fill: var(--geopolitics) }
-.pin.activism { fill: var(--activism) }
-.pin.economy { fill: var(--economy) }
+.sphere { fill: transparent }
+.pin { cursor: pointer; filter: var(--pin-glow); stroke: var(--panel); stroke-width: 1.5; vector-effect: non-scaling-stroke }
+.pin.conflict { fill: var(--conflict); color: var(--conflict) }
+.pin.geopolitics { fill: var(--geopolitics); color: var(--geopolitics) }
+.pin.activism { fill: var(--activism); color: var(--activism) }
+:root[data-palette=riso] .pin { mix-blend-mode: multiply }
+.pin.economy { fill: var(--economy); color: var(--economy) }
 .pin.unverified { fill: var(--panel); stroke-width: 2.5 }
 .pin.unverified.conflict { stroke: var(--conflict) }
 .pin.unverified.geopolitics { stroke: var(--geopolitics) }
@@ -144,7 +112,7 @@ button, input { font: inherit; color: inherit }
 .tooltip {
   position: absolute; pointer-events: none; z-index: 5; max-width: 260px;
   background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px;
-  font-size: 13px; box-shadow: 0 4px 16px rgb(0 0 0 / .15);
+  font-size: 13px; box-shadow: 0 4px 16px rgb(0 0 0 / .25);
 }
 .tooltip strong { display: block; font-size: 14px }
 .zoom { position: absolute; left: 12px; top: 12px; display: grid; gap: 6px }
@@ -173,6 +141,13 @@ button, input { font: inherit; color: inherit }
 .list .t { font-weight: 500 }
 .list .m { grid-column: 2; font-size: 13px; color: var(--muted) }
 .empty { color: var(--muted); padding: 16px 0 }
+.list .when { grid-column: 2; font-family: var(--font-data); display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums }
+.list .when span:last-child { white-space: nowrap }
+.list .when span + span::before { content: "◷ "; }
+.list .when span:first-child::before { content: "↦ "; }
+.list-tools { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap }
+.sort { font-size: 14px; color: var(--muted); margin-left: auto }
+.sort select { font: inherit; font-size: 16px; min-height: 40px; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink) }
 
 #detail h2 { font-size: 28px; margin: 8px 0 8px }
 #detail h3 { font-size: 15px; margin: 22px 0 6px; text-transform: none; color: var(--muted); font-weight: 600 }
@@ -191,6 +166,9 @@ button, input { font: inherit; color: inherit }
 .facts { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 4px 12px; margin: 0 0 6px; font-size: 15px }
 .facts dt { color: var(--muted) }
 .facts dd { margin: 0 }
+.palette { display: inline-flex; border: 1px solid var(--line); border-radius: var(--chip-radius); overflow: hidden }
+.palette button { border: 0; background: transparent; min-height: 40px; padding: 0 12px; font-size: 13px; cursor: pointer; color: var(--muted) }
+.palette button[aria-pressed=true] { background: var(--line); color: var(--ink); font-weight: 600 }
 .persp { list-style: none; padding: 0; margin: 0 }
 .persp li { padding: 8px 0 8px 12px; border-left: 3px solid var(--line); margin-bottom: 8px }
 .persp b { display: block; font-size: 14px }

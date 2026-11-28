@@ -65,7 +65,8 @@
     q: "",
     verifiedOnly: false,
     country: null,       // { id, name } when a country is selected
-    selected: null       // entry id
+    selected: null,      // entry id
+    sort: "layer"        // "layer" or "latest"
   };
 
   // Country id/name -> entries
@@ -208,13 +209,25 @@
   }
 
   // ---------- Panel ----------
+  // Latest dated source of an entry, as a sortable "YYYY-MM-DD" string ("" if none).
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const latestDate = (e) => (e.sources || []).map((s) => String(s.date || "")).filter((d) => /^\d{4}/.test(d))
+    .map((d) => (d + "-00-00").slice(0, 10)).sort().pop() || "";
+  const fmtDate = (d) => {
+    if (!d) return "";
+    const [y, m, day] = d.split("-").map(Number);
+    return (day ? day + " " : "") + (m ? MONTHS[m - 1] + " " : "") + y;
+  };
+
   function renderList() {
-    const data = ENTRIES.filter(visible).sort((a, b) => Object.keys(LAYERS).indexOf(a.layer) - Object.keys(LAYERS).indexOf(b.layer) || a.title.localeCompare(b.title));
+    const byLayer = (a, b) => Object.keys(LAYERS).indexOf(a.layer) - Object.keys(LAYERS).indexOf(b.layer) || a.title.localeCompare(b.title);
+    const byLatest = (a, b) => latestDate(b).localeCompare(latestDate(a)) || a.title.localeCompare(b.title);
+    const data = ENTRIES.filter(visible).sort(state.sort === "latest" ? byLatest : byLayer);
     $("list-title").textContent = state.country ? state.country.label : "All entries";
     $("list-count").textContent = `(${data.length})`;
     $("clear-country").hidden = !state.country;
     $("list").innerHTML = data.length
-      ? data.map((e) => `<li><button data-id="${esc(e.id)}"><i class="dot ${esc(e.layer)}"></i><span class="t">${esc(e.title)}</span><span class="m">${esc(e.type)} · ${esc(e.status)}${e.verified ? "" : " · needs review"}</span></button></li>`).join("")
+      ? data.map((e) => `<li><button data-id="${esc(e.id)}"><i class="dot ${esc(e.layer)}"></i><span class="t">${esc(e.title)}</span><span class="m">${esc(e.type)} · ${esc(e.status)}${e.verified ? "" : " · needs review"}</span><span class="when">${e.since ? `<span>Since ${esc(e.since)}</span>` : ""}${latestDate(e) ? `<span>Latest source ${esc(fmtDate(latestDate(e)))}</span>` : `<span>Background entry</span>`}</span></button></li>`).join("")
       : `<li class="empty">No entries match. ${state.country ? "This country has no entries in the selected layers yet. Contributions welcome." : "Try another search or turn layers back on."}</li>`;
   }
 
@@ -280,12 +293,20 @@
     qTimer = setTimeout(() => { state.q = ev.target.value.trim().toLowerCase(); state.selected = null; render(); }, 120);
   });
   $("verified-only").addEventListener("change", (ev) => { state.verifiedOnly = ev.target.checked; render(); });
+  $("sort").addEventListener("change", (ev) => { state.sort = ev.target.value; render(); });
   $("clear-country").addEventListener("click", () => { state.country = null; render(); });
   $("list").addEventListener("click", (ev) => {
     const b = ev.target.closest("button[data-id]");
     if (b) select(b.dataset.id);
   });
   $("about-btn").addEventListener("click", () => $("about").showModal());
+  const setPalette = (p) => {
+    document.documentElement.dataset.palette = p;
+    document.querySelectorAll(".palette button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.palette === p));
+    try { localStorage.setItem("tgp-palette", p); } catch (_) { /* storage unavailable */ }
+  };
+  document.querySelectorAll(".palette button").forEach((x) => x.addEventListener("click", () => setPalette(x.dataset.palette)));
+  setPalette(document.documentElement.dataset.palette || "signal");
   svg.on("click", (ev) => { if (ev.target.tagName === "path" && ev.target.classList.contains("sphere")) { state.country = null; render(); } });
 
   function fromHash() {
