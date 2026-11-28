@@ -14,7 +14,7 @@
 window.ATLAS_META = {
   title: "TheGlobalPol",
   lastUpdated: "2026-11-28",
-  version: "0.1.0"
+  version: "0.2.0"
 };
 
 window.ATLAS_ENTRIES = [
