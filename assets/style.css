@@ -259,5 +259,5 @@ dialog .close { float: right; width: 44px; height: 44px; font-size: 24px; backgr
   .facts dt { margin-top: 6px }
 }
 
-:root[data-palette=noir] .pin { stroke: #0a0a0a; stroke-width: 1.2 }
-:root[data-palette=noir] .pin.unverified { stroke-width: 2 }
+:root[data-palette=noir] .pin:not(.unverified) { stroke: #0a0a0a; stroke-width: 1.2 }
+:root[data-palette=noir] .pin.unverified { stroke-width: 2; fill: #0a0a0a }
