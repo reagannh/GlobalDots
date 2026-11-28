@@ -3,7 +3,7 @@
   IDEA    a printed political atlas plate with marginal notes
   PICTURE the world map fills the stage; entries are pins with a side register
   COLOUR  sea-slate ground, paper land, three layer inks (red, blue, ochre)
-  TYPE    IBM Plex Sans Condensed for headings, Plex Sans for text
+  TYPE    Newsreader (headlines, like a newspaper), Public Sans (text), JetBrains Mono (dates)
 */
 /* ---------- Palettes: Mono = Light mode (default), Noir = Dark mode. Switch via <html data-palette="..."> ---------- */
 
@@ -15,8 +15,8 @@
   --conflict: #708238; --geopolitics: #0a0a0a; --economy: #b0dc4a; --gender: #8b5cf6; --activism: #5c5c5c; --warn: #5a6a2a; --focus: #0a0a0a;
   --map-bg: #f1f1f1;
   --border-opacity: 1; --pin-glow: none;
-  --font-head: "Space Grotesk", "IBM Plex Sans", sans-serif; --font-data: "JetBrains Mono", ui-monospace, monospace;
-  --chip-radius: 2px; --title-transform: uppercase; --title-fill: #0a0a0a;
+  --font-head: "Newsreader", Georgia, serif; --font-data: "JetBrains Mono", ui-monospace, monospace;
+  --chip-radius: 2px; --title-transform: none; --title-fill: #0a0a0a;
 }
 /* Minimal dark: black and greys, gold for conflicts only */
 :root[data-palette=noir] {
@@ -26,14 +26,14 @@
   --conflict: #e8b84a; --geopolitics: #ffffff; --economy: #a35b2e; --gender: #b794f6; --activism: #d4d4d4; --warn: #e8b84a; --focus: #e8b84a;
   --map-bg: #0a0a0a;
   --border-opacity: 1; --pin-glow: none;
-  --font-head: "Space Grotesk", "IBM Plex Sans", sans-serif; --font-data: "JetBrains Mono", ui-monospace, monospace;
-  --chip-radius: 2px; --title-transform: uppercase; --title-fill: #f2f2f2;
+  --font-head: "Newsreader", Georgia, serif; --font-data: "JetBrains Mono", ui-monospace, monospace;
+  --chip-radius: 2px; --title-transform: none; --title-fill: #f2f2f2;
 }
 * { box-sizing: border-box; min-width: 0 }
 html, body { height: 100% }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
-  font: 16px/1.55 "IBM Plex Sans", system-ui, sans-serif;
+  font: 16px/1.55 "Public Sans", system-ui, sans-serif;
   display: flex; flex-direction: column; overflow-x: clip;
 }
 h1, h2, h3 { font-family: var(--font-head); line-height: 1.1; text-wrap: balance }
@@ -48,7 +48,7 @@ button, input { font: inherit; color: inherit }
   display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between;
   padding: 14px max(2.5vw, 16px); border-bottom: 1px solid var(--line); background: var(--panel);
 }
-.brand h1 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -.01em; text-transform: var(--title-transform); color: var(--title-fill); }
+.brand h1 { margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -.015em; text-transform: var(--title-transform); color: var(--title-fill); }
 .brand .sub { margin: 2px 0 0; color: var(--muted); font-size: 14px }
 .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
 .chip {
@@ -133,7 +133,7 @@ button, input { font: inherit; color: inherit }
 }
 .list button:hover .t { text-decoration: underline }
 .list .dot { margin-top: 6px }
-.list .t { font-weight: 500 }
+.list .t { font-family: var(--font-head); font-size: 18px; font-weight: 600; line-height: 1.25 }
 .list .m { grid-column: 2; font-size: 13px; color: var(--muted) }
 .empty { color: var(--muted); padding: 16px 0 }
 .list .when { grid-column: 2; font-family: var(--font-data); display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums }
