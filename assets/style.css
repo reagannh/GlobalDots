@@ -5,17 +5,7 @@
   COLOUR  sea-slate ground, paper land, three layer inks (red, blue, ochre)
   TYPE    IBM Plex Sans Condensed for headings, Plex Sans for text
 */
-/* ---------- Palettes: Noir (default), Mono, Signal. Switch via <html data-palette="..."> ---------- */
-:root, :root[data-palette=signal] {
-  color-scheme: dark;
-  --bg: #070b14; --sea: #070b14; --land: #121a2b; --land-hi: #1b2a44; --land-hover: #22385c; --land-sel: #2a4a7a;
-  --grat: #13203a; --border: #2fd9ff; --ink: #e6f1ff; --muted: #8094b3; --panel: #0b111e; --line: #1c2a44;
-  --conflict: #9b7bff; --geopolitics: #ffffff; --economy: #8a96aa; --activism: #c9d1dd; --warn: #9b7bff; --focus: #9b7bff;
-  --map-bg: radial-gradient(ellipse at 50% 40%, #0f1b33 0%, #070b14 70%);
-  --border-opacity: .55; --pin-glow: none;
-  --font-head: "Space Grotesk", "IBM Plex Sans", sans-serif; --font-data: "JetBrains Mono", ui-monospace, monospace;
-  --chip-radius: 999px; --title-transform: none; --title-fill: var(--ink);
-}
+/* ---------- Palettes: Noir (default), Mono. Switch via <html data-palette="..."> ---------- */
 
 /* Minimal light: white and greys, olive for conflicts only */
 :root[data-palette=mono] {
@@ -29,7 +19,7 @@
   --chip-radius: 2px; --title-transform: uppercase; --title-fill: #0a0a0a;
 }
 /* Minimal dark (default): black and greys, gold for conflicts only */
-:root[data-palette=noir] {
+:root, :root[data-palette=noir] {
   color-scheme: dark;
   --bg: #0a0a0a; --sea: #0a0a0a; --land: #1a1a1a; --land-hi: #2a2a2a; --land-hover: #363636; --land-sel: #444444;
   --grat: #141414; --border: #4a4a4a; --ink: #f2f2f2; --muted: #9a9a9a; --panel: #0f0f0f; --line: #242424;
@@ -209,5 +199,3 @@ dialog .close { float: right; width: 44px; height: 44px; font-size: 24px; backgr
 :root[data-palette=noir] .pin.unverified { stroke-width: 2; fill: #0a0a0a }
 :root[data-palette=mono] .pin:not(.unverified) { stroke: #ffffff; stroke-width: 1.2 }
 :root[data-palette=mono] .pin.unverified { stroke-width: 2; fill: #ffffff }
-:root[data-palette=signal] .pin:not(.unverified) { stroke: #070b14; stroke-width: 1.2 }
-:root[data-palette=signal] .pin.unverified { stroke-width: 2; fill: #070b14 }
