@@ -7,23 +7,66 @@
 */
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#f4f2ec, #11161c);
-  --sea: light-dark(#dfe6ea, #18212b);
-  --land: light-dark(#fbfaf6, #273240);
-  --land-hi: light-dark(#ece6d6, #34445a);
-  --border: light-dark(#b9b4a6, #4a586b);
-  --ink: light-dark(#1d232a, #e9edf2);
-  --muted: light-dark(#5d6670, #9aa7b6);
-  --panel: light-dark(#ffffff, #161d25);
-  --line: light-dark(#e2ded3, #2b3642);
-  --conflict: light-dark(#c0392b, #ff6b5e);
-  --geopolitics: light-dark(#1f5f99, #5fa8ef);
-  --activism: light-dark(#b9770e, #f4b942);
-  --warn: light-dark(#8a5a00, #f4b942);
-  --focus: light-dark(#1f5f99, #8cc4ff);
+  --bg: #f4f2ec;
+  --sea: #cfdce4;
+  --land: #fbfaf6;
+  --land-hover: #e3dcc6;
+  --land-sel: #d8ccab;
+  --grat: #bccbd4;
+  --land-hi: #ece6d6;
+  --border: #b9b4a6;
+  --ink: #1d232a;
+  --muted: #5d6670;
+  --panel: #ffffff;
+  --line: #e2ded3;
+  --conflict: #c0392b;
+  --geopolitics: #1f5f99;
+  --activism: #b9770e;
+  --warn: #8a5a00;
+  --focus: #1f5f99;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) {
+    --bg: #11161c;
+    --sea: #0f1720;
+    --land: #273240;
+    --land-hover: #3e5068;
+    --land-sel: #4a6080;
+    --grat: #222d39;
+    --land-hi: #34445a;
+    --border: #4a586b;
+    --ink: #e9edf2;
+    --muted: #9aa7b6;
+    --panel: #161d25;
+    --line: #2b3642;
+    --conflict: #ff6b5e;
+    --geopolitics: #5fa8ef;
+    --activism: #f4b942;
+    --warn: #f4b942;
+    --focus: #8cc4ff;
+  }
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #11161c;
+  --sea: #0f1720;
+  --land: #273240;
+  --land-hover: #3e5068;
+  --land-sel: #4a6080;
+  --grat: #222d39;
+  --land-hi: #34445a;
+  --border: #4a586b;
+  --ink: #e9edf2;
+  --muted: #9aa7b6;
+  --panel: #161d25;
+  --line: #2b3642;
+  --conflict: #ff6b5e;
+  --geopolitics: #5fa8ef;
+  --activism: #f4b942;
+  --warn: #f4b942;
+  --focus: #8cc4ff;
 }
 :root[data-theme=light] { color-scheme: light }
-:root[data-theme=dark] { color-scheme: dark }
 * { box-sizing: border-box; min-width: 0 }
 html, body { height: 100% }
 body {
@@ -72,10 +115,10 @@ button, input { font: inherit; color: inherit }
 #map:active { cursor: grabbing }
 .country { fill: var(--land); stroke: var(--border); stroke-width: .5; vector-effect: non-scaling-stroke; transition: fill .15s }
 .country.involved { fill: var(--land-hi) }
-.country.hover { fill: light-dark(#e3dcc6, #3e5068) }
-.country.selected { fill: light-dark(#d8ccab, #4a6080) }
+.country.hover { fill: var(--land-hover) }
+.country.selected { fill: var(--land-sel) }
 .country.disputed { fill: url(#hatch) }
-.graticule { fill: none; stroke: light-dark(#c9d3d9, #222d39); stroke-width: .5; vector-effect: non-scaling-stroke }
+.graticule { fill: none; stroke: var(--grat); stroke-width: .5; vector-effect: non-scaling-stroke }
 .sphere { fill: var(--sea) }
 .pin { cursor: pointer; stroke: var(--panel); stroke-width: 1.5; vector-effect: non-scaling-stroke }
 .pin.conflict { fill: var(--conflict) }

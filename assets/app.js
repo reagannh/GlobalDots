@@ -6,10 +6,11 @@
   const META = window.ATLAS_META || {};
   const LAYERS = { conflict: "Conflict", geopolitics: "Geopolitics", activism: "Activism" };
 
-  // Base-map sources, tried in order. Drop a copy into data/ to work fully offline.
+  // Base-map sources, tried in order (CDN first, then a local copy in data/ if you add one).
   const MAP_SOURCES = [
-    "data/countries-50m.json",
     "https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json",
+    "https://unpkg.com/world-atlas@2.0.2/countries-50m.json",
+    "data/countries-50m.json",
     "https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json"
   ];
 
