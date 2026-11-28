@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping keep GlobalPol accurate.
+Thanks for helping keep GlobalDots accurate.
 
 ## Ways to help
 

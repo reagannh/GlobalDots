@@ -1,5 +1,5 @@
 /*
- * GlobalPol: dataset
+ * GlobalDots: dataset
  * ---------------------------------------------------------------
  * Each entry is one conflict, geopolitical issue or activist movement.
  * See data/SCHEMA.md for the field reference and NEUTRALITY.md for
@@ -12,9 +12,9 @@
  * current sources by a reviewer; the map shows a "Needs review" badge.
  */
 window.ATLAS_META = {
-  title: "The GlobalPol Project",
+  title: "GlobalDots",
   lastUpdated: "2026-11-28",
-  version: "0.10.0"
+  version: "0.11.0"
 };
 
 window.ATLAS_ENTRIES = [
@@ -1658,6 +1658,108 @@ window.ATLAS_ENTRIES = [
       { title: "Australia threatens legal action over under-16 social media ban breaches", publisher: "PetaPixel", url: "https://petapixel.com/2026/03/31/australia-threatens-legal-action-over-under-16-social-media-ban-breaches", date: "2026-03-31" }
     ],
     related: ["malaysia-politics"],
+    verified: true,
+    lastReviewed: "2026-11-28"
+  },
+  /* ===================== ARTIFICIAL INTELLIGENCE (tagged "ai") ===================== */
+  {
+    id: "eu-ai-act",
+    layer: "geopolitics",
+    tags: ["ai"],
+    type: "AI regulation",
+    title: "EU AI Act and the 'digital omnibus' delay",
+    countries: ["056", "276", "250"],
+    coords: [4.35, 50.85],
+    since: "2024 (AI Act adopted)",
+    status: "High-risk rules delayed to 2027–28 (provisional deal)",
+    summary: "The EU's AI Act, adopted in 2024, sets rules by level of risk, with the strictest obligations for 'high-risk' systems originally due from 2 August 2026. Citing missing technical standards and concerns about competitiveness, the European Commission proposed a 'Digital Omnibus on AI' in November 2025. On 7 May 2026 the European Parliament and Council reached a provisional agreement to apply standalone high-risk obligations from 2 December 2027 and those for AI embedded in regulated products from 2 August 2028.",
+    perspectives: [
+      { actor: "European Commission and industry groups", position: "Say the delay gives businesses time to comply once standards exist, and simplifies overlapping rules; some industry groups wanted bolder changes." },
+      { actor: "Digital rights advocates and some MEPs", position: "Warn that the delay lets high-risk systems reach the market without oversight and risks becoming deregulation." }
+    ],
+    keyFacts: [],
+    sources: [
+      { title: "The EU's Digital Omnibus on AI: what the provisional agreement really changes", publisher: "CMS", url: "https://cms.law/en/gbr/publication/The-EU-s-Digital-Omnibus-on-AI-What-the-Provisional-Agreement-Really-Changes", date: "2026-05" },
+      { title: "EU's AI Act delays let high-risk systems dodge oversight", publisher: "Tech Policy Press", url: "https://techpolicy.press/eus-ai-act-delays-let-highrisk-systems-dodge-oversight", date: "2026-04-02" },
+      { title: "European Commission delays full implementation of AI Act to 2027", publisher: "Euronews", url: "https://www.euronews.com/next/2025/11/19/european-commission-delays-full-implementation-of-ai-act-to-2027", date: "2025-11-19" }
+    ],
+    verified: true,
+    reviewNote: "Confirm formal adoption of the omnibus.",
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "autonomous-weapons-un",
+    layer: "geopolitics",
+    tags: ["ai"],
+    type: "Arms control",
+    title: "UN talks on lethal autonomous weapons ('killer robots')",
+    countries: ["756", "840", "643"],
+    coords: [6.14, 46.2],
+    since: "2014 (UN expert talks began)",
+    status: "Decision on treaty talks at Nov 2026 review conference (check outcome)",
+    summary: "States have discussed rules for weapons that can select and attack targets without human intervention under the UN Convention on Certain Conventional Weapons (CCW) since 2014. In September 2026 the expert group concluded three years of work; around 128 countries agreed a text defining such weapons, and 76 states back opening negotiations on a legally binding treaty. During the final week, US and Russian delegations removed a provision requiring human review of AI-selected targets. Because the CCW works by consensus, any state can block a negotiating mandate at the review conference held in Geneva on 16–20 November 2026.",
+    perspectives: [
+      { actor: "Treaty supporters (most states, the ICRC, Stop Killer Robots)", position: "Call for binding rules guaranteeing meaningful human control over the use of force." },
+      { actor: "United States and Russia", position: "Oppose a legally binding instrument, preferring non-binding guidance and existing international humanitarian law." }
+    ],
+    keyFacts: [],
+    sources: [
+      { title: "UN talks on killer robots end with calls for negotiations growing", publisher: "Human Rights Watch", url: "https://www.hrw.org/news/2026/09/07/un-talks-on-killer-robots-ends-with-calls-for-negotiations-growing", date: "2026-09-07" },
+      { title: "UN agrees text on lethal autonomous weapons", publisher: "The Express Tribune", url: "https://tribune.com.pk/story/2627648/un-agrees-text-on-lethal-autonomous-weapons", date: "2026-09" },
+      { title: "U.N. talks seek to rein in 'killer robots' as fears over AI weapons grow", publisher: "NPR (via OPB)", url: "https://www.opb.org/article/2026/11/16/u-n-talks-seek-to-rein-in-killer-robots-as-fears-grow-over-autonomous-weapons/", date: "2026-11-16" },
+      { title: "UN autonomous weapons talks: human oversight erodes", publisher: "Cloud Security Alliance", url: "https://labs.cloudsecurityalliance.org/research/csa-research-note-un-autonomous-weapons-treaty-oversight-202/", date: "2026-09-28" }
+    ],
+    verified: false,
+    reviewNote: "Add the outcome of the 16–20 November 2026 CCW Review Conference.",
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "ai-election-deepfakes",
+    layer: "geopolitics",
+    tags: ["ai", "digital"],
+    type: "Elections and disinformation",
+    title: "AI deepfakes in elections",
+    countries: ["840"],
+    coords: [-80.0, 36.0],
+    since: "2024",
+    status: "Growing",
+    summary: "As generative AI tools have become cheaper and better, election deepfakes have moved from rare incidents to a regular feature of campaigns. A Surfshark tally counts 52 to 74 election deepfake incidents a year worldwide since 2024, with US activity peaking at 34 incidents in January–September 2026 ahead of the midterms. Some US campaigns ran deepfake advertisements, and researchers reported foreign influence operations using AI-manipulated videos. By late 2025, 26 US states had passed laws banning or requiring disclosure of political deepfakes.",
+    perspectives: [
+      { actor: "Election and democracy researchers", position: "Warn that deepfakes erode trust and could be used to intimidate or suppress voters; urge AI companies and platforms to strengthen safeguards." },
+      { actor: "Some researchers", position: "Note that traditional sources such as elites and mainstream media still have more influence on voters than deepfakes." }
+    ],
+    keyFacts: [],
+    sources: [
+      { title: "Election-related deepfakes affected over 4.2B people globally", publisher: "Surfshark", url: "https://surfshark.com/research/chart/election-deepfakes", date: "2026-10-13" },
+      { title: "AI deepfakes blur reality in 2026 US midterm campaigns (Reuters)", publisher: "The Express Tribune", url: "https://tribune.com.pk/story/2599750/ai-deepfakes-blur-reality-in-2026-us-midterm-campaigns", date: "2026-03-28" },
+      { title: "The second AI election: testing the safeguards before November", publisher: "Brennan Center for Justice", url: "https://www.brennancenter.org/es/node/12495", date: "2026-09-23" },
+      { title: "AI's elections impact likely to grow next year, report warns", publisher: "Route Fifty", url: "https://www.route-fifty.com/artificial-intelligence/2025/12/ais-elections-impact-likely-grow-next-year-report-warns/410343/", date: "2025-12" }
+    ],
+    related: ["us-midterms-2026"],
+    verified: true,
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "ai-data-center-backlash",
+    layer: "activism",
+    tags: ["ai"],
+    type: "Local and environmental protest",
+    title: "United States: backlash against AI data centers",
+    countries: ["840"],
+    coords: [-84.46, 33.45],
+    since: "2024",
+    status: "Growing; nationwide protests in 2026",
+    summary: "Opposition to the rapid build-out of AI data centers has become a bipartisan local issue in the United States, over electricity bills, strain on the grid, water use, noise and land. According to Data Center Watch, local opposition blocked or delayed at least 75 projects worth about $130 billion in the first quarter of 2026, and at least 69 local governments had enacted bans by May. On 18 July 2026 opponents held 142 coordinated protests across 42 states, the first nationwide action of its kind.",
+    perspectives: [
+      { actor: "Residents and local groups", position: "Object to higher power bills, heavy water use, noise and secretive deals between developers and officials." },
+      { actor: "Industry and many state officials", position: "Present data centers as investments that bring tax revenue and jobs and are essential to AI competitiveness." }
+    ],
+    keyFacts: [],
+    sources: [
+      { title: "US data center protests go national as backlash grows (Reuters)", publisher: "Hawaii Tribune-Herald", url: "https://www.hawaiitribune-herald.com/2026/07/19/nation-world-news/us-data-center-protests-go-national-as-backlash-grows/", date: "2026-07-19" },
+      { title: "More than 75 data center build-outs worth $130 billion blocked in Q1 2026", publisher: "Tom's Hardware", url: "https://www.tomshardware.com/tech-industry/artificial-intelligence/more-than-75-data-center-build-outs-worth-usd130-billion-have-been-successfully-blocked-in-the-first-four-months-of-2026-bipartisan-opposition-mounts-nationwide-over-fears-of-soaring-power-and-water-costs", date: "2026-05" },
+      { title: "Community opposition emerges as new gatekeeper for AI data center expansion", publisher: "Data Center Frontier", url: "https://www.datacenterfrontier.com/site-selection/article/55359925/community-opposition-emerges-as-new-gatekeeper-for-ai-data-center-expansion", date: "2026" }
+    ],
     verified: true,
     lastReviewed: "2026-11-28"
   }

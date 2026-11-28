@@ -20,7 +20,7 @@ Entries live in `data/entries.js` as objects in the `window.ATLAS_ENTRIES` array
 | `verified` | yes | boolean | `true` only when checked against ≥2 independent, dated, current sources. |
 | `reviewNote` | no | string | What still needs checking. Shown in the panel. |
 | `related` | no | string[] | Ids of related entries, shown as links in the panel (e.g. a conflict and its economic impact). |
-| `tags` | no | string[] | Cross-cutting themes, shown as a filter whatever the layer. Allowed: `"gender"` (women's rights, feminist movements, gender-based violence) and `"digital"` (digital activism, online organising, internet shutdowns, platform regulation). Add new tags to `TAGS` in `assets/app.js` and `scripts/validate.js`. |
+| `tags` | no | string[] | Cross-cutting themes, shown as a filter whatever the layer. Allowed: `"gender"` (women's rights, feminist movements, gender-based violence) `"digital"` (digital activism, online organising, internet shutdowns, platform regulation) and `"ai"` (artificial intelligence: regulation, military use, elections, infrastructure). Visitors can select several themes at once; an entry is shown if it has any of them. Add new tags to `TAGS` in `assets/app.js` and `scripts/validate.js`. |
 | `hidden` | no | boolean | `true` keeps the entry in the file but hides it from the site. Note: the repository is public, so hidden entries can still be read on GitHub. |
 | `lastReviewed` | yes | `YYYY-MM-DD` | Update whenever you check an entry. |
 

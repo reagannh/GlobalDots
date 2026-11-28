@@ -1,6 +1,6 @@
 # Editorial and neutrality policy
 
-The GlobalPol Project covers subjects where words carry weight. This policy keeps the map accurate, fair and trustworthy for readers of any background. Every pull request that changes `data/entries.js` is reviewed against it.
+GlobalDots covers subjects where words carry weight. This policy keeps the map accurate, fair and trustworthy for readers of any background. Every pull request that changes `data/entries.js` is reviewed against it.
 
 ## 1. Facts versus claims
 

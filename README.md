@@ -1,4 +1,4 @@
-# The GlobalPol Project
+# GlobalDots
 
 *Being comprehensive and prudent.*
 
@@ -11,7 +11,7 @@ Every entry cites its sources, lists the stated positions of the main parties si
 ## Features
 
 - Four switchable layers: Conflicts, (Geo)politics (disputes, chokepoints, blocs, elections), Economic impact (energy, trade, food, sanctions), Activism
-- Theme filters that cut across layers: **Women & gender** and **Digital activism & rights**
+- Theme filters that cut across layers, which can be combined: **Women & gender**, **Digital activism & rights** and **AI**
 - Export the dataset as a spreadsheet: `node scripts/export-csv.js` writes `data/entries.csv`
 - Related entries are cross-linked (e.g. a war and its economic effects)
 - Click a country to see every entry that involves it
@@ -79,12 +79,12 @@ Boundaries are approximate and do not imply endorsement of any claim.
 
 ## Author
 
-Created and maintained by [@reagannh](https://github.com/reagannh). Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
+Created and maintained by [@reagannh](https://github.com/reagannh), built in collaboration with Claude (Anthropic's AI model), which helped write the code and research and draft entries. Every entry is checked against [NEUTRALITY.md](NEUTRALITY.md). Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
 - **Code**: [MIT](LICENSE)
-- **Dataset** (`data/entries.js`): [CC BY 4.0](DATA_LICENSE.md). Please credit "GlobalPol contributors".
+- **Dataset** (`data/entries.js`): [CC BY 4.0](DATA_LICENSE.md). Please credit "GlobalDots contributors".
 
 ## Disclaimer
 

@@ -11,7 +11,7 @@ vm.runInNewContext(fs.readFileSync(file, "utf8"), sandbox, { filename: "entries.
 const entries = sandbox.window.ATLAS_ENTRIES;
 
 const LAYERS = ["conflict", "geopolitics", "economy", "activism"];
-const TAGS = ["gender", "digital"];
+const TAGS = ["gender", "digital", "ai"];
 // Loaded words that NEUTRALITY.md asks contributors to avoid in the summary voice (quote them with attribution instead).
 const LOADED = ["terrorist regime", "freedom fighters", "puppet", "so-called", "evil", "heroic", "savage", "thugs", "martyr"];
 const errors = [], warnings = [];

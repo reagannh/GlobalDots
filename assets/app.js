@@ -1,4 +1,4 @@
-/* GlobalPol: map application (no build step; vanilla JS + d3 + topojson-client) */
+/* GlobalDots: map application (no build step; vanilla JS + d3 + topojson-client) */
 (() => {
   "use strict";
 
@@ -7,9 +7,9 @@
   const META = window.ATLAS_META || {};
   const LAYERS = { conflict: "Conflict", geopolitics: "(Geo)politics", economy: "Economic impact", activism: "Activism" };
   // Cross-cutting themes. An entry can carry several tags, whatever its layer.
-  const TAGS = { gender: "Women & gender", digital: "Digital activism & rights" };
+  const TAGS = { gender: "Women & gender", digital: "Digital activism & rights", ai: "AI" };
   // Each tag draws its own ring around a pin, at its own distance, so an entry can show both.
-  const RING_GAP = { gender: 3.5, digital: 6.5 };
+  const RING_GAP = { gender: 3.5, digital: 6.5, ai: 9.5 };
 
   // Base-map sources, tried in order (CDN first, then a local copy in data/ if you add one).
   const MAP_SOURCES = [
@@ -71,7 +71,7 @@
     country: null,       // { id, name } when a country is selected
     selected: null,      // entry id
     sort: "layer",       // "layer" or "latest"
-    tag: null,           // a key of TAGS, or null
+    tags: new Set(),     // selected theme tags; an entry matches if it has ANY of them
     range: null          // null, or { from, to } in years (either may be null = open-ended)
   };
 
@@ -97,7 +97,7 @@
   function visible(e) {
     if (!state.layers.has(e.layer)) return false;
     if (state.verifiedOnly && !e.verified) return false;
-    if (state.tag && !(e.tags || []).includes(state.tag)) return false;
+    if (state.tags.size && !(e.tags || []).some((t) => state.tags.has(t))) return false;
     if (state.range) {
       // An entry spans from its start year to the year of its latest dated source;
       // it matches when that span overlaps the chosen range.
@@ -168,7 +168,7 @@
     const sim = d3.forceSimulation(nodes)
       .force("x", d3.forceX((n) => n.ax).strength(0.35))
       .force("y", d3.forceY((n) => n.ay).strength(0.35))
-      .force("collide", d3.forceCollide((n) => (pinR(n.d) + 4.5) / k).iterations(3))
+      .force("collide", d3.forceCollide((n) => (pinR(n.d) + Math.max(4.5, ...(n.d.tags || []).map((t) => (RING_GAP[t] || 0) + 1.5))) / k).iterations(3))
       .stop();
     for (let i = 0; i < 160; i++) sim.tick();
     pos = new Map(nodes.map((n) => [n.d.id, [n.x, n.y]]));
@@ -279,7 +279,7 @@
     const byStart = (a, b) => (startYear(b) ?? -1) - (startYear(a) ?? -1) || a.title.localeCompare(b.title);
     const data = ENTRIES.filter(visible).sort(state.sort === "latest" ? byLatest : state.sort === "start" ? byStart : byLayer);
     const yearLabel = state.range ? ` · ${rangeLabel(state.range)}` : "";
-    $("list-title").textContent = (state.country ? state.country.label : "All entries") + (state.tag ? ` · ${TAGS[state.tag]}` : "") + yearLabel;
+    $("list-title").textContent = (state.country ? state.country.label : "All entries") + (state.tags.size ? ` · ${[...state.tags].map((t) => TAGS[t]).join(" or ")}` : "") + yearLabel;
     $("list-count").textContent = `(${data.length})`;
     $("csv-btn").textContent = `Download CSV (${data.length})`;
     $("clear-country").hidden = !state.country;
@@ -352,8 +352,9 @@
   });
   $("verified-only").addEventListener("change", (ev) => { state.verifiedOnly = ev.target.checked; render(); });
   document.querySelectorAll(".chip[data-tag]").forEach((btn) => btn.addEventListener("click", () => {
-    state.tag = state.tag === btn.dataset.tag ? null : btn.dataset.tag;
-    document.querySelectorAll(".chip[data-tag]").forEach((b) => { b.classList.toggle("on", state.tag === b.dataset.tag); b.setAttribute("aria-pressed", state.tag === b.dataset.tag); });
+    const t = btn.dataset.tag;
+    if (state.tags.has(t)) state.tags.delete(t); else state.tags.add(t);
+    btn.classList.toggle("on", state.tags.has(t)); btn.setAttribute("aria-pressed", state.tags.has(t));
     state.selected = null; render();
   }));
   $("sort").addEventListener("change", (ev) => { state.sort = ev.target.value; render(); });
@@ -376,7 +377,7 @@
     const csv = "\ufeff" + [cols.map((c) => c[0]).join(","), ...rows.map((e) => cols.map(([, f]) => cell(f(e))).join(","))].join("\r\n") + "\r\n";
     const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
     const a = document.createElement("a");
-    a.href = url; a.download = `globalpol-entries-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.href = url; a.download = `globaldots-entries-${new Date().toISOString().slice(0, 10)}.csv`;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 2000);
   });
