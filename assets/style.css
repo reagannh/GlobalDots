@@ -233,3 +233,5 @@ dialog .close { float: right; width: 44px; height: 44px; font-size: 24px; backgr
 .tagmark .ring { width: 9px; height: 9px; margin-right: 3px }
 
 .leader { stroke: var(--muted); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .7; pointer-events: none }
+.csv-btn { min-height: 40px; padding: 0 12px; font-size: 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); cursor: pointer }
+.csv-btn:hover { border-color: var(--muted) }

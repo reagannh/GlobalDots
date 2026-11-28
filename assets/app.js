@@ -277,6 +277,7 @@
     const yearLabel = state.range ? ` · ${rangeLabel(state.range)}` : "";
     $("list-title").textContent = (state.country ? state.country.label : "All entries") + (state.tag ? ` · ${TAGS[state.tag]}` : "") + yearLabel;
     $("list-count").textContent = `(${data.length})`;
+    $("csv-btn").textContent = `Download CSV (${data.length})`;
     $("clear-country").hidden = !state.country;
     $("list").innerHTML = data.length
       ? data.map((e) => `<li><button data-id="${esc(e.id)}"><i class="dot ${esc(e.layer)}"></i><span class="t">${esc(e.title)}</span><span class="m">${esc(e.type)} · ${esc(e.status)}${e.verified ? "" : " · needs review"}${(e.tags || []).map((t) => ` · <span class="tagmark"><i class="ring ${esc(t)}"></i>${esc(TAGS[t] || t)}</span>`).join("")}</span><span class="when">${e.since ? `<span>Since ${esc(e.since)}</span>` : ""}${latestDate(e) ? `<span>Latest source ${esc(fmtDate(latestDate(e)))}</span>` : `<span>Background entry</span>`}</span></button></li>`).join("")
@@ -352,6 +353,29 @@
     state.selected = null; render();
   }));
   $("sort").addEventListener("change", (ev) => { state.sort = ev.target.value; render(); });
+
+  // Download the entries currently listed (all of them when no filter is on) as a CSV for Excel / Sheets.
+  $("csv-btn").addEventListener("click", () => {
+    const rows = ENTRIES.filter(visible);
+    const cols = [
+      ["id", (e) => e.id], ["layer", (e) => LAYERS[e.layer] || e.layer], ["type", (e) => e.type], ["title", (e) => e.title],
+      ["tags", (e) => (e.tags || []).map((t) => TAGS[t] || t).join("; ")],
+      ["countries_iso_numeric", (e) => (e.countries || []).join(" ")], ["longitude", (e) => e.coords[0]], ["latitude", (e) => e.coords[1]],
+      ["since", (e) => e.since], ["status", (e) => e.status], ["summary", (e) => e.summary],
+      ["positions", (e) => (e.perspectives || []).map((p) => `${p.actor}: ${p.position}`).join(" || ")],
+      ["key_facts", (e) => (e.keyFacts || []).join(" || ")],
+      ["sources", (e) => (e.sources || []).map((s) => `${s.title} (${s.publisher}${s.date ? ", " + s.date : ""}) ${s.url}`).join(" || ")],
+      ["latest_source_date", latestDate], ["verified", (e) => (e.verified ? "yes" : "no")], ["last_reviewed", (e) => e.lastReviewed],
+      ["link", (e) => location.origin + location.pathname + "#" + e.id]
+    ];
+    const cell = (v) => { const t = String(v ?? ""); return /[",\n\r]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+    const csv = "\ufeff" + [cols.map((c) => c[0]).join(","), ...rows.map((e) => cols.map(([, f]) => cell(f(e))).join(","))].join("\r\n") + "\r\n";
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url; a.download = `globalpol-entries-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  });
   // Time filter, Google-style: Any time / Since YYYY / Custom range.
   const rangeLabel = (r) => !r ? "Any time" : r.to == null ? `Since ${r.from}` : r.from == null ? `Until ${r.to}` : r.from === r.to ? `${r.from}` : `${r.from}–${r.to}`;
   const setRange = (r) => {
