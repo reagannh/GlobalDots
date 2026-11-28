@@ -69,7 +69,8 @@
     country: null,       // { id, name } when a country is selected
     selected: null,      // entry id
     sort: "layer",       // "layer" or "latest"
-    tag: null            // a key of TAGS, or null
+    tag: null,           // a key of TAGS, or null
+    year: ""             // "" | "s:YYYY" (started in) | "a:YYYY" (active in)
   };
 
   // Country id/name -> entries
@@ -88,10 +89,18 @@
     return [...new Set([...a, ...b])];
   };
 
+  // Start year: the first 4-digit year in `since`; null for timeless entries (e.g. chokepoints).
+  const startYear = (e) => { const m = String(e.since || "").match(/\b(1[89]|20)\d{2}\b/); return m ? Number(m[0]) : null; };
+
   function visible(e) {
     if (!state.layers.has(e.layer)) return false;
     if (state.verifiedOnly && !e.verified) return false;
     if (state.tag && !(e.tags || []).includes(state.tag)) return false;
+    if (state.year) {
+      const [mode, y] = state.year.split(":"); const sy = startYear(e);
+      if (mode === "s" && sy !== Number(y)) return false;
+      if (mode === "a" && sy !== null && sy > Number(y)) return false;
+    }
     if (state.country) {
       const keys = [...(e.countries || []), ...(e.extraFeatures || [])];
       if (!keys.includes(state.country.id) && !keys.includes(state.country.name)) return false;
@@ -227,8 +236,10 @@
   function renderList() {
     const byLayer = (a, b) => Object.keys(LAYERS).indexOf(a.layer) - Object.keys(LAYERS).indexOf(b.layer) || a.title.localeCompare(b.title);
     const byLatest = (a, b) => latestDate(b).localeCompare(latestDate(a)) || a.title.localeCompare(b.title);
-    const data = ENTRIES.filter(visible).sort(state.sort === "latest" ? byLatest : byLayer);
-    $("list-title").textContent = (state.country ? state.country.label : "All entries") + (state.tag ? ` · ${TAGS[state.tag]}` : "");
+    const byStart = (a, b) => (startYear(b) ?? -1) - (startYear(a) ?? -1) || a.title.localeCompare(b.title);
+    const data = ENTRIES.filter(visible).sort(state.sort === "latest" ? byLatest : state.sort === "start" ? byStart : byLayer);
+    const yearLabel = state.year ? ` · ${state.year.startsWith("s:") ? "started" : "active"} ${state.year.slice(2)}` : "";
+    $("list-title").textContent = (state.country ? state.country.label : "All entries") + (state.tag ? ` · ${TAGS[state.tag]}` : "") + yearLabel;
     $("list-count").textContent = `(${data.length})`;
     $("clear-country").hidden = !state.country;
     $("list").innerHTML = data.length
@@ -305,6 +316,13 @@
     state.selected = null; render();
   }));
   $("sort").addEventListener("change", (ev) => { state.sort = ev.target.value; render(); });
+  {
+    const years = [...new Set(ENTRIES.map(startYear).filter((y) => y !== null))].sort((a, b) => b - a);
+    const thisYear = Math.max(...years, new Date().getFullYear());
+    const activeYears = []; for (let y = thisYear; y >= thisYear - 10; y--) activeYears.push(y);
+    $("year").innerHTML = `<option value="">All years</option><optgroup label="Started in">${years.map((y) => `<option value="s:${y}">Started in ${y}</option>`).join("")}</optgroup><optgroup label="Active in">${activeYears.map((y) => `<option value="a:${y}">Active in ${y}</option>`).join("")}</optgroup>`;
+    $("year").addEventListener("change", (ev) => { state.year = ev.target.value; state.selected = null; render(); });
+  }
   $("clear-country").addEventListener("click", () => { state.country = null; render(); });
   $("list").addEventListener("click", (ev) => {
     const b = ev.target.closest("button[data-id]");

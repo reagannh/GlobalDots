@@ -5,7 +5,7 @@
   COLOUR  sea-slate ground, paper land, three layer inks (red, blue, ochre)
   TYPE    IBM Plex Sans Condensed for headings, Plex Sans for text
 */
-/* ---------- Palettes: Mono (default), Noir. Switch via <html data-palette="..."> ---------- */
+/* ---------- Palettes: Mono = Light mode (default), Noir = Dark mode. Switch via <html data-palette="..."> ---------- */
 
 /* Minimal light (default): white and greys, olive for conflicts only */
 :root, :root[data-palette=mono] {
@@ -141,7 +141,9 @@ button, input { font: inherit; color: inherit }
 .list .when span + span::before { content: "◷ "; }
 .list .when span:first-child::before { content: "↦ "; }
 .list-tools { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap }
-.sort { font-size: 14px; color: var(--muted); margin-left: auto }
+.sort { font-size: 14px; color: var(--muted) }
+.list-tools { justify-content: flex-start; margin: 4px 0 6px }
+.sort { display: inline-flex; align-items: center; gap: 6px }
 .sort select { font: inherit; font-size: 16px; min-height: 40px; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink) }
 
 #detail h2 { font-size: 28px; margin: 8px 0 8px }
