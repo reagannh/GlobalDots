@@ -302,10 +302,10 @@
   $("about-btn").addEventListener("click", () => $("about").showModal());
   const setPalette = (p) => {
     document.documentElement.dataset.palette = p;
-    $("palette").value = p;
+    document.querySelectorAll(".palette button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.palette === p));
     try { localStorage.setItem("tgp-palette", p); } catch (_) { /* storage unavailable */ }
   };
-  $("palette").addEventListener("change", (ev) => setPalette(ev.target.value));
+  document.querySelectorAll(".palette button").forEach((x) => x.addEventListener("click", () => setPalette(x.dataset.palette)));
   setPalette(document.documentElement.dataset.palette || "noir");
   svg.on("click", (ev) => { if (ev.target.tagName === "path" && ev.target.classList.contains("sphere")) { state.country = null; render(); } });
 
