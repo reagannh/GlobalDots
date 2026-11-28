@@ -147,6 +147,7 @@
     root.attr("transform", ev.transform);
     gPins.selectAll("circle.pin").attr("r", (d) => pinR(d) / k);
     gPins.selectAll("circle.pulse").attr("r", (d) => pinR(d) / k);
+    gPins.selectAll("circle.tagring").attr("r", (d) => (pinR(d) + 3.5) / k);
   });
   svg.call(zoom).on("dblclick.zoom", null);
   $("zoom-in").onclick = () => svg.transition().duration(250).call(zoom.scaleBy, 1.6);
@@ -209,6 +210,10 @@
   function drawPins() {
     const data = ENTRIES.filter(visible);
     const pulses = data.filter((d) => d.layer === "conflict" && /^active/i.test(d.status || ""));
+    gPins.selectAll("circle.tagring").data(data.filter((d) => (d.tags || []).includes("gender")), (d) => d.id).join("circle")
+      .attr("class", "tagring gender")
+      .attr("r", (d) => (pinR(d) + 3.5) / k)
+      .attr("cx", (d) => projection(d.coords)[0]).attr("cy", (d) => projection(d.coords)[1]);
     gPins.selectAll("circle.pulse").data(pulses, (d) => d.id).join("circle")
       .attr("class", (d) => "pulse " + d.layer)
       .attr("r", (d) => pinR(d) / k)
@@ -247,7 +252,7 @@
     $("list-count").textContent = `(${data.length})`;
     $("clear-country").hidden = !state.country;
     $("list").innerHTML = data.length
-      ? data.map((e) => `<li><button data-id="${esc(e.id)}"><i class="dot ${esc(e.layer)}"></i><span class="t">${esc(e.title)}</span><span class="m">${esc(e.type)} · ${esc(e.status)}${e.verified ? "" : " · needs review"}${(e.tags || []).map((t) => ` · <span class="tagmark">${esc(TAGS[t] || t)}</span>`).join("")}</span><span class="when">${e.since ? `<span>Since ${esc(e.since)}</span>` : ""}${latestDate(e) ? `<span>Latest source ${esc(fmtDate(latestDate(e)))}</span>` : `<span>Background entry</span>`}</span></button></li>`).join("")
+      ? data.map((e) => `<li><button data-id="${esc(e.id)}"><i class="dot ${esc(e.layer)}"></i><span class="t">${esc(e.title)}</span><span class="m">${esc(e.type)} · ${esc(e.status)}${e.verified ? "" : " · needs review"}${(e.tags || []).map((t) => ` · <span class="tagmark"><i class="ring ${esc(t)}"></i>${esc(TAGS[t] || t)}</span>`).join("")}</span><span class="when">${e.since ? `<span>Since ${esc(e.since)}</span>` : ""}${latestDate(e) ? `<span>Latest source ${esc(fmtDate(latestDate(e)))}</span>` : `<span>Background entry</span>`}</span></button></li>`).join("")
       : `<li class="empty">No entries match. ${state.country ? "This country has no entries in the selected layers yet. Contributions welcome." : "Try another search or turn layers back on."}</li>`;
   }
 
@@ -260,7 +265,7 @@
       <div class="meta">
         <span class="badge ${esc(e.layer)}">${esc(LAYERS[e.layer] || e.layer)}</span>
         <span class="badge">${esc(e.type)}</span>
-        ${(e.tags || []).map((t) => `<span class="badge tag">${esc(TAGS[t] || t)}</span>`).join("")}
+        ${(e.tags || []).map((t) => `<span class="badge tag ${esc(t)}"><i class="ring ${esc(t)}"></i>${esc(TAGS[t] || t)}</span>`).join("")}
         ${e.verified ? "" : `<span class="badge warn" title="${esc(e.reviewNote || "Not yet checked against current sources")}">Needs review</span>`}
       </div>
       <h2>${esc(e.title)}</h2>

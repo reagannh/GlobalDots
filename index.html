@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <script>try { const p = localStorage.getItem("tgp-palette"); if (["mono", "noir"].includes(p)) document.documentElement.dataset.palette = p; } catch (_) {}</script>
-  <link rel="stylesheet" href="assets/style.css?v=0.8.3">
+  <link rel="stylesheet" href="assets/style.css?v=0.8.4">
 </head>
 <body>
   <header class="top">
@@ -22,7 +22,7 @@
       <button class="chip on" data-layer="geopolitics" aria-pressed="true"><i class="dot geopolitics"></i>(Geo)politics <b id="n-geopolitics"></b></button>
       <button class="chip on" data-layer="economy" aria-pressed="true"><i class="dot economy"></i>Economy <b id="n-economy"></b></button>
       <button class="chip on" data-layer="activism" aria-pressed="true"><i class="dot activism"></i>Activism <b id="n-activism"></b></button>
-      <button class="chip tagchip" data-tag="gender" aria-pressed="false">Women &amp; gender <b id="n-tag-gender"></b></button>
+      <button class="chip tagchip" data-tag="gender" aria-pressed="false"><i class="ring gender"></i>Women &amp; gender <b id="n-tag-gender"></b></button>
       <label class="search"><span class="sr">Search entries</span><input id="q" type="search" placeholder="Search a place, actor or topic" autocomplete="off"></label>
       <label class="toggle"><input id="verified-only" type="checkbox"> Reviewed entries only</label>
       <div class="palette" role="group" aria-label="Colour theme">
@@ -42,7 +42,7 @@
         <button id="zoom-reset" aria-label="Reset view">⟲</button>
       </div>
       <div id="map-status" class="map-status">Loading base map…</div>
-      <p class="disclaimer">Boundaries and names shown do not imply endorsement or acceptance by this project. Hatched areas have disputed or limited recognition. Hollow pins mark entries awaiting review.</p>
+      <p class="disclaimer">Boundaries and names shown do not imply endorsement or acceptance by this project. Hatched areas have disputed or limited recognition. Hollow pins mark entries awaiting review. A purple ring marks entries on women and gender.</p>
     </section>
 
     <aside class="panel" id="panel">
@@ -92,7 +92,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-  <script src="data/entries.js?v=0.8.3"></script>
-  <script src="assets/app.js?v=0.8.3"></script>
+  <script src="data/entries.js?v=0.8.4"></script>
+  <script src="assets/app.js?v=0.8.4"></script>
 </body>
 </html>
