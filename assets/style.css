@@ -5,7 +5,7 @@
   COLOUR  sea-slate ground, paper land, three layer inks (red, blue, ochre)
   TYPE    IBM Plex Sans Condensed for headings, Plex Sans for text
 */
-/* ---------- Palettes: Signal (default), Aurora, Riso. Switch via <html data-palette="..."> ---------- */
+/* ---------- Palettes: Signal (default), Aurora, Riso, Ocean, Lavender, Forest, Mono, Noir. Switch via <html data-palette="..."> ---------- */
 :root, :root[data-palette=signal] {
   color-scheme: dark;
   --bg: #070b14; --sea: #070b14; --land: #121a2b; --land-hi: #1b2a44; --land-hover: #22385c; --land-sel: #2a4a7a;
@@ -35,6 +35,62 @@
   --border-opacity: 1; --pin-glow: none;
   --font-head: "Space Grotesk", "IBM Plex Sans", sans-serif; --font-data: "IBM Plex Sans", sans-serif;
   --chip-radius: 4px; --title-transform: uppercase; --title-fill: var(--ink);
+}
+
+/* Light, blue on white */
+:root[data-palette=ocean] {
+  color-scheme: light;
+  --bg: #f5f8fc; --sea: #e3ecf7; --land: #ffffff; --land-hi: #dbe7f6; --land-hover: #c9dbf2; --land-sel: #b3cdee;
+  --grat: #d3e0f0; --border: #8fa9c9; --ink: #0b1f3a; --muted: #50637d; --panel: #ffffff; --line: #dde6f1;
+  --conflict: #e63946; --geopolitics: #1d4ed8; --economy: #0891b2; --activism: #f59e0b; --warn: #b45309; --focus: #1d4ed8;
+  --map-bg: linear-gradient(180deg, #eaf1fa, #dce8f6);
+  --border-opacity: 1; --pin-glow: drop-shadow(0 1px 2px rgb(11 31 58 / .25));
+  --font-head: "Space Grotesk", "IBM Plex Sans", sans-serif; --font-data: "JetBrains Mono", ui-monospace, monospace;
+  --chip-radius: 999px; --title-transform: none; --title-fill: #0b1f3a;
+}
+/* Light, lavender */
+:root[data-palette=lavender] {
+  color-scheme: light;
+  --bg: #f7f4fc; --sea: #ece5f8; --land: #ffffff; --land-hi: #e6dcf7; --land-hover: #d9cbf2; --land-sel: #c7b3ec;
+  --grat: #e0d6f2; --border: #a493c9; --ink: #221836; --muted: #5f5478; --panel: #ffffff; --line: #e7e0f3;
+  --conflict: #e11d48; --geopolitics: #6d28d9; --economy: #0d9488; --activism: #ea8c00; --warn: #a15c00; --focus: #6d28d9;
+  --map-bg: radial-gradient(ellipse at 70% 0%, #f3ecff, #e6dcf6 70%);
+  --border-opacity: 1; --pin-glow: drop-shadow(0 1px 3px rgb(109 40 217 / .3));
+  --font-head: "Space Grotesk", "IBM Plex Sans", sans-serif; --font-data: "IBM Plex Sans", sans-serif;
+  --chip-radius: 999px; --title-transform: none; --title-fill: #3b1a7a;
+}
+/* Dark, forest green */
+:root[data-palette=forest] {
+  color-scheme: dark;
+  --bg: #0b1510; --sea: #0b1510; --land: #14251c; --land-hi: #1d3527; --land-hover: #264634; --land-sel: #305a42;
+  --grat: #142219; --border: #7fdc9f; --ink: #e8f5ec; --muted: #8fae9a; --panel: #0e1a14; --line: #1d2f24;
+  --conflict: #ff6b6b; --geopolitics: #7dd3fc; --economy: #c4f25a; --activism: #ffd36b; --warn: #ffd36b; --focus: #c4f25a;
+  --map-bg: radial-gradient(ellipse at 50% 30%, #12261b 0%, #0b1510 70%);
+  --border-opacity: .45; --pin-glow: drop-shadow(0 0 4px currentColor);
+  --font-head: "Space Grotesk", "IBM Plex Sans", sans-serif; --font-data: "JetBrains Mono", ui-monospace, monospace;
+  --chip-radius: 6px; --title-transform: none; --title-fill: #e8f5ec;
+}
+/* Minimal: white, black, greys + bright accents */
+:root[data-palette=mono] {
+  color-scheme: light;
+  --bg: #ffffff; --sea: #f1f1f1; --land: #ffffff; --land-hi: #e4e4e4; --land-hover: #d6d6d6; --land-sel: #c4c4c4;
+  --grat: #e6e6e6; --border: #9a9a9a; --ink: #0a0a0a; --muted: #666666; --panel: #ffffff; --line: #e5e5e5;
+  --conflict: #ff3b30; --geopolitics: #0a84ff; --economy: #00c389; --activism: #ffb800; --warn: #a66f00; --focus: #0a84ff;
+  --map-bg: #f1f1f1;
+  --border-opacity: 1; --pin-glow: none;
+  --font-head: "Space Grotesk", "IBM Plex Sans", sans-serif; --font-data: "JetBrains Mono", ui-monospace, monospace;
+  --chip-radius: 2px; --title-transform: uppercase; --title-fill: #0a0a0a;
+}
+/* Minimal dark: black, greys + bright accents */
+:root[data-palette=noir] {
+  color-scheme: dark;
+  --bg: #0a0a0a; --sea: #0a0a0a; --land: #1a1a1a; --land-hi: #2a2a2a; --land-hover: #363636; --land-sel: #444444;
+  --grat: #161616; --border: #5c5c5c; --ink: #f2f2f2; --muted: #9a9a9a; --panel: #0f0f0f; --line: #242424;
+  --conflict: #ff453a; --geopolitics: #3fa9ff; --economy: #30e0a1; --activism: #ffd60a; --warn: #ffd60a; --focus: #ffd60a;
+  --map-bg: #0a0a0a;
+  --border-opacity: 1; --pin-glow: none;
+  --font-head: "Space Grotesk", "IBM Plex Sans", sans-serif; --font-data: "JetBrains Mono", ui-monospace, monospace;
+  --chip-radius: 2px; --title-transform: uppercase; --title-fill: #f2f2f2;
 }
 * { box-sizing: border-box; min-width: 0 }
 html, body { height: 100% }
@@ -166,9 +222,8 @@ button, input { font: inherit; color: inherit }
 .facts { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 4px 12px; margin: 0 0 6px; font-size: 15px }
 .facts dt { color: var(--muted) }
 .facts dd { margin: 0 }
-.palette { display: inline-flex; border: 1px solid var(--line); border-radius: var(--chip-radius); overflow: hidden }
-.palette button { border: 0; background: transparent; min-height: 40px; padding: 0 12px; font-size: 13px; cursor: pointer; color: var(--muted) }
-.palette button[aria-pressed=true] { background: var(--line); color: var(--ink); font-weight: 600 }
+.palette { font-size: 14px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px }
+.palette select { font: inherit; font-size: 16px; min-height: 40px; padding: 0 8px; border: 1px solid var(--line); border-radius: var(--chip-radius); background: var(--bg); color: var(--ink) }
 .persp { list-style: none; padding: 0; margin: 0 }
 .persp li { padding: 8px 0 8px 12px; border-left: 3px solid var(--line); margin-bottom: 8px }
 .persp b { display: block; font-size: 14px }

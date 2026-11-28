@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <script>try { const p = localStorage.getItem("tgp-palette"); if (["signal", "aurora", "riso"].includes(p)) document.documentElement.dataset.palette = p; } catch (_) {}</script>
-  <link rel="stylesheet" href="assets/style.css?v=0.3.0">
+  <script>try { const p = localStorage.getItem("tgp-palette"); if (["signal", "aurora", "riso", "ocean", "lavender", "forest", "mono", "noir"].includes(p)) document.documentElement.dataset.palette = p; } catch (_) {}</script>
+  <link rel="stylesheet" href="assets/style.css?v=0.4.0">
 </head>
 <body>
   <header class="top">
@@ -24,9 +24,18 @@
       <button class="chip on" data-layer="activism" aria-pressed="true"><i class="dot activism"></i>Activism <b id="n-activism"></b></button>
       <label class="search"><span class="sr">Search entries</span><input id="q" type="search" placeholder="Search a place, actor or topic" autocomplete="off"></label>
       <label class="toggle"><input id="verified-only" type="checkbox"> Reviewed entries only</label>
-      <div class="palette" role="group" aria-label="Colour theme">
-        <button data-palette="signal">Signal</button><button data-palette="aurora">Aurora</button><button data-palette="riso">Riso</button>
-      </div>
+      <label class="palette">Theme
+        <select id="palette">
+          <option value="signal">Signal · navy neon</option>
+          <option value="aurora">Aurora · indigo glow</option>
+          <option value="forest">Forest · dark green</option>
+          <option value="noir">Noir · black + accents</option>
+          <option value="ocean">Ocean · blue on white</option>
+          <option value="lavender">Lavender · soft purple</option>
+          <option value="mono">Mono · white + accents</option>
+          <option value="riso">Riso · print</option>
+        </select>
+      </label>
       <button id="about-btn" class="link-btn">About &amp; method</button>
     </div>
   </header>
@@ -76,7 +85,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-  <script src="data/entries.js?v=0.3.0"></script>
-  <script src="assets/app.js?v=0.3.0"></script>
+  <script src="data/entries.js?v=0.4.0"></script>
+  <script src="assets/app.js?v=0.4.0"></script>
 </body>
 </html>
