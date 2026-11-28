@@ -12,7 +12,7 @@
  * current sources by a reviewer; the map shows a "Needs review" badge.
  */
 window.ATLAS_META = {
-  title: "GlobalPol",
+  title: "The GlobalPol Project",
   lastUpdated: "2026-11-28",
   version: "0.8.0"
 };

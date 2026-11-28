@@ -1,4 +1,4 @@
-# GlobalPol
+# The GlobalPol Project
 
 *Being comprehensive and prudent.*
 
