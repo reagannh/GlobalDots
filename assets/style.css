@@ -1,0 +1,173 @@
+/*
+  VOICE   calm, reference-desk: an atlas, not a news ticker
+  IDEA    a printed political atlas plate with marginal notes
+  PICTURE the world map fills the stage; entries are pins with a side register
+  COLOUR  sea-slate ground, paper land, three layer inks (red, blue, ochre)
+  TYPE    IBM Plex Sans Condensed for headings, Plex Sans for text
+*/
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f4f2ec, #11161c);
+  --sea: light-dark(#dfe6ea, #18212b);
+  --land: light-dark(#fbfaf6, #273240);
+  --land-hi: light-dark(#ece6d6, #34445a);
+  --border: light-dark(#b9b4a6, #4a586b);
+  --ink: light-dark(#1d232a, #e9edf2);
+  --muted: light-dark(#5d6670, #9aa7b6);
+  --panel: light-dark(#ffffff, #161d25);
+  --line: light-dark(#e2ded3, #2b3642);
+  --conflict: light-dark(#c0392b, #ff6b5e);
+  --geopolitics: light-dark(#1f5f99, #5fa8ef);
+  --activism: light-dark(#b9770e, #f4b942);
+  --warn: light-dark(#8a5a00, #f4b942);
+  --focus: light-dark(#1f5f99, #8cc4ff);
+}
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark] { color-scheme: dark }
+* { box-sizing: border-box; min-width: 0 }
+html, body { height: 100% }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.55 "IBM Plex Sans", system-ui, sans-serif;
+  display: flex; flex-direction: column; overflow-x: clip;
+}
+h1, h2, h3 { font-family: "IBM Plex Sans Condensed", "IBM Plex Sans", sans-serif; line-height: 1.1; text-wrap: balance }
+a { color: var(--geopolitics) }
+button, input { font: inherit; color: inherit }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0) }
+.muted { color: var(--muted); font-weight: 400 }
+
+/* Header */
+.top {
+  display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between;
+  padding: 14px max(2.5vw, 16px); border-bottom: 1px solid var(--line); background: var(--panel);
+}
+.brand h1 { margin: 0; font-size: 28px; font-weight: 600 }
+.brand .sub { margin: 2px 0 0; color: var(--muted); font-size: 14px }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.chip {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px;
+  border: 1px solid var(--line); border-radius: 999px; background: transparent; cursor: pointer; font-size: 14px;
+}
+.chip b { font-weight: 600; color: var(--muted) }
+.chip:not(.on) { opacity: .5 }
+.chip:not(.on) .dot { background: transparent !important; box-shadow: inset 0 0 0 2px var(--muted) }
+.dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block }
+.dot.conflict { background: var(--conflict) }
+.dot.geopolitics { background: var(--geopolitics) }
+.dot.activism { background: var(--activism) }
+.search input {
+  min-height: 40px; width: 240px; padding: 0 12px; font-size: 16px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--bg);
+}
+.toggle { font-size: 14px; display: inline-flex; gap: 6px; align-items: center; cursor: pointer }
+.toggle input { width: 18px; height: 18px }
+.link-btn { background: none; border: 0; padding: 8px 4px; color: var(--geopolitics); cursor: pointer; text-decoration: underline; font-size: 14px }
+
+/* Stage */
+.stage { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 400px; min-height: 0 }
+.map-wrap { position: relative; background: var(--sea); min-height: 420px; overflow: hidden }
+#map { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none }
+#map:active { cursor: grabbing }
+.country { fill: var(--land); stroke: var(--border); stroke-width: .5; vector-effect: non-scaling-stroke; transition: fill .15s }
+.country.involved { fill: var(--land-hi) }
+.country.hover { fill: light-dark(#e3dcc6, #3e5068) }
+.country.selected { fill: light-dark(#d8ccab, #4a6080) }
+.country.disputed { fill: url(#hatch) }
+.graticule { fill: none; stroke: light-dark(#c9d3d9, #222d39); stroke-width: .5; vector-effect: non-scaling-stroke }
+.sphere { fill: var(--sea) }
+.pin { cursor: pointer; stroke: var(--panel); stroke-width: 1.5; vector-effect: non-scaling-stroke }
+.pin.conflict { fill: var(--conflict) }
+.pin.geopolitics { fill: var(--geopolitics) }
+.pin.activism { fill: var(--activism) }
+.pin.unverified { fill: var(--panel); stroke-width: 2.5 }
+.pin.unverified.conflict { stroke: var(--conflict) }
+.pin.unverified.geopolitics { stroke: var(--geopolitics) }
+.pin.unverified.activism { stroke: var(--activism) }
+.pin.active, .pin.unverified.active { stroke: var(--ink); stroke-width: 3 }
+.pulse { fill: none; stroke-width: 1.5; vector-effect: non-scaling-stroke; opacity: .6; pointer-events: none; animation: pulse 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center }
+.pulse.conflict { stroke: var(--conflict) }
+@keyframes pulse { from { transform: scale(1); opacity: .6 } to { transform: scale(2.6); opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .pulse { animation: none; display: none } }
+
+.tooltip {
+  position: absolute; pointer-events: none; z-index: 5; max-width: 260px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px;
+  font-size: 13px; box-shadow: 0 4px 16px rgb(0 0 0 / .15);
+}
+.tooltip strong { display: block; font-size: 14px }
+.zoom { position: absolute; left: 12px; top: 12px; display: grid; gap: 6px }
+.zoom button {
+  width: 44px; height: 44px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--panel); font-size: 20px; cursor: pointer;
+}
+.map-status { position: absolute; left: 50%; top: 50%; translate: -50% -50%; color: var(--muted); font-size: 15px; text-align: center; max-width: 80%; }
+.map-status:empty { display: none }
+.disclaimer {
+  position: absolute; left: 12px; bottom: 8px; right: 12px; margin: 0;
+  font-size: 13px; color: var(--muted); pointer-events: none;
+}
+
+/* Panel */
+.panel { background: var(--panel); border-left: 1px solid var(--line); overflow-y: auto; padding: 18px 20px 32px }
+.panel-h { margin: 0 0 6px; font-size: 22px; font-weight: 600 }
+.list { list-style: none; margin: 8px 0 0; padding: 0 }
+.list li { border-bottom: 1px solid var(--line) }
+.list button {
+  display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 4px 10px; width: 100%; text-align: left;
+  background: none; border: 0; padding: 12px 2px; cursor: pointer; min-height: 44px;
+}
+.list button:hover .t { text-decoration: underline }
+.list .dot { margin-top: 6px }
+.list .t { font-weight: 500 }
+.list .m { grid-column: 2; font-size: 13px; color: var(--muted) }
+.empty { color: var(--muted); padding: 16px 0 }
+
+#detail h2 { font-size: 28px; margin: 8px 0 8px }
+#detail h3 { font-size: 15px; margin: 22px 0 6px; text-transform: none; color: var(--muted); font-weight: 600 }
+#detail p { margin: 0 0 10px }
+.back { background: none; border: 0; padding: 6px 0; color: var(--geopolitics); cursor: pointer; font-size: 14px; min-height: 44px }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px }
+.badge { display: inline-block; font-size: 13px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap }
+.badge.conflict { color: var(--conflict); border-color: currentColor }
+.badge.geopolitics { color: var(--geopolitics); border-color: currentColor }
+.badge.activism { color: var(--activism); border-color: currentColor }
+.badge.warn { color: var(--warn); border-color: currentColor }
+.facts { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 4px 12px; margin: 0 0 6px; font-size: 15px }
+.facts dt { color: var(--muted) }
+.facts dd { margin: 0 }
+.persp { list-style: none; padding: 0; margin: 0 }
+.persp li { padding: 8px 0 8px 12px; border-left: 3px solid var(--line); margin-bottom: 8px }
+.persp b { display: block; font-size: 14px }
+.keyfacts { padding-left: 18px; margin: 0 }
+.sources { padding-left: 18px; margin: 0; font-size: 15px }
+.sources li { margin-bottom: 6px; overflow-wrap: anywhere }
+.sources small { color: var(--muted) }
+.reviewed { font-size: 13px; color: var(--muted); margin-top: 20px }
+
+dialog {
+  max-width: 620px; width: calc(100% - 32px); border: 1px solid var(--line); border-radius: 12px;
+  background: var(--panel); color: var(--ink); padding: 24px 28px;
+}
+dialog::backdrop { background: rgb(0 0 0 / .4) }
+dialog h2 { margin-top: 0; font-size: 26px }
+dialog h3 { font-size: 17px; margin: 18px 0 4px }
+dialog .close { float: right; width: 44px; height: 44px; font-size: 24px; background: none; border: 0; cursor: pointer }
+
+/* Narrow layouts: map on top, register below */
+@media (max-width: 900px) {
+  body { display: block }
+  .stage { display: block }
+  .map-wrap { height: clamp(300px, 80vw, 62vh); min-height: 0 }
+  .panel { border-left: 0; border-top: 1px solid var(--line); overflow: visible }
+  .search input { width: 100% }
+  .search { flex: 1 1 200px }
+}
+@media (max-width: 600px) {
+  .brand h1 { font-size: 24px }
+  .chip { padding: 0 10px; font-size: 13px }
+  .disclaimer { font-size: 12px }
+  .facts { grid-template-columns: minmax(0, 1fr) }
+  .facts dt { margin-top: 6px }
+}

@@ -1,0 +1,320 @@
+/* TheGlobalPol: map application (no build step; vanilla JS + d3 + topojson-client) */
+(() => {
+  "use strict";
+
+  const ENTRIES = (window.ATLAS_ENTRIES || []).slice();
+  const META = window.ATLAS_META || {};
+  const LAYERS = { conflict: "Conflict", geopolitics: "Geopolitics", activism: "Activism" };
+
+  // Base-map sources, tried in order. Drop a copy into data/ to work fully offline.
+  const MAP_SOURCES = [
+    "data/countries-50m.json",
+    "https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json",
+    "https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json"
+  ];
+
+  // Natural Earth abbreviations -> fuller display names (UN-style where applicable).
+  const NAME_FIX = {
+    "Dem. Rep. Congo": "Democratic Republic of the Congo",
+    "Central African Rep.": "Central African Republic",
+    "Bosnia and Herz.": "Bosnia and Herzegovina",
+    "S. Sudan": "South Sudan",
+    "Dominican Rep.": "Dominican Republic",
+    "Eq. Guinea": "Equatorial Guinea",
+    "Solomon Is.": "Solomon Islands",
+    "Marshall Is.": "Marshall Islands",
+    "Cayman Is.": "Cayman Islands",
+    "Faeroe Is.": "Faroe Islands",
+    "Fr. Polynesia": "French Polynesia",
+    "Fr. S. Antarctic Lands": "French Southern Territories",
+    "Heard I. and McDonald Is.": "Heard Island and McDonald Islands",
+    "St. Vin. and Gren.": "Saint Vincent and the Grenadines",
+    "St. Kitts and Nevis": "Saint Kitts and Nevis",
+    "Antigua and Barb.": "Antigua and Barbuda",
+    "São Tomé and Principe": "São Tomé and Príncipe",
+    "Côte d'Ivoire": "Côte d'Ivoire",
+    "eSwatini": "Eswatini",
+    "Macedonia": "North Macedonia",
+    "Turkey": "Türkiye",
+    "Czechia": "Czechia",
+    "W. Sahara": "Western Sahara",
+    "N. Cyprus": "Northern Cyprus",
+    "Falkland Is.": "Falkland Islands (Malvinas)",
+    "Palestine": "State of Palestine"
+  };
+
+  // Areas drawn with hatching. Notes are factual descriptions of status, not judgements.
+  const DISPUTED = {
+    "Western Sahara": "Listed by the UN as a Non-Self-Governing Territory; status disputed between Morocco and the Polisario Front.",
+    "Kosovo": "Declared independence from Serbia in 2008; recognized by about half of UN member states.",
+    "Northern Cyprus": "Self-declared state recognized only by Türkiye; internationally considered part of the Republic of Cyprus.",
+    "Somaliland": "Declared independence from Somalia in 1991; has very limited international recognition.",
+    "Taiwan": "Governed separately since 1949 and claimed by the People's Republic of China; formal diplomatic recognition is limited.",
+    "State of Palestine": "UN non-member observer state recognized by a majority of UN member states; parts are under Israeli occupation.",
+    "Falkland Islands (Malvinas)": "Administered by the United Kingdom; sovereignty claimed by Argentina."
+  };
+
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const safeUrl = (u) => /^https?:\/\//i.test(String(u || "")) ? String(u) : "#";
+  const $ = (id) => document.getElementById(id);
+
+  // ---------- State ----------
+  const state = {
+    layers: new Set(Object.keys(LAYERS)),
+    q: "",
+    verifiedOnly: false,
+    country: null,       // { id, name } when a country is selected
+    selected: null       // entry id
+  };
+
+  // Country id/name -> entries
+  const byCountry = new Map();
+  for (const e of ENTRIES) {
+    for (const c of [...(e.countries || []), ...(e.extraFeatures || [])]) {
+      if (!byCountry.has(c)) byCountry.set(c, []);
+      byCountry.get(c).push(e);
+    }
+  }
+  const featureKey = (f) => (f.id != null && f.id !== "" ? String(f.id) : f.properties.name);
+  const displayName = (f) => NAME_FIX[f.properties.name] || f.properties.name;
+  const entriesForFeature = (f) => {
+    const a = byCountry.get(String(f.id)) || [];
+    const b = byCountry.get(f.properties.name) || [];
+    return [...new Set([...a, ...b])];
+  };
+
+  function visible(e) {
+    if (!state.layers.has(e.layer)) return false;
+    if (state.verifiedOnly && !e.verified) return false;
+    if (state.country) {
+      const keys = [...(e.countries || []), ...(e.extraFeatures || [])];
+      if (!keys.includes(state.country.id) && !keys.includes(state.country.name)) return false;
+    }
+    if (state.q) {
+      const hay = [e.title, e.type, e.summary, e.status, ...(e.perspectives || []).map((p) => p.actor + " " + p.position)].join(" ").toLowerCase();
+      if (!hay.includes(state.q)) return false;
+    }
+    return true;
+  }
+
+  // ---------- Header counts ----------
+  $("updated").textContent = META.lastUpdated ? `Data last updated ${META.lastUpdated}.` : "";
+  for (const k of Object.keys(LAYERS)) $("n-" + k).textContent = ENTRIES.filter((e) => e.layer === k).length;
+
+  // ---------- Map ----------
+  const svg = d3.select("#map");
+  const defs = svg.append("defs");
+  const hatch = defs.append("pattern").attr("id", "hatch").attr("patternUnits", "userSpaceOnUse")
+    .attr("width", 5).attr("height", 5).attr("patternTransform", "rotate(45)");
+  hatch.append("rect").attr("width", 5).attr("height", 5).attr("class", "hatch-bg").style("fill", "var(--land)");
+  hatch.append("line").attr("x1", 0).attr("y1", 0).attr("x2", 0).attr("y2", 5).style("stroke", "var(--border)").style("stroke-width", 1.4);
+
+  const root = svg.append("g");
+  const gSphere = root.append("path").attr("class", "sphere");
+  const gGrat = root.append("path").attr("class", "graticule");
+  const gCountries = root.append("g");
+  const gPins = root.append("g");
+  const tooltip = $("tooltip");
+
+  const projection = d3.geoNaturalEarth1();
+  const path = d3.geoPath(projection);
+  const graticule = d3.geoGraticule10();
+  let features = [];
+  let k = 1;
+
+  const zoom = d3.zoom().scaleExtent([1, 12]).on("zoom", (ev) => {
+    k = ev.transform.k;
+    root.attr("transform", ev.transform);
+    gPins.selectAll("circle.pin").attr("r", (d) => pinR(d) / k);
+    gPins.selectAll("circle.pulse").attr("r", (d) => pinR(d) / k);
+  });
+  svg.call(zoom).on("dblclick.zoom", null);
+  $("zoom-in").onclick = () => svg.transition().duration(250).call(zoom.scaleBy, 1.6);
+  $("zoom-out").onclick = () => svg.transition().duration(250).call(zoom.scaleBy, 1 / 1.6);
+  $("zoom-reset").onclick = () => svg.transition().duration(350).call(zoom.transform, d3.zoomIdentity);
+
+  const pinR = (d) => (d.layer === "conflict" ? 7 : 6);
+
+  function layout() {
+    const el = $("map");
+    const W = el.clientWidth, H = el.clientHeight;
+    if (!W || !H) return;
+    projection.fitExtent([[10, 10], [W - 10, H - 30]], { type: "Sphere" });
+    gSphere.datum({ type: "Sphere" }).attr("d", path);
+    gGrat.datum(graticule).attr("d", path);
+    gCountries.selectAll("path").attr("d", path);
+    gPins.selectAll("circle").attr("cx", (d) => projection(d.coords)[0]).attr("cy", (d) => projection(d.coords)[1]);
+  }
+  const ro = new ResizeObserver(layout);
+  ro.observe($("map"));
+
+  function placeTooltip(ev, html) {
+    const box = $("map").getBoundingClientRect();
+    tooltip.innerHTML = html;
+    tooltip.hidden = false;
+    let x = ev.clientX - box.left + 14, y = ev.clientY - box.top + 14;
+    const tw = tooltip.offsetWidth, th = tooltip.offsetHeight;
+    if (x + tw > box.width - 8) x = ev.clientX - box.left - tw - 14;
+    if (y + th > box.height - 8) y = ev.clientY - box.top - th - 14;
+    tooltip.style.left = Math.max(4, x) + "px";
+    tooltip.style.top = Math.max(4, y) + "px";
+  }
+  const hideTooltip = () => { tooltip.hidden = true; };
+
+  function drawCountries() {
+    gCountries.selectAll("path")
+      .data(features, featureKey)
+      .join("path")
+      .attr("class", (f) => {
+        const n = displayName(f);
+        return "country" + (DISPUTED[n] ? " disputed" : "") + (entriesForFeature(f).length ? " involved" : "");
+      })
+      .attr("d", path)
+      .on("mousemove", (ev, f) => {
+        d3.select(ev.currentTarget).classed("hover", true);
+        const n = displayName(f);
+        const cnt = entriesForFeature(f).length;
+        placeTooltip(ev, `<strong>${esc(n)}</strong>${DISPUTED[n] ? `<div>${esc(DISPUTED[n])}</div>` : ""}<div class="muted">${cnt ? `${cnt} entr${cnt === 1 ? "y" : "ies"}. Click to filter.` : "No entries yet."}</div>`);
+      })
+      .on("mouseleave", (ev) => { d3.select(ev.currentTarget).classed("hover", false); hideTooltip(); })
+      .on("click", (ev, f) => {
+        const n = displayName(f);
+        state.country = { id: String(f.id ?? ""), name: f.properties.name, label: n };
+        state.selected = null;
+        if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+        render();
+      });
+  }
+
+  function drawPins() {
+    const data = ENTRIES.filter(visible);
+    const pulses = data.filter((d) => d.layer === "conflict" && /^active/i.test(d.status || ""));
+    gPins.selectAll("circle.pulse").data(pulses, (d) => d.id).join("circle")
+      .attr("class", (d) => "pulse " + d.layer)
+      .attr("r", (d) => pinR(d) / k)
+      .attr("cx", (d) => projection(d.coords)[0]).attr("cy", (d) => projection(d.coords)[1]);
+    gPins.selectAll("circle.pin").data(data, (d) => d.id).join("circle")
+      .attr("class", (d) => `pin ${d.layer}${d.verified ? "" : " unverified"}${state.selected === d.id ? " active" : ""}`)
+      .attr("r", (d) => pinR(d) / k)
+      .attr("cx", (d) => projection(d.coords)[0]).attr("cy", (d) => projection(d.coords)[1])
+      .attr("tabindex", 0).attr("role", "button").attr("aria-label", (d) => d.title)
+      .on("mousemove", (ev, d) => placeTooltip(ev, `<strong>${esc(d.title)}</strong><div>${esc(d.type)} · ${esc(d.status)}</div>`))
+      .on("mouseleave", hideTooltip)
+      .on("click", (ev, d) => { ev.stopPropagation(); select(d.id); })
+      .on("keydown", (ev, d) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); select(d.id); } })
+      .raise();
+    gCountries.selectAll("path").classed("selected", (f) => !!state.country && (String(f.id) === state.country.id || f.properties.name === state.country.name));
+  }
+
+  // ---------- Panel ----------
+  function renderList() {
+    const data = ENTRIES.filter(visible).sort((a, b) => Object.keys(LAYERS).indexOf(a.layer) - Object.keys(LAYERS).indexOf(b.layer) || a.title.localeCompare(b.title));
+    $("list-title").textContent = state.country ? state.country.label : "All entries";
+    $("list-count").textContent = `(${data.length})`;
+    $("clear-country").hidden = !state.country;
+    $("list").innerHTML = data.length
+      ? data.map((e) => `<li><button data-id="${esc(e.id)}"><i class="dot ${esc(e.layer)}"></i><span class="t">${esc(e.title)}</span><span class="m">${esc(e.type)} · ${esc(e.status)}${e.verified ? "" : " · needs review"}</span></button></li>`).join("")
+      : `<li class="empty">No entries match. ${state.country ? "This country has no entries in the selected layers yet. Contributions welcome." : "Try another search or turn layers back on."}</li>`;
+  }
+
+  function renderDetail(e) {
+    const persp = (e.perspectives || []).filter((p) => p && p.actor);
+    const facts = (e.keyFacts || []).filter(Boolean);
+    $("detail").innerHTML = `
+      <button class="back" id="back">← Back to list</button>
+      <div class="meta">
+        <span class="badge ${esc(e.layer)}">${esc(LAYERS[e.layer] || e.layer)}</span>
+        <span class="badge">${esc(e.type)}</span>
+        ${e.verified ? "" : `<span class="badge warn" title="${esc(e.reviewNote || "Not yet checked against current sources")}">Needs review</span>`}
+      </div>
+      <h2>${esc(e.title)}</h2>
+      <dl class="facts">
+        <dt>Status</dt><dd>${esc(e.status)}</dd>
+        ${e.since ? `<dt>Since</dt><dd>${esc(e.since)}</dd>` : ""}
+      </dl>
+      <p>${esc(e.summary)}</p>
+      ${facts.length ? `<h3>Key facts</h3><ul class="keyfacts">${facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
+      ${persp.length ? `<h3>Stated positions</h3><ul class="persp">${persp.map((p) => `<li><b>${esc(p.actor)}</b>${esc(p.position)}</li>`).join("")}</ul>` : ""}
+      <h3>Sources</h3>
+      <ol class="sources">${(e.sources || []).map((s) => `<li><a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a><br><small>${esc(s.publisher)}${s.date ? " · " + esc(s.date) : ""}</small></li>`).join("")}</ol>
+      <p class="reviewed">Last reviewed ${esc(e.lastReviewed || "—")}.${e.reviewNote ? " " + esc(e.reviewNote) : ""} Spotted an error? Open an issue on GitHub.</p>`;
+    $("back").onclick = () => select(null);
+  }
+
+  function render() {
+    drawPins();
+    const e = state.selected && ENTRIES.find((x) => x.id === state.selected);
+    $("list-view").hidden = !!e;
+    $("detail").hidden = !e;
+    if (e) renderDetail(e); else renderList();
+  }
+
+  function select(id) {
+    state.selected = id;
+    if (id) history.replaceState(null, "", "#" + id);
+    else history.replaceState(null, "", location.pathname + location.search);
+    render();
+    if (id) {
+      $("panel").scrollTop = 0;
+      if (window.matchMedia("(max-width: 900px)").matches) $("panel").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  // ---------- Controls ----------
+  document.querySelectorAll(".chip[data-layer]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const l = btn.dataset.layer;
+      if (state.layers.has(l)) state.layers.delete(l); else state.layers.add(l);
+      btn.classList.toggle("on", state.layers.has(l));
+      btn.setAttribute("aria-pressed", state.layers.has(l));
+      render();
+    });
+  });
+  let qTimer;
+  $("q").addEventListener("input", (ev) => {
+    clearTimeout(qTimer);
+    qTimer = setTimeout(() => { state.q = ev.target.value.trim().toLowerCase(); state.selected = null; render(); }, 120);
+  });
+  $("verified-only").addEventListener("change", (ev) => { state.verifiedOnly = ev.target.checked; render(); });
+  $("clear-country").addEventListener("click", () => { state.country = null; render(); });
+  $("list").addEventListener("click", (ev) => {
+    const b = ev.target.closest("button[data-id]");
+    if (b) select(b.dataset.id);
+  });
+  $("about-btn").addEventListener("click", () => $("about").showModal());
+  svg.on("click", (ev) => { if (ev.target.tagName === "path" && ev.target.classList.contains("sphere")) { state.country = null; render(); } });
+
+  function fromHash() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    state.selected = ENTRIES.some((e) => e.id === id) ? id : null;
+    render();
+  }
+  window.addEventListener("hashchange", fromHash);
+
+  // ---------- Load base map ----------
+  async function loadTopology() {
+    for (const url of MAP_SOURCES) {
+      try {
+        const res = await fetch(url);
+        if (res.ok) return await res.json();
+      } catch (_) { /* try next source */ }
+    }
+    throw new Error("No base map source could be loaded.");
+  }
+
+  fromHash();
+  loadTopology()
+    .then((topo) => {
+      features = topojson.feature(topo, topo.objects.countries).features
+        .filter((f) => f.properties.name !== "Antarctica");
+      drawCountries();
+      layout();
+      drawPins();
+      $("map-status").textContent = "";
+    })
+    .catch(() => {
+      $("map-status").textContent = "The base map could not be loaded. Check your connection, or add data/countries-50m.json (see README). Entries are still listed on the right.";
+      layout();
+      drawPins();
+    });
+})();

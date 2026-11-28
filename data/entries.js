@@ -1,0 +1,941 @@
+/*
+ * TheGlobalPol: dataset
+ * ---------------------------------------------------------------
+ * Each entry is one conflict, geopolitical issue or activist movement.
+ * See data/SCHEMA.md for the field reference and NEUTRALITY.md for
+ * the editorial rules every entry must follow.
+ *
+ * `countries` uses ISO 3166-1 numeric codes as 3-character strings
+ * (these match the ids in the Natural Earth / world-atlas base map).
+ * `coords` is [longitude, latitude] for the map marker.
+ * `verified: false` means the entry has not yet been checked against
+ * current sources by a reviewer; the map shows a "Needs review" badge.
+ */
+window.ATLAS_META = {
+  title: "TheGlobalPol",
+  lastUpdated: "2026-11-28",
+  version: "0.1.0"
+};
+
+window.ATLAS_ENTRIES = [
+  /* ===================== CONFLICTS ===================== */
+  {
+    id: "russia-ukraine-war",
+    layer: "conflict",
+    type: "Interstate war",
+    title: "Russia–Ukraine war",
+    countries: ["804", "643"],
+    coords: [37.8, 48.0],
+    since: "2014 (full-scale invasion since Feb 2022)",
+    status: "Active",
+    summary: "Russia's full-scale invasion of Ukraine began in February 2022, following its 2014 annexation of Crimea and support for armed groups in Donbas. Russian forces occupy parts of Luhansk, Donetsk, Zaporizhzhia and Kherson oblasts. US-mediated trilateral talks with Ukraine and Russia resumed in Abu Dhabi in November 2026, while long-range strikes on cities and energy infrastructure continued.",
+    perspectives: [
+      { actor: "Ukraine", position: "Seeks full sovereignty and territorial integrity, credible post-war security guarantees and European participation in talks." },
+      { actor: "Russia", position: "Demands the parts of the four oblasts it does not yet control, Ukrainian neutrality outside NATO, and a wider renegotiation of European security arrangements." },
+      { actor: "United States / Europe", position: "Mediating talks; European states discuss security guarantees, including a possible post-war presence, which Russia rejects." }
+    ],
+    keyFacts: [
+      "The UN human rights office reported at least 372 civilians killed and 1,981 injured in Ukraine in October 2026 alone.",
+      "Russia's 2022 annexation claims over four oblasts are not recognized by the UN General Assembly."
+    ],
+    sources: [
+      { title: "Russian Offensive Campaign Assessment, 12 Nov 2026", publisher: "ISW / Critical Threats", url: "https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-november-12-2026", date: "2026-11-12" },
+      { title: "Russian Offensive Campaign Assessment, 18 Nov 2026", publisher: "ISW / Critical Threats", url: "https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-november-18-2026", date: "2026-11-18" },
+      { title: "Russia's demands come from 'different reality' as war effort stagnates", publisher: "Al Jazeera", url: "https://aljazeera.com/news/2026/11/13/russias-demands-come-from-different-reality-as-war-efforts-stagnates", date: "2026-11-13" }
+    ],
+    verified: true,
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "gaza-israel-hamas",
+    layer: "conflict",
+    type: "Ceasefire (fragile)",
+    title: "Gaza: Israel–Hamas war and ceasefire",
+    countries: ["275", "376"],
+    coords: [34.4, 31.4],
+    since: "Oct 2023 (ceasefire since 10 Oct 2025)",
+    status: "Ceasefire under strain",
+    summary: "The war began after the Hamas-led attack on southern Israel on 7 October 2023 and Israel's subsequent military campaign in Gaza. A US-brokered ceasefire under a 20-point plan took effect on 10 October 2025; all living Israeli hostages were released, and the last deceased hostage's remains were recovered in January 2026. Strikes and military operations have continued, and in November 2026 the US-led Board of Peace warned the ceasefire faced imminent collapse. Most of Gaza's population remains displaced and reconstruction has barely begun.",
+    perspectives: [
+      { actor: "Israel", position: "Says Hamas must disarm before the plan's second phase; frames operations as responses to violations and threats." },
+      { actor: "Palestinian authorities and Hamas", position: "Accuse Israel of continued attacks and of blocking the aid and withdrawal terms of the deal." },
+      { actor: "UN and humanitarian NGOs", position: "Report that aid deliveries fall short of agreed levels; over 100 NGOs said in Oct 2026 the ceasefire existed 'in name only'." }
+    ],
+    keyFacts: [
+      "Gaza's Health Ministry reported more than 1,400 Palestinians killed by Israeli strikes in the first year after the ceasefire took effect (as of Oct 2026); AP reported five Israeli soldiers killed in Gaza in the same period.",
+      "The UN Security Council endorsed the 20-point framework in November 2025."
+    ],
+    sources: [
+      { title: "Board of Peace warns Gaza ceasefire faces imminent collapse", publisher: "Al Jazeera", url: "https://www.aljazeera.com/news/2026/11/18/board-of-peace-warns-gaza-ceasefire-faces-imminent-collapse-without-action", date: "2026-11-18" },
+      { title: "One year: assessing the status of the Gaza ceasefire", publisher: "J Street", url: "https://jstreet.org/resources/one-year-assessing-status-gaza-ceasefire", date: "2026-10" },
+      { title: "Gaza ceasefire anniversary (AP)", publisher: "Philadelphia Inquirer / AP", url: "https://www.inquirer.com/news/nation-world/gaza-ceasefire-anniversary-more-dead-israeli-strikes-continue-rebuilding-hamas-trump-netanyahu-20261010.html", date: "2026-10-10" },
+      { title: "Israel warns Gaza ceasefire has a clock", publisher: "The Media Line", url: "https://themedialine.org/?p=174621", date: "2026" }
+    ],
+    verified: true,
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "sudan-civil-war",
+    layer: "conflict",
+    type: "Civil war",
+    title: "Sudan: SAF–RSF war",
+    countries: ["729"],
+    coords: [29.5, 13.5],
+    since: "Apr 2023",
+    status: "Active",
+    summary: "War between the Sudanese Armed Forces (SAF) and the paramilitary Rapid Support Forces (RSF) erupted in Khartoum in April 2023. The RSF's capture of El Fasher in October 2025, after a long siege marked by reported mass killings of civilians, consolidated its control of Darfur and moved the main front to Kordofan. In November 2026 the SAF and allied groups regained dozens of villages and towns in North and West Kordofan. The war has produced one of the world's largest displacement and hunger crises.",
+    perspectives: [
+      { actor: "SAF and allies", position: "Present themselves as the state's legitimate army fighting a rebellion." },
+      { actor: "RSF", position: "Claims to fight a military-Islamist establishment; has set up parallel governing structures in areas it controls." },
+      { actor: "UN and rights monitors", position: "Have documented grave abuses, including against civilians in El Fasher, and warn of drone strikes on civilian sites." }
+    ],
+    keyFacts: [
+      "The IPC confirmed famine in El Fasher and in Kadugli (South Kordofan) in November 2025.",
+      "ACLED counted over 17,000 conflict-related deaths in Sudan from 1 Jan to 28 Nov 2025."
+    ],
+    sources: [
+      { title: "How SAF successes in Sudan's Kordofan could turn tide against the RSF", publisher: "Al Jazeera", url: "https://www.aljazeera.com/news/2026/11/14/how-saf-successes-in-sudans-kordofan-could-turn-tide-against-the-rsf", date: "2026-11-14" },
+      { title: "Fighting moves to Kordofan as Sudan's east-west divide solidifies", publisher: "ACLED", url: "https://acleddata.com/report/fighting-moves-kordofan-sudans-east-west-divide-solidifies", date: "2025-12" },
+      { title: "Al-Burhan's forces push towards RSF stronghold", publisher: "The National", url: "https://www.thenationalnews.com/news/mena/2026/11/18/al-burhans-forces-push-towards-rsf-stronghold-as-un-warns-of-sudan-drone-toll/", date: "2026-11-18" }
+    ],
+    verified: true,
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "eastern-drc",
+    layer: "conflict",
+    type: "Armed conflict",
+    title: "Eastern DR Congo: M23/AFC conflict",
+    countries: ["180", "646"],
+    coords: [28.9, -1.7],
+    since: "2021 (resurgence of M23)",
+    status: "Active despite peace process",
+    summary: "The M23 armed group, part of the Congo River Alliance (AFC), seized the cities of Goma and Bukavu in early 2025 and later Uvira. A DRC–Rwanda peace accord was signed in Washington in December 2025, and the DRC government and AFC/M23 signed a Qatar-brokered framework in Doha in November 2025. A roadmap for talks was agreed in August 2026, but fighting, including drone use, continues in North and South Kivu.",
+    perspectives: [
+      { actor: "DRC government", position: "Demands M23's withdrawal from occupied areas and the restoration of state authority; accuses Rwanda of backing M23." },
+      { actor: "Rwanda", position: "Denies military backing for M23; says armed groups linked to the 1994 genocide against the Tutsi threaten its security." },
+      { actor: "AFC/M23", position: "Says its grievances were not addressed by the DRC–Rwanda deal and seeks its own settlement with Kinshasa." }
+    ],
+    keyFacts: [
+      "The region has experienced armed conflict for more than 30 years, linked in part to control of mineral resources.",
+      "An Ebola outbreak in the region killed some 2,500 people between May and August 2026."
+    ],
+    sources: [
+      { title: "DR Congo, M23 rebels agree on roadmap for peace talks", publisher: "Al Jazeera", url: "https://aljazeera.com/news/2026/8/23/dr-congo-m23-rebels-agree-on-roadmap-for-peace-talks", date: "2026-08-23" },
+      { title: "DR Congo, M23 armed group agree to ease aid, free prisoners", publisher: "The Standard / AFP", url: "https://www.standardmedia.co.ke/business/amp/africa/article/2001545770/dr-congo-m23-armed-group-agree-to-ease-aid-free-prisoners", date: "2026-04-19" },
+      { title: "DR Congo, M23 agree on roadmap for comprehensive peace talks", publisher: "Anadolu Agency", url: "https://www.aa.com.tr/en/africa/dr-congo-m23-rebel-group-agree-on-roadmap-for-comprehensive-peace-talks/4034875", date: "2026-08-23" }
+    ],
+    verified: true,
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "myanmar-civil-war",
+    layer: "conflict",
+    type: "Civil war",
+    title: "Myanmar civil war",
+    countries: ["104"],
+    coords: [96.0, 21.0],
+    since: "Feb 2021 coup",
+    status: "Active",
+    summary: "Armed resistance spread nationwide after the military seized power in February 2021. The military held a three-phase election between December 2025 and January 2026 in parts of the country, which a military-aligned party says it won. Many governments and rights groups rejected the vote as neither free nor fair, and fighting and airstrikes continued during and after it.",
+    perspectives: [
+      { actor: "Military government", position: "Presents the election as a path to stability and reconciliation." },
+      { actor: "Resistance groups and the National Unity Government", position: "Reject the election as illegitimate and continue armed opposition." },
+      { actor: "Regional states", position: "Divided: some engage the military government; others, including Japan and Malaysia, criticized the vote." }
+    ],
+    keyFacts: [
+      "Voting was held in 265 of 330 townships; the conflict prevented polls elsewhere.",
+      "ACLED ranks Myanmar among the five countries with the most intense political violence."
+    ],
+    sources: [
+      { title: "Myanmar's military elections will not lead to peace", publisher: "ACLED", url: "https://acleddata.com/report/myanmars-military-elections-will-not-lead-peace-or-improvement-political-crisis", date: "2026-01" },
+      { title: "Myanmar election shows the military regime is here to stay", publisher: "Chatham House", url: "https://www.chathamhouse.org/2026/01/myanmar-election-shows-military-regime-here-stay-how-should-world-respond", date: "2026-01-27" },
+      { title: "Myanmar – February 2026", publisher: "International IDEA Democracy Tracker", url: "https://www.idea.int/democracytracker/report/myanmar/february-2026-0", date: "2026-02" }
+    ],
+    verified: true,
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "central-sahel",
+    layer: "conflict",
+    type: "Insurgency",
+    title: "Central Sahel insurgency (Mali, Burkina Faso, Niger)",
+    countries: ["466", "854", "562"],
+    coords: [-2.0, 14.5],
+    since: "2012",
+    status: "Active, expanding",
+    summary: "Jihadist groups, chiefly the al-Qaeda-affiliated JNIM and the Islamic State Sahel Province, contest large parts of the central Sahel. Since September 2025 JNIM has targeted fuel convoys on the main supply routes into Mali, creating a blockade of the capital, Bamako. In April 2026 JNIM and the separatist Azawad Liberation Front (FLA) launched coordinated attacks across Mali. Violence is spreading toward coastal West African states.",
+    perspectives: [
+      { actor: "Military governments of the Alliance of Sahel States", position: "Frame the conflict as counter-terrorism and foreign-backed destabilization; expanded a joint force in 2026." },
+      { actor: "JNIM", position: "Seeks to overthrow the governments and impose its rule; uses blockades to pressure the state." },
+      { actor: "Humanitarian agencies", position: "Warn of mass displacement and of abuses against civilians by several armed actors." }
+    ],
+    keyFacts: [
+      "Around 6.8 million internally displaced people and 1.3 million refugees were recorded across West Africa and the Sahel as of February 2026 (as reported by The Rio Times)."
+    ],
+    sources: [
+      { title: "JNIM's blockade tactics threaten West Africa's trade corridors", publisher: "ISS Africa", url: "https://issafrica.org/iss-today/jnim-s-blockade-tactics-threaten-west-africa-s-trade-corridors", date: "2026-06" },
+      { title: "Sahel security crisis 2026", publisher: "The Rio Times", url: "https://www.riotimesonline.com/sahel-security-crisis-2026/", date: "2026-09-07" },
+      { title: "Is Mali's capital really blockaded?", publisher: "Peoples Dispatch", url: "https://peoplesdispatch.org/2026/05/22/is-malis-capital-really-blockaded/", date: "2026-05-22" }
+    ],
+    verified: true,
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "haiti-gang-violence",
+    layer: "conflict",
+    type: "Organized criminal violence",
+    title: "Haiti: gang violence and the Gang Suppression Force",
+    countries: ["332"],
+    coords: [-72.3, 18.6],
+    since: "2021 (escalation after President Moïse's assassination)",
+    status: "Active",
+    summary: "Armed gangs control most of the capital, Port-au-Prince, and have expanded into other regions. A UN-authorized Gang Suppression Force (GSF), proposed by the US and Panama, replaced the Kenya-led support mission on 1 April 2026, with a planned strength of 5,500 and a mandate to 'neutralize, isolate and deter' gangs. Gangs still control most of the territory where the force operates.",
+    perspectives: [
+      { actor: "Haitian transitional authorities", position: "Seek international security support ahead of elections." },
+      { actor: "Supporters of the GSF", position: "See a more robust mandate as necessary after earlier missions were under-resourced." },
+      { actor: "Rights groups and analysts", position: "Raise concerns about use of force, civilian protection and the lack of a long-term political plan." }
+    ],
+    keyFacts: [
+      "Gangs control an estimated 90 percent of Port-au-Prince.",
+      "The GSF is the twelfth peace or stabilization mission in Haiti since 1990 (SWP)."
+    ],
+    sources: [
+      { title: "A model for future peace operations? Lessons from the GSF", publisher: "Global Initiative Against Transnational Organized Crime", url: "https://globalinitiative.net/wp-content/uploads/2026/11/Sophie-Rutenbar-A-model-for-peace-operations-Lessons-from-the-Gang-Suppression-Force-in-Haiti-GI-TOC-November-2026.pdf", date: "2026-11" },
+      { title: "First troops from UN-backed Gang Suppression Force arrive in Haiti", publisher: "Al Jazeera", url: "https://www.aljazeera.com/news/2026/4/1/first-troops-from-un-backed-gang-suppression-force-arrive-in-haiti", date: "2026-04-01" },
+      { title: "Recalibrating US policy toward Haiti", publisher: "Carnegie Endowment", url: "https://carnegieendowment.org/research/2026/07/recalibrating-us-policy-toward-haiti", date: "2026-07" }
+    ],
+    verified: true,
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "iran-war-2026",
+    layer: "conflict",
+    type: "Interstate war (ceasefire)",
+    title: "2026 Iran war and ceasefire",
+    countries: ["364", "840", "376"],
+    coords: [53.0, 32.5],
+    since: "Feb 2026 (ceasefire 8 Apr 2026)",
+    status: "Ceasefire / deal implementation",
+    summary: "A war between Iran on one side and the United States and Israel on the other began with US and Israeli strikes on Iran in February 2026. Iran struck Israel and Gulf states and restricted shipping through the Strait of Hormuz. A Pakistan-mediated two-week ceasefire began on 8 April 2026, followed by a memorandum on extending the truce and nuclear talks, and an agreement announced in mid-June 2026 to end the war and reopen the strait. Implementation, including the fate of Iran's enriched uranium, remains contested.",
+    perspectives: [
+      { actor: "United States and Israel", position: "Describe the campaign as removing a military and nuclear threat." },
+      { actor: "Iran", position: "Describes the strikes as aggression and claims the agreement as a victory." },
+      { actor: "Critics, including some arms-control experts", position: "Argue the initial attack violated international law." }
+    ],
+    keyFacts: [
+      "Israel said the April ceasefire did not cover its fighting with Hezbollah in Lebanon."
+    ],
+    sources: [
+      { title: "Fighting mars US-Iranian pledges to end war, restart nuclear talks", publisher: "Arms Control Association", url: "https://www.armscontrol.org/act/2026-07/news/fighting-mars-us-iranian-pledges-end-war-restart-nuclear-talks", date: "2026-07" },
+      { title: "Much remains unclear after US, Israel and Iran agree to a 2-week ceasefire", publisher: "PBS / AP", url: "https://www.pbs.org/newshour/world/much-remains-unclear-after-u-s-israel-and-iran-agree-to-a-2-week-ceasefire", date: "2026-04-08" },
+      { title: "US and Iran reach deal to end war, stop naval blockade", publisher: "Christian Science Monitor", url: "https://www.csmonitor.com/World/2026/0614/US-and-Iran-reach-deal-to-end-war-stop-naval-blockade", date: "2026-06-14" }
+    ],
+    verified: false,
+    reviewNote: "Status after June 2026 not yet checked.",
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "lebanon-israel-hezbollah",
+    layer: "conflict",
+    type: "Armed conflict",
+    title: "Israel–Hezbollah conflict (Lebanon)",
+    countries: ["422", "376"],
+    coords: [35.6, 33.3],
+    since: "Oct 2023",
+    status: "Check current status",
+    summary: "Cross-border hostilities between Israel and Hezbollah began in October 2023 and escalated into a major Israeli campaign in 2024, followed by a November 2024 ceasefire with continued Israeli strikes. Israel stated that the April 2026 Iran ceasefire did not cover fighting with Hezbollah.",
+    perspectives: [
+      { actor: "Israel", position: "Seeks to prevent Hezbollah from rearming near its northern border." },
+      { actor: "Hezbollah", position: "Frames its actions as resistance to Israeli occupation and attacks." },
+      { actor: "Lebanese government", position: "Seeks Israeli withdrawal and a state monopoly on arms." }
+    ],
+    keyFacts: [],
+    sources: [
+      { title: "Global Conflict Tracker", publisher: "Council on Foreign Relations", url: "https://www.cfr.org/global-conflict-tracker", date: "" },
+      { title: "CrisisWatch", publisher: "International Crisis Group", url: "https://www.crisisgroup.org/crisiswatch", date: "" }
+    ],
+    verified: false,
+    reviewNote: "Needs current (Nov 2026) sources.",
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "yemen-red-sea",
+    layer: "conflict",
+    type: "Civil war / maritime attacks",
+    title: "Yemen war and Red Sea attacks",
+    countries: ["887"],
+    coords: [44.2, 15.4],
+    since: "2014",
+    status: "Check current status",
+    summary: "Yemen's war between the Houthi movement (Ansar Allah) and the internationally recognized government and its backers has been largely frozen since a 2022 truce, but the humanitarian crisis persists. Since late 2023 the Houthis have attacked shipping in the Red Sea and Gulf of Aden, which they link to the Gaza war.",
+    perspectives: [
+      { actor: "Houthis", position: "Present attacks on shipping as solidarity with Palestinians." },
+      { actor: "Internationally recognized government", position: "Considers the Houthis an insurgent movement that seized the capital in 2014." },
+      { actor: "Shipping states", position: "Treat the attacks as threats to freedom of navigation." }
+    ],
+    keyFacts: [],
+    sources: [
+      { title: "Global Conflict Tracker", publisher: "Council on Foreign Relations", url: "https://www.cfr.org/global-conflict-tracker", date: "" }
+    ],
+    verified: false,
+    reviewNote: "Needs current (Nov 2026) sources.",
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "syria-transition",
+    layer: "conflict",
+    type: "Post-war transition",
+    title: "Syria: transition after Assad",
+    countries: ["760"],
+    coords: [38.5, 35.0],
+    since: "Dec 2024 (fall of the Assad government)",
+    status: "Check current status",
+    summary: "After the Assad government fell in December 2024, a transitional government led by Ahmed al-Sharaa took power. Episodes of sectarian violence, tensions with Kurdish-led forces in the northeast, and Israeli strikes and incursions in the south have complicated the transition.",
+    perspectives: [
+      { actor: "Transitional government", position: "Seeks to unify armed groups under the state and lift sanctions." },
+      { actor: "Minority communities", position: "Several have voiced concern about security and representation." },
+      { actor: "Kurdish-led SDF", position: "Negotiating terms of integration with the central state." }
+    ],
+    keyFacts: [],
+    sources: [
+      { title: "CrisisWatch", publisher: "International Crisis Group", url: "https://www.crisisgroup.org/crisiswatch", date: "" }
+    ],
+    verified: false,
+    reviewNote: "Needs current (Nov 2026) sources.",
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "somalia-al-shabaab",
+    layer: "conflict",
+    type: "Insurgency",
+    title: "Somalia: al-Shabaab insurgency",
+    countries: ["706"],
+    coords: [45.3, 3.5],
+    since: "2006",
+    status: "Check current status",
+    summary: "The al-Qaeda-linked group al-Shabaab fights Somalia's federal government and an African Union-led mission (AUSSOM since 2025). Federal–state disputes and the status of Somaliland add to instability.",
+    perspectives: [
+      { actor: "Federal government", position: "Pursues military offensives with AU and international support." },
+      { actor: "Al-Shabaab", position: "Seeks to overthrow the government and impose its rule." }
+    ],
+    keyFacts: [],
+    sources: [
+      { title: "Global Conflict Tracker", publisher: "Council on Foreign Relations", url: "https://www.cfr.org/global-conflict-tracker", date: "" }
+    ],
+    verified: false,
+    reviewNote: "Needs current (Nov 2026) sources.",
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "ethiopia-amhara",
+    layer: "conflict",
+    type: "Insurgency",
+    title: "Ethiopia: conflicts in Amhara and Oromia",
+    countries: ["231"],
+    coords: [38.5, 11.5],
+    since: "2023 (Amhara)",
+    status: "Check current status",
+    summary: "After the 2022 Pretoria agreement ended the Tigray war, fighting continued between federal forces and Fano militias in Amhara and the Oromo Liberation Army in Oromia. Tensions within Tigray and with Eritrea remain a regional risk.",
+    perspectives: [
+      { actor: "Federal government", position: "Treats the militias as threats to constitutional order." },
+      { actor: "Fano and OLA", position: "Claim to defend their communities against federal policies." }
+    ],
+    keyFacts: [],
+    sources: [
+      { title: "CrisisWatch", publisher: "International Crisis Group", url: "https://www.crisisgroup.org/crisiswatch", date: "" }
+    ],
+    verified: false,
+    reviewNote: "Needs current (Nov 2026) sources.",
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "south-sudan",
+    layer: "conflict",
+    type: "Political violence",
+    title: "South Sudan: risk of renewed civil war",
+    countries: ["728"],
+    coords: [31.3, 7.5],
+    since: "2013 (civil war); renewed tensions 2025",
+    status: "Check current status",
+    summary: "The 2018 peace deal that ended South Sudan's civil war has come under severe strain since 2025, including the arrest of First Vice-President Riek Machar and clashes between government forces and opposition-aligned groups. Elections have been repeatedly postponed.",
+    perspectives: [
+      { actor: "Government", position: "Says it is responding to armed rebellion." },
+      { actor: "SPLM-IO opposition", position: "Says the government has abandoned the peace agreement." }
+    ],
+    keyFacts: [],
+    sources: [
+      { title: "CrisisWatch", publisher: "International Crisis Group", url: "https://www.crisisgroup.org/crisiswatch", date: "" }
+    ],
+    verified: false,
+    reviewNote: "Needs current (Nov 2026) sources.",
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "mozambique-cabo-delgado",
+    layer: "conflict",
+    type: "Insurgency",
+    title: "Mozambique: Cabo Delgado insurgency",
+    countries: ["508"],
+    coords: [40.0, -12.5],
+    since: "2017",
+    status: "Check current status",
+    summary: "An Islamic State-linked insurgency in the northern province of Cabo Delgado has displaced hundreds of thousands and delayed major gas projects. Rwandan forces support Mozambican troops.",
+    perspectives: [
+      { actor: "Government", position: "Frames the conflict as terrorism; relies on Rwandan support." },
+      { actor: "Local analysts", position: "Point to poverty and exclusion from resource wealth as drivers." }
+    ],
+    keyFacts: [],
+    sources: [
+      { title: "ACLED", publisher: "ACLED", url: "https://acleddata.com/", date: "" }
+    ],
+    verified: false,
+    reviewNote: "Needs current (Nov 2026) sources.",
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "colombia-armed-groups",
+    layer: "conflict",
+    type: "Armed conflict",
+    title: "Colombia: armed groups and 'Total Peace'",
+    countries: ["170"],
+    coords: [-73.0, 8.0],
+    since: "1960s (current phase since 2016 peace deal)",
+    status: "Check current status",
+    summary: "Despite the 2016 peace agreement with the FARC, the ELN, FARC dissident factions and criminal groups continue to fight over territory and illicit economies, with major violence in Catatumbo in 2025. Negotiations under the government's 'Total Peace' policy have had mixed results.",
+    perspectives: [
+      { actor: "Government", position: "Combines negotiations with military pressure." },
+      { actor: "Armed groups", position: "Positions vary; some negotiate while fighting continues." }
+    ],
+    keyFacts: [],
+    sources: [
+      { title: "Global Conflict Tracker", publisher: "Council on Foreign Relations", url: "https://www.cfr.org/global-conflict-tracker", date: "" }
+    ],
+    verified: false,
+    reviewNote: "Needs current (Nov 2026) sources.",
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "pakistan-afghanistan",
+    layer: "conflict",
+    type: "Border clashes",
+    title: "Pakistan–Afghanistan tensions",
+    countries: ["586", "004"],
+    coords: [70.5, 33.5],
+    since: "2021 (Taliban takeover)",
+    status: "Check current status",
+    summary: "Pakistan accuses the Taliban authorities in Afghanistan of sheltering the Tehrik-i-Taliban Pakistan (TTP); the Taliban deny this. Deadly border clashes in October 2025 were followed by mediated talks.",
+    perspectives: [
+      { actor: "Pakistan", position: "Demands action against TTP militants operating from Afghanistan." },
+      { actor: "Taliban authorities", position: "Deny hosting militants and condemn Pakistani strikes." }
+    ],
+    keyFacts: [],
+    sources: [
+      { title: "CrisisWatch", publisher: "International Crisis Group", url: "https://www.crisisgroup.org/crisiswatch", date: "" }
+    ],
+    verified: false,
+    reviewNote: "Needs current (Nov 2026) sources.",
+    lastReviewed: "2026-11-28"
+  },
+
+  /* ===================== GEOPOLITICS ===================== */
+  {
+    id: "taiwan-strait",
+    layer: "geopolitics",
+    type: "Sovereignty dispute",
+    title: "Cross-Strait relations (Taiwan Strait)",
+    countries: ["158", "156"],
+    coords: [120.5, 24.0],
+    since: "1949",
+    status: "Ongoing tension",
+    summary: "The People's Republic of China (PRC) considers Taiwan part of its territory and has not ruled out the use of force. Taiwan has been governed separately since 1949 and holds its own elections. Most states, including the United States, do not formally recognize Taiwan diplomatically but maintain unofficial relations; a small number of states recognize the Republic of China (Taiwan). PRC military exercises around Taiwan have grown in scale.",
+    perspectives: [
+      { actor: "PRC", position: "Regards 'reunification' as a core national interest and opposes foreign involvement." },
+      { actor: "Taiwan's government", position: "Says Taiwan's future must be decided by its people; rejects PRC sovereignty claims." },
+      { actor: "United States", position: "Follows its 'One China' policy, opposes unilateral changes to the status quo, and sells defensive arms to Taiwan." }
+    ],
+    keyFacts: [],
+    sources: [
+      { title: "Global Conflict Tracker", publisher: "Council on Foreign Relations", url: "https://www.cfr.org/global-conflict-tracker", date: "" }
+    ],
+    verified: false,
+    reviewNote: "Background entry; add recent sources.",
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "south-china-sea",
+    layer: "geopolitics",
+    type: "Maritime dispute",
+    title: "South China Sea disputes",
+    countries: ["156", "608", "704", "458", "096", "158"],
+    coords: [114.0, 12.5],
+    since: "1970s",
+    status: "Ongoing tension",
+    summary: "China, the Philippines, Vietnam, Malaysia, Brunei and Taiwan have overlapping claims to islands, reefs and waters. A 2016 arbitral tribunal under UNCLOS ruled largely in favour of the Philippines; China rejects the ruling. Confrontations between coast guards and vessels recur, especially around Second Thomas Shoal and Scarborough Shoal.",
+    perspectives: [
+      { actor: "China", position: "Asserts historic rights within the 'nine-dash line' and rejects the arbitral award." },
+      { actor: "Philippines and other claimants", position: "Base claims on UNCLOS and, for the Philippines, the 2016 award." },
+      { actor: "Outside powers", position: "Several conduct freedom-of-navigation operations; others urge restraint and an ASEAN–China code of conduct." }
+    ],
+    keyFacts: [],
+    sources: [
+      { title: "Global Conflict Tracker", publisher: "Council on Foreign Relations", url: "https://www.cfr.org/global-conflict-tracker", date: "" }
+    ],
+    verified: false,
+    reviewNote: "Background entry; add recent sources.",
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "kashmir",
+    layer: "geopolitics",
+    type: "Territorial dispute",
+    title: "Kashmir: India–Pakistan dispute",
+    countries: ["356", "586", "156"],
+    coords: [75.5, 34.5],
+    since: "1947",
+    status: "Ongoing tension",
+    summary: "India and Pakistan both claim the former princely state of Jammu and Kashmir and administer parts of it; China administers Aksai Chin, which India claims. In May 2025, after a deadly attack on tourists at Pahalgam, the two nuclear-armed states exchanged military strikes before agreeing to a ceasefire.",
+    perspectives: [
+      { actor: "India", position: "Considers the whole region an integral part of India and the issue bilateral." },
+      { actor: "Pakistan", position: "Calls for a resolution in line with UN Security Council resolutions and Kashmiri self-determination." }
+    ],
+    keyFacts: [],
+    sources: [
+      { title: "Global Conflict Tracker", publisher: "Council on Foreign Relations", url: "https://www.cfr.org/global-conflict-tracker", date: "" }
+    ],
+    verified: false,
+    reviewNote: "Background entry; add recent sources.",
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "western-sahara",
+    layer: "geopolitics",
+    type: "Territorial dispute",
+    title: "Western Sahara",
+    countries: ["732", "504"],
+    coords: [-12.9, 24.2],
+    since: "1975",
+    status: "Unresolved",
+    summary: "Listed by the UN as a Non-Self-Governing Territory. Morocco controls most of the territory and proposes autonomy under Moroccan sovereignty; the Polisario Front, backed by Algeria, seeks independence via a self-determination referendum. A growing number of states back Morocco's autonomy plan.",
+    perspectives: [
+      { actor: "Morocco", position: "Considers the territory its 'southern provinces'; offers autonomy." },
+      { actor: "Polisario Front", position: "Proclaimed the Sahrawi Arab Democratic Republic; demands a referendum including independence." }
+    ],
+    keyFacts: [],
+    sources: [
+      { title: "Non-Self-Governing Territories", publisher: "United Nations", url: "https://www.un.org/dppa/decolonization/en/nsgt", date: "" }
+    ],
+    verified: false,
+    reviewNote: "Check latest UN Security Council resolution.",
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "cyprus",
+    layer: "geopolitics",
+    type: "Territorial dispute",
+    title: "Cyprus division",
+    countries: ["196", "792", "300"],
+    coords: [33.3, 35.15],
+    since: "1974",
+    status: "Unresolved",
+    summary: "Cyprus has been divided since 1974. The Republic of Cyprus, an EU member, is internationally recognized; the self-declared Turkish Republic of Northern Cyprus in the north is recognized only by Türkiye. A UN buffer zone separates the two sides, and UN-facilitated reunification talks have stalled repeatedly.",
+    perspectives: [
+      { actor: "Republic of Cyprus", position: "Seeks reunification as a bizonal, bicommunal federation per UN resolutions." },
+      { actor: "Turkish Cypriot leadership and Türkiye", position: "Have favoured a two-state solution in recent years." }
+    ],
+    keyFacts: [],
+    sources: [
+      { title: "UNFICYP", publisher: "United Nations Peacekeeping", url: "https://peacekeeping.un.org/en/mission/unficyp", date: "" }
+    ],
+    verified: false,
+    reviewNote: "Background entry; add recent sources.",
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "kosovo-serbia",
+    layer: "geopolitics",
+    type: "Sovereignty dispute",
+    title: "Kosovo–Serbia relations",
+    countries: ["688"],
+    extraFeatures: ["Kosovo"],
+    coords: [20.9, 42.6],
+    since: "2008 (Kosovo's declaration of independence)",
+    status: "Unresolved",
+    summary: "Kosovo declared independence from Serbia in 2008; it is recognized by around half of UN member states but not by Serbia, Russia, China or several EU members. EU-facilitated normalization talks continue amid periodic tension in the Serb-majority north.",
+    perspectives: [
+      { actor: "Kosovo", position: "Seeks recognition and full international membership." },
+      { actor: "Serbia", position: "Considers Kosovo an autonomous province under UN Security Council Resolution 1244." }
+    ],
+    keyFacts: [],
+    sources: [
+      { title: "CrisisWatch", publisher: "International Crisis Group", url: "https://www.crisisgroup.org/crisiswatch", date: "" }
+    ],
+    verified: false,
+    reviewNote: "Background entry; add recent sources.",
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "korean-peninsula",
+    layer: "geopolitics",
+    type: "Armistice / nuclear tension",
+    title: "Korean Peninsula",
+    countries: ["408", "410"],
+    coords: [127.5, 38.3],
+    since: "1953 armistice",
+    status: "Ongoing tension",
+    summary: "The 1950–53 Korean War ended in an armistice, not a peace treaty. North Korea continues to develop nuclear weapons and missiles in defiance of UN Security Council resolutions and has deepened military ties with Russia.",
+    perspectives: [
+      { actor: "North Korea (DPRK)", position: "Says its nuclear arsenal deters US and allied threats." },
+      { actor: "South Korea and allies", position: "Seek denuclearization and deterrence." }
+    ],
+    keyFacts: [],
+    sources: [
+      { title: "Global Conflict Tracker", publisher: "Council on Foreign Relations", url: "https://www.cfr.org/global-conflict-tracker", date: "" }
+    ],
+    verified: false,
+    reviewNote: "Background entry; add recent sources.",
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "strait-of-hormuz",
+    layer: "geopolitics",
+    type: "Strategic chokepoint",
+    title: "Strait of Hormuz",
+    countries: ["364", "512"],
+    coords: [56.4, 26.6],
+    since: "",
+    status: "Reopened after 2026 war (check)",
+    summary: "A narrow passage between Iran and Oman through which a large share of the world's seaborne oil passes. During the 2026 war Iran restricted traffic and charged fees for passage, and the US imposed a naval blockade on Iranian ports; the mid-June 2026 agreement provided for reopening the strait. The US rejects any Iranian tolling system.",
+    perspectives: [
+      { actor: "Iran", position: "Has asserted the right to regulate passage." },
+      { actor: "United States and shipping states", position: "Insist on unrestricted transit under international law." }
+    ],
+    keyFacts: [],
+    sources: [
+      { title: "US and Iran reach tentative deal for 60-day truce extension", publisher: "Al Jazeera", url: "https://www.aljazeera.com/news/2026/5/28/us-and-iran-reach-tentative-deal-for-60-day-truce-extension-officials-say", date: "2026-05-28" },
+      { title: "US and Iran reach deal to end war, stop naval blockade", publisher: "Christian Science Monitor", url: "https://www.csmonitor.com/World/2026/0614/US-and-Iran-reach-deal-to-end-war-stop-naval-blockade", date: "2026-06-14" }
+    ],
+    verified: false,
+    reviewNote: "Check shipping status after June 2026.",
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "bab-el-mandeb",
+    layer: "geopolitics",
+    type: "Strategic chokepoint",
+    title: "Bab el-Mandeb and the Suez route",
+    countries: ["887", "262", "818"],
+    coords: [43.4, 12.6],
+    since: "",
+    status: "Check current status",
+    summary: "The strait between Yemen and Djibouti links the Red Sea to the Indian Ocean and, via the Suez Canal, to Europe. Attacks on shipping since late 2023 diverted much traffic around the Cape of Good Hope and cut Suez Canal revenues for Egypt.",
+    perspectives: [],
+    keyFacts: [],
+    sources: [
+      { title: "Global Conflict Tracker", publisher: "Council on Foreign Relations", url: "https://www.cfr.org/global-conflict-tracker", date: "" }
+    ],
+    verified: false,
+    reviewNote: "Needs current (Nov 2026) sources.",
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "strait-of-malacca",
+    layer: "geopolitics",
+    type: "Strategic chokepoint",
+    title: "Strait of Malacca",
+    countries: ["458", "360", "702"],
+    coords: [100.8, 3.2],
+    since: "",
+    status: "Open",
+    summary: "One of the world's busiest shipping lanes, linking the Indian and Pacific Oceans between Malaysia, Indonesia and Singapore. Much of East Asia's energy imports pass through it, making it central to debates about supply-chain security.",
+    perspectives: [],
+    keyFacts: [],
+    sources: [
+      { title: "World Oil Transit Chokepoints", publisher: "US Energy Information Administration", url: "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints", date: "" }
+    ],
+    verified: false,
+    reviewNote: "Background entry.",
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "panama-canal",
+    layer: "geopolitics",
+    type: "Strategic chokepoint",
+    title: "Panama Canal",
+    countries: ["591"],
+    coords: [-79.7, 9.1],
+    since: "",
+    status: "Open",
+    summary: "The canal links the Atlantic and Pacific and has been under Panamanian control since 1999. Drought has periodically limited transits, and since 2025 US statements about influence over the canal and Chinese-linked port operations have raised diplomatic tensions.",
+    perspectives: [
+      { actor: "Panama", position: "Affirms full sovereignty over the canal." },
+      { actor: "United States", position: "Has voiced concern over Chinese influence near the canal." }
+    ],
+    keyFacts: [],
+    sources: [
+      { title: "Panama Canal Authority", publisher: "ACP", url: "https://pancanal.com/en/", date: "" }
+    ],
+    verified: false,
+    reviewNote: "Background entry; add recent sources.",
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "alliance-of-sahel-states",
+    layer: "geopolitics",
+    type: "Alliance / bloc",
+    title: "Alliance of Sahel States (AES)",
+    countries: ["466", "854", "562"],
+    coords: [1.5, 17.5],
+    since: "2023",
+    status: "Active",
+    summary: "Formed by the military governments of Mali, Burkina Faso and Niger, which left ECOWAS in January 2025 and moved away from France and toward Russia for security cooperation. Their joint force, set up in December 2025 with 5,000 troops, was increased to 15,000 in April 2026 (per Peoples Dispatch).",
+    perspectives: [
+      { actor: "AES governments", position: "Present the alliance as a sovereign break from Western and ECOWAS influence." },
+      { actor: "ECOWAS and critics", position: "Raise concerns about delayed transitions to civilian rule." }
+    ],
+    keyFacts: [],
+    sources: [
+      { title: "Is Mali's capital really blockaded?", publisher: "Peoples Dispatch", url: "https://peoplesdispatch.org/2026/05/22/is-malis-capital-really-blockaded/", date: "2026-05-22" },
+      { title: "Mali's fuel blockade tightens the siege on Bamako", publisher: "The Rio Times", url: "https://www.riotimesonline.com/mali-fuel-blockade-bamako-siege-2026/", date: "2026-06-15" }
+    ],
+    verified: true,
+    lastReviewed: "2026-11-28"
+  },
+
+  /* ===================== GLOBAL ACTIVISM ===================== */
+  {
+    id: "nepal-gen-z",
+    layer: "activism",
+    type: "Youth-led protest",
+    title: "Nepal: Gen Z anti-corruption uprising",
+    countries: ["524"],
+    coords: [85.3, 27.7],
+    since: "Sep 2025",
+    status: "Elections held (check outcome)",
+    summary: "Youth-led anti-corruption protests in September 2025, sparked in part by a social-media ban, led to the resignation of Prime Minister K.P. Sharma Oli. Deadly crackdowns marked the unrest. An interim government scheduled elections for March 2026, and young organizers continue to debate a 'Gen-Z Mandate'.",
+    perspectives: [],
+    keyFacts: [],
+    sources: [
+      { title: "The flashpoint generation", publisher: "Global Voices", url: "https://globalvoices.org/2025/11/24/the-flashpoint-generation-how-gen-z-is-rewriting-the-rules-of-protest-the-world-over/", date: "2025-11-24" },
+      { title: "Are Gen Z's calls for change being heard?", publisher: "Chatham House", url: "https://www.chathamhouse.org/publications/the-world-today/2026-06/are-gen-zs-calls-change-being-heard", date: "2026-06" }
+    ],
+    verified: true,
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "madagascar-gen-z",
+    layer: "activism",
+    type: "Youth-led protest",
+    title: "Madagascar: Gen Z protests",
+    countries: ["450"],
+    coords: [47.5, -18.9],
+    since: "Sep 2025",
+    status: "Government toppled; military-led transition",
+    summary: "Protests over water and power cuts grew into a youth-led movement against the government of President Andry Rajoelina. In October 2025 he was removed from power and a military unit took control. Chatham House describes Gen Z movements as instrumental in toppling the governments of Nepal and Madagascar.",
+    perspectives: [],
+    keyFacts: [],
+    sources: [
+      { title: "Are Gen Z's calls for change being heard?", publisher: "Chatham House", url: "https://www.chathamhouse.org/publications/the-world-today/2026-06/are-gen-zs-calls-change-being-heard", date: "2026-06" },
+      { title: "Gen Z rebellion explained (AFP)", publisher: "Khaleej Times / AFP", url: "https://www.khaleejtimes.com/lifestyle/gen-z-rebellion-explained-how-youth-protests-went-global-in-2025", date: "2025-12-28" }
+    ],
+    verified: true,
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "morocco-genz212",
+    layer: "activism",
+    type: "Youth-led protest",
+    title: "Morocco: GenZ212",
+    countries: ["504"],
+    coords: [-6.8, 34.0],
+    since: "Sep 2025",
+    status: "Check current status",
+    summary: "A decentralized youth movement, named after Morocco's dialling code and organized largely on Discord, protested in 2025 over the state of public health and education, contrasting them with spending on stadiums for international football tournaments. Some participants received prison sentences. Morocco is due to hold elections in 2026.",
+    perspectives: [],
+    keyFacts: [],
+    sources: [
+      { title: "Gen Z protests are sweeping over the globe", publisher: "International Intrigue", url: "https://www.internationalintrigue.io/gen-z-protests-are-sweeping-over-the-globe", date: "2025" },
+      { title: "A year of Gen Z protests: Can they bring real change in 2026?", publisher: "Eco-Business", url: "https://www.eco-business.com/news/a-year-of-gen-z-protests-can-they-bring-real-change-in-2026", date: "2025-12" }
+    ],
+    verified: false,
+    reviewNote: "Check 2026 developments.",
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "peru-gen-z",
+    layer: "activism",
+    type: "Youth-led protest",
+    title: "Peru: Generation Z protests",
+    countries: ["604"],
+    coords: [-77.0, -12.0],
+    since: "Sep 2025",
+    status: "Check current status",
+    summary: "Youth-led protests against corruption, insecurity and pension reforms contributed to Congress removing President Dina Boluarte in October 2025, and protesters then mobilized against her successor. A coalition, Generation Z Collective, formed out of the protests. Peru held general elections in April 2026.",
+    perspectives: [],
+    keyFacts: [],
+    sources: [
+      { title: "How Gen Z movements around the globe shared tactics and challenges", publisher: "Waging Nonviolence", url: "https://wagingnonviolence.org/2026/01/how-gen-z-movements-shared-tactics-and-challenges/", date: "2026-01" }
+    ],
+    verified: false,
+    reviewNote: "Check 2026 election outcome.",
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "kenya-youth-protests",
+    layer: "activism",
+    type: "Youth-led protest",
+    title: "Kenya: youth-led protests",
+    countries: ["404"],
+    coords: [36.8, -1.3],
+    since: "Jun 2024",
+    status: "Recurring",
+    summary: "Protests against a 2024 finance bill, organized largely online by young Kenyans, forced the government to withdraw it and became a recurring anti-government movement, met at times with deadly police force. Kenya is often cited as an early model for the global Gen Z protest wave.",
+    perspectives: [],
+    keyFacts: [],
+    sources: [
+      { title: "The 2025 surge in global protests is continuing in 2026", publisher: "European Democracy Hub", url: "https://europeandemocracyhub.epd.eu/wp-content/uploads/2026/06/The-2025-Surge-in-Global-Protests-Is-Continuing-in-2026.pdf", date: "2026-06" }
+    ],
+    verified: false,
+    reviewNote: "Add 2026 developments.",
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "indonesia-protests",
+    layer: "activism",
+    type: "Youth-led protest",
+    title: "Indonesia: protests over lawmakers' perks",
+    countries: ["360"],
+    coords: [106.8, -6.2],
+    since: "Aug 2025",
+    status: "Check current status",
+    summary: "Protests broke out in August 2025 over allowances for members of parliament and escalated after a delivery rider was killed by a police vehicle. They are among the cases Newlines Institute lists as part of the Gen Z protest wave.",
+    perspectives: [],
+    keyFacts: [],
+    sources: [
+      { title: "The transformative potential of the global Gen Z movement", publisher: "Newlines Institute", url: "https://newlinesinstitute.org/intl-law-peace/the-transformative-potential-of-the-global-gen-z-movement/", date: "2025" }
+    ],
+    verified: false,
+    reviewNote: "Check 2026 developments.",
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "philippines-anti-corruption",
+    layer: "activism",
+    type: "Anti-corruption protest",
+    title: "Philippines: flood-control corruption protests",
+    countries: ["608"],
+    coords: [121.0, 14.6],
+    since: "Sep 2025",
+    status: "Check current status",
+    summary: "Large protests, including youth-led ones, began in September 2025 over alleged corruption in government flood-control projects.",
+    perspectives: [],
+    keyFacts: [],
+    sources: [
+      { title: "The transformative potential of the global Gen Z movement", publisher: "Newlines Institute", url: "https://newlinesinstitute.org/intl-law-peace/the-transformative-potential-of-the-global-gen-z-movement/", date: "2025" }
+    ],
+    verified: false,
+    reviewNote: "Check 2026 developments.",
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "mexico-gen-z",
+    layer: "activism",
+    type: "Youth-led protest",
+    title: "Mexico: Gen Z marches",
+    countries: ["484"],
+    coords: [-99.1, 19.4],
+    since: "Nov 2025",
+    status: "Check current status",
+    summary: "Youth organizers linking themselves to the global Gen Z movement held anti-government and anti-organized-crime protests in mid-November 2025, following the assassination of a mayor who had publicly criticized cartels. The government questioned the protests' independence from opposition parties.",
+    perspectives: [],
+    keyFacts: [],
+    sources: [
+      { title: "How global Gen Z protests have shocked and transformed governments", publisher: "Council on Foreign Relations", url: "https://cfr.org/article/how-global-gen-z-protests-have-shocked-and-transformed-governments", date: "2025" },
+      { title: "Gen-Z revolts against dystopian future", publisher: "Bloomberg", url: "https://www.bloomberg.com/features/2025-gen-z-protest-worldwide", date: "2025" }
+    ],
+    verified: false,
+    reviewNote: "Check 2026 developments.",
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "serbia-student-movement",
+    layer: "activism",
+    type: "Student-led protest",
+    title: "Serbia: student-led anti-corruption movement",
+    countries: ["688"],
+    coords: [20.45, 44.8],
+    since: "Nov 2024",
+    status: "Ongoing",
+    summary: "The collapse of a railway station canopy in Novi Sad in November 2024, which killed 16 people, sparked a student-led movement against corruption and for accountability that became one of Europe's largest protest waves. The European Democracy Hub identifies Serbia and Slovakia as the clearest European cases of Gen Z-driven mobilization.",
+    perspectives: [],
+    keyFacts: [],
+    sources: [
+      { title: "The 2025 surge in global protests is continuing in 2026", publisher: "European Democracy Hub", url: "https://europeandemocracyhub.epd.eu/wp-content/uploads/2026/06/The-2025-Surge-in-Global-Protests-Is-Continuing-in-2026.pdf", date: "2026-06" }
+    ],
+    verified: false,
+    reviewNote: "Add a second, independent source.",
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "europe-protests-2026",
+    layer: "activism",
+    type: "Anti-corruption / anti-austerity protest",
+    title: "Europe: protests in Greece, Slovakia, France and Romania",
+    countries: ["300", "703", "250", "642"],
+    coords: [16.0, 46.5],
+    since: "2025",
+    status: "Ongoing / recurring",
+    summary: "Protest movements that began in 2025 continued into 2026 in Greece (over accountability for the Tempi rail disaster) and Slovakia, and re-emerged in France and Romania, according to the European Democracy Hub.",
+    perspectives: [],
+    keyFacts: [],
+    sources: [
+      { title: "The 2025 surge in global protests is continuing in 2026", publisher: "European Democracy Hub", url: "https://europeandemocracyhub.epd.eu/wp-content/uploads/2026/06/The-2025-Surge-in-Global-Protests-Is-Continuing-in-2026.pdf", date: "2026-06" }
+    ],
+    verified: false,
+    reviewNote: "Add a second, independent source.",
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "bangladesh-july-uprising",
+    layer: "activism",
+    type: "Student-led uprising",
+    title: "Bangladesh: legacy of the July 2024 uprising",
+    countries: ["050"],
+    coords: [90.4, 23.8],
+    since: "Jul 2024",
+    status: "Check current status",
+    summary: "A student-led uprising in July–August 2024 ended Sheikh Hasina's 15-year premiership and led to an interim government under Muhammad Yunus. It is widely seen as the first of the recent Gen Z protest wave. National elections were scheduled for February 2026.",
+    perspectives: [],
+    keyFacts: [],
+    sources: [
+      { title: "Climate protest in the age of unrest", publisher: "Fair Observer", url: "https://www.fairobserver.com/?p=159994", date: "2026" }
+    ],
+    verified: false,
+    reviewNote: "Check 2026 election outcome.",
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "cop31-climate",
+    layer: "activism",
+    type: "Climate action",
+    title: "COP31 climate talks, Antalya",
+    countries: ["792", "036"],
+    coords: [30.7, 36.9],
+    since: "9–20 Nov 2026",
+    status: "Concluded (check outcome)",
+    summary: "The UN climate conference COP31 took place in Antalya, Türkiye, from 9 to 20 November 2026, under a shared arrangement in which Türkiye hosted and led the Action Agenda while Australia presided over the formal negotiations. Climate movements and civil society pressed on finance, adaptation, loss and damage, and the transition away from fossil fuels.",
+    perspectives: [
+      { actor: "Climate movements and vulnerable states", position: "Push for faster fossil-fuel phase-out and more finance." },
+      { actor: "Some developing-country blocs", position: "Resisted new mandates or a broad cover decision during the talks." }
+    ],
+    keyFacts: [],
+    sources: [
+      { title: "The Road to Antalya", publisher: "UNFCCC", url: "https://www.unfccc.int/node/655397", date: "2026" },
+      { title: "Antalya Climate Change Conference daily reports", publisher: "Earth Negotiations Bulletin (IISD)", url: "https://enb.iisd.org/antalya-un-climate-change-conference-cop31", date: "2026-11" },
+      { title: "Looking to COP31", publisher: "EESI", url: "https://www.eesi.org/articles/view/looking-to-cop31-heres-where-key-past-cop-announcements-stand", date: "2026" }
+    ],
+    verified: false,
+    reviewNote: "Add the final outcome.",
+    lastReviewed: "2026-11-28"
+  }
+];

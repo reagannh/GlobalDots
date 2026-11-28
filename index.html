@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TheGlobalPol</title>
+  <meta name="description" content="An open, sourced, interactive world map of armed conflicts, geopolitical flashpoints and global activism.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>TheGlobalPol</h1>
+      <p class="sub">Conflicts, geopolitics and global activism, with sources. <span id="updated"></span></p>
+    </div>
+    <div class="controls" role="group" aria-label="Map layers">
+      <button class="chip on" data-layer="conflict" aria-pressed="true"><i class="dot conflict"></i>Conflicts <b id="n-conflict"></b></button>
+      <button class="chip on" data-layer="geopolitics" aria-pressed="true"><i class="dot geopolitics"></i>Geopolitics <b id="n-geopolitics"></b></button>
+      <button class="chip on" data-layer="activism" aria-pressed="true"><i class="dot activism"></i>Activism <b id="n-activism"></b></button>
+      <label class="search"><span class="sr">Search entries</span><input id="q" type="search" placeholder="Search a place, actor or topic" autocomplete="off"></label>
+      <label class="toggle"><input id="verified-only" type="checkbox"> Reviewed entries only</label>
+      <button id="about-btn" class="link-btn">About &amp; method</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="map-wrap" aria-label="World map">
+      <svg id="map" role="img" aria-labelledby="map-title"><title id="map-title">Interactive world map. Use the list on the right for a keyboard-accessible view.</title></svg>
+      <div id="tooltip" class="tooltip" hidden></div>
+      <div class="zoom">
+        <button id="zoom-in" aria-label="Zoom in">+</button>
+        <button id="zoom-out" aria-label="Zoom out">−</button>
+        <button id="zoom-reset" aria-label="Reset view">⟲</button>
+      </div>
+      <div id="map-status" class="map-status">Loading base map…</div>
+      <p class="disclaimer">Boundaries and names shown do not imply endorsement or acceptance by this project. Hatched areas have disputed or limited recognition. Hollow pins mark entries awaiting review.</p>
+    </section>
+
+    <aside class="panel" id="panel">
+      <div id="list-view">
+        <h2 class="panel-h"><span id="list-title">All entries</span> <span id="list-count" class="muted"></span></h2>
+        <button id="clear-country" class="link-btn" hidden>Show all countries</button>
+        <ul id="list" class="list"></ul>
+      </div>
+      <article id="detail" hidden></article>
+    </aside>
+  </main>
+
+  <dialog id="about">
+    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+    <h2>About this map</h2>
+    <p>TheGlobalPol is an open-source, community-maintained map. Every entry links to its sources and is reviewed against an editorial policy designed to keep the map accurate and even-handed.</p>
+    <h3>How entries are written</h3>
+    <ul>
+      <li>Facts are stated plainly; contested claims and casualty figures are attributed to who made them.</li>
+      <li>Each conflict or dispute lists the stated positions of the main parties, in their own terms, side by side.</li>
+      <li>Place names follow UN usage, with alternative names noted where they matter.</li>
+      <li>Entries marked <span class="badge warn">Needs review</span> have not yet been checked against current sources.</li>
+    </ul>
+    <h3>Base map</h3>
+    <p>Country shapes come from <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain) via <a href="https://github.com/topojson/world-atlas" target="_blank" rel="noopener">world-atlas</a>. They depict approximate de facto boundaries and are not a statement on any claim.</p>
+    <h3>Contribute</h3>
+    <p>Corrections and new entries are welcome through GitHub issues and pull requests. See <code>CONTRIBUTING.md</code> and <code>NEUTRALITY.md</code> in the repository.</p>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <script src="data/entries.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
