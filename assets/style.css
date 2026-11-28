@@ -242,3 +242,9 @@ dialog .close { float: right; width: 44px; height: 44px; font-size: 24px; backgr
 .ring.ai { border: 2px dotted var(--ai) }
 .badge.tag.ai { color: var(--ai); border-color: currentColor }
 .themes-label { font-size: 13px; color: var(--muted); margin-left: 4px }
+.tagmode { display: inline-flex; align-items: center; gap: 0; font-size: 13px; color: var(--muted) }
+.tagmode[hidden] { display: none }
+.tagmode > span { margin-right: 6px }
+.tagmode button { font: inherit; padding: 4px 10px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer }
+.tagmode button + button { border-left: 0 }
+.tagmode button[aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink) }

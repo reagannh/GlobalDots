@@ -71,7 +71,8 @@
     country: null,       // { id, name } when a country is selected
     selected: null,      // entry id
     sort: "layer",       // "layer" or "latest"
-    tags: new Set(),     // selected theme tags; an entry matches if it has ANY of them
+    tags: new Set(),     // selected theme tags
+    tagMode: "all",      // "all": entry must have every selected tag; "any": at least one
     range: null          // null, or { from, to } in years (either may be null = open-ended)
   };
 
@@ -97,7 +98,11 @@
   function visible(e) {
     if (!state.layers.has(e.layer)) return false;
     if (state.verifiedOnly && !e.verified) return false;
-    if (state.tags.size && !(e.tags || []).some((t) => state.tags.has(t))) return false;
+    if (state.tags.size) {
+      const et = e.tags || [];
+      const ok = state.tagMode === "all" ? [...state.tags].every((t) => et.includes(t)) : et.some((t) => state.tags.has(t));
+      if (!ok) return false;
+    }
     if (state.range) {
       // An entry spans from its start year to the year of its latest dated source;
       // it matches when that span overlaps the chosen range.
@@ -279,13 +284,13 @@
     const byStart = (a, b) => (startYear(b) ?? -1) - (startYear(a) ?? -1) || a.title.localeCompare(b.title);
     const data = ENTRIES.filter(visible).sort(state.sort === "latest" ? byLatest : state.sort === "start" ? byStart : byLayer);
     const yearLabel = state.range ? ` · ${rangeLabel(state.range)}` : "";
-    $("list-title").textContent = (state.country ? state.country.label : "All entries") + (state.tags.size ? ` · ${[...state.tags].map((t) => TAGS[t]).join(" or ")}` : "") + yearLabel;
+    $("list-title").textContent = (state.country ? state.country.label : "All entries") + (state.tags.size ? ` · ${[...state.tags].map((t) => TAGS[t]).join(state.tagMode === "all" ? " + " : " or ")}` : "") + yearLabel;
     $("list-count").textContent = `(${data.length})`;
     $("csv-btn").textContent = `Download CSV (${data.length})`;
     $("clear-country").hidden = !state.country;
     $("list").innerHTML = data.length
       ? data.map((e) => `<li><button data-id="${esc(e.id)}"><i class="dot ${esc(e.layer)}"></i><span class="t">${esc(e.title)}</span><span class="m">${esc(e.type)} · ${esc(e.status)}${e.verified ? "" : " · needs review"}${(e.tags || []).map((t) => ` · <span class="tagmark"><i class="ring ${esc(t)}"></i>${esc(TAGS[t] || t)}</span>`).join("")}</span><span class="when">${e.since ? `<span>Since ${esc(e.since)}</span>` : ""}${latestDate(e) ? `<span>Latest source ${esc(fmtDate(latestDate(e)))}</span>` : `<span>Background entry</span>`}</span></button></li>`).join("")
-      : `<li class="empty">No entries match. ${state.country ? "This country has no entries in the selected layers yet. Contributions welcome." : "Try another search or turn layers back on."}</li>`;
+      : `<li class="empty">No entries match. ${state.country ? "This country has no entries in the selected layers yet. Contributions welcome." : (state.tags.size > 1 && state.tagMode === "all" ? "No entry has all the selected themes. Switch Themes to \"any\" to see entries with at least one." : "Try another search or turn layers back on.")}</li>`;
   }
 
   function renderDetail(e) {
@@ -355,6 +360,12 @@
     const t = btn.dataset.tag;
     if (state.tags.has(t)) state.tags.delete(t); else state.tags.add(t);
     btn.classList.toggle("on", state.tags.has(t)); btn.setAttribute("aria-pressed", state.tags.has(t));
+    $("tagmode").hidden = state.tags.size < 2;
+    state.selected = null; render();
+  }));
+  document.querySelectorAll("#tagmode button").forEach((btn) => btn.addEventListener("click", () => {
+    state.tagMode = btn.dataset.mode;
+    document.querySelectorAll("#tagmode button").forEach((b) => b.setAttribute("aria-pressed", b === btn));
     state.selected = null; render();
   }));
   $("sort").addEventListener("change", (ev) => { state.sort = ev.target.value; render(); });

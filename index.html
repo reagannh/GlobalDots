@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <script>try { const p = localStorage.getItem("tgp-palette"); if (["mono", "noir"].includes(p)) document.documentElement.dataset.palette = p; } catch (_) {}</script>
-  <link rel="stylesheet" href="assets/style.css?v=0.11.2">
+  <link rel="stylesheet" href="assets/style.css?v=0.12.0">
 </head>
 <body>
   <header class="top">
@@ -26,6 +26,7 @@
       <button class="chip tagchip" data-tag="gender" aria-pressed="false"><i class="ring gender"></i>Women &amp; gender <b id="n-tag-gender"></b></button>
       <button class="chip tagchip" data-tag="digital" aria-pressed="false"><i class="ring digital"></i>Digital <b id="n-tag-digital"></b></button>
       <button class="chip tagchip" data-tag="ai" aria-pressed="false"><i class="ring ai"></i>AI <b id="n-tag-ai"></b></button>
+      <span id="tagmode" class="tagmode" role="group" aria-label="How themes combine" hidden><span>match</span><button data-mode="all" aria-pressed="true" title="Entries with every selected theme">all</button><button data-mode="any" aria-pressed="false" title="Entries with at least one selected theme">any</button></span>
       <label class="search"><span class="sr">Search entries</span><input id="q" type="search" placeholder="Search a place, actor or topic" autocomplete="off"></label>
       <label class="toggle"><input id="verified-only" type="checkbox"> Reviewed entries only</label>
       <div class="palette" role="group" aria-label="Colour theme">
@@ -98,7 +99,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-  <script src="data/entries.js?v=0.11.2"></script>
-  <script src="assets/app.js?v=0.11.2"></script>
+  <script src="data/entries.js?v=0.12.0"></script>
+  <script src="assets/app.js?v=0.12.0"></script>
 </body>
 </html>
