@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <script>try { const p = localStorage.getItem("tgp-palette"); if (["mono", "noir"].includes(p)) document.documentElement.dataset.palette = p; } catch (_) {}</script>
-  <link rel="stylesheet" href="assets/style.css?v=0.8.2">
+  <link rel="stylesheet" href="assets/style.css?v=0.8.3">
 </head>
 <body>
   <header class="top">
@@ -50,7 +50,21 @@
         <h2 class="panel-h"><span id="list-title">All entries</span> <span id="list-count" class="muted"></span></h2>
         <div class="list-tools">
           <button id="clear-country" class="link-btn" hidden>Show all countries</button>
-          <label class="sort">Year <select id="year"><option value="">All years</option></select></label>
+          <details class="time" id="time">
+            <summary><span id="time-btn">Any time</span></summary>
+            <div class="time-menu" id="time-menu">
+              <button type="button" data-since="" aria-pressed="true">Any time</button>
+              <button type="button" data-since="2026">Since 2026</button>
+              <button type="button" data-since="2025">Since 2025</button>
+              <button type="button" data-since="2022">Since 2022</button>
+              <form id="time-form" class="time-form">
+                <span class="time-label">Custom range</span>
+                <div class="time-row"><input id="time-from" inputmode="numeric" placeholder="2014" aria-label="From year" maxlength="4"><span>–</span><input id="time-to" inputmode="numeric" placeholder="2020" aria-label="To year" maxlength="4"></div>
+                <p class="time-err" id="time-err" role="alert"></p>
+                <button type="submit" class="time-go">Apply</button>
+              </form>
+            </div>
+          </details>
           <label class="sort">Sort <select id="sort"><option value="layer">By layer</option><option value="latest">Latest source first</option><option value="start">Start year, newest first</option></select></label>
         </div>
         <ul id="list" class="list"></ul>
@@ -78,7 +92,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-  <script src="data/entries.js?v=0.8.2"></script>
-  <script src="assets/app.js?v=0.8.2"></script>
+  <script src="data/entries.js?v=0.8.3"></script>
+  <script src="assets/app.js?v=0.8.3"></script>
 </body>
 </html>

@@ -70,7 +70,7 @@
     selected: null,      // entry id
     sort: "layer",       // "layer" or "latest"
     tag: null,           // a key of TAGS, or null
-    year: ""             // "" | "s:YYYY" (started in) | "a:YYYY" (active in)
+    range: null          // null, or { from, to } in years (either may be null = open-ended)
   };
 
   // Country id/name -> entries
@@ -96,10 +96,14 @@
     if (!state.layers.has(e.layer)) return false;
     if (state.verifiedOnly && !e.verified) return false;
     if (state.tag && !(e.tags || []).includes(state.tag)) return false;
-    if (state.year) {
-      const [mode, y] = state.year.split(":"); const sy = startYear(e);
-      if (mode === "s" && sy !== Number(y)) return false;
-      if (mode === "a" && sy !== null && sy > Number(y)) return false;
+    if (state.range) {
+      // An entry spans from its start year to the year of its latest dated source;
+      // it matches when that span overlaps the chosen range.
+      const sy = startYear(e);
+      const ly = Number((latestDate(e) || e.lastReviewed || "").slice(0, 4)) || sy;
+      const from = state.range.from ?? -Infinity, to = state.range.to ?? Infinity;
+      if (sy !== null && sy > to) return false;
+      if (ly !== null && ly !== undefined && ly < from) return false;
     }
     if (state.country) {
       const keys = [...(e.countries || []), ...(e.extraFeatures || [])];
@@ -238,7 +242,7 @@
     const byLatest = (a, b) => latestDate(b).localeCompare(latestDate(a)) || a.title.localeCompare(b.title);
     const byStart = (a, b) => (startYear(b) ?? -1) - (startYear(a) ?? -1) || a.title.localeCompare(b.title);
     const data = ENTRIES.filter(visible).sort(state.sort === "latest" ? byLatest : state.sort === "start" ? byStart : byLayer);
-    const yearLabel = state.year ? ` · ${state.year.startsWith("s:") ? "started" : "active"} ${state.year.slice(2)}` : "";
+    const yearLabel = state.range ? ` · ${rangeLabel(state.range)}` : "";
     $("list-title").textContent = (state.country ? state.country.label : "All entries") + (state.tag ? ` · ${TAGS[state.tag]}` : "") + yearLabel;
     $("list-count").textContent = `(${data.length})`;
     $("clear-country").hidden = !state.country;
@@ -316,13 +320,26 @@
     state.selected = null; render();
   }));
   $("sort").addEventListener("change", (ev) => { state.sort = ev.target.value; render(); });
-  {
-    const years = [...new Set(ENTRIES.map(startYear).filter((y) => y !== null))].sort((a, b) => b - a);
-    const thisYear = Math.max(...years, new Date().getFullYear());
-    const activeYears = []; for (let y = thisYear; y >= thisYear - 10; y--) activeYears.push(y);
-    $("year").innerHTML = `<option value="">All years</option><optgroup label="Started in">${years.map((y) => `<option value="s:${y}">Started in ${y}</option>`).join("")}</optgroup><optgroup label="Active in">${activeYears.map((y) => `<option value="a:${y}">Active in ${y}</option>`).join("")}</optgroup>`;
-    $("year").addEventListener("change", (ev) => { state.year = ev.target.value; state.selected = null; render(); });
-  }
+  // Time filter, Google-style: Any time / Since YYYY / Custom range.
+  const rangeLabel = (r) => !r ? "Any time" : r.to == null ? `Since ${r.from}` : r.from == null ? `Until ${r.to}` : r.from === r.to ? `${r.from}` : `${r.from}–${r.to}`;
+  const setRange = (r) => {
+    state.range = r; state.selected = null;
+    $("time-btn").textContent = rangeLabel(r);
+    document.querySelectorAll("#time-menu [data-since]").forEach((b) => b.setAttribute("aria-pressed", (b.dataset.since === "" && !r) || (r && r.to == null && String(r.from) === b.dataset.since)));
+    $("time").open = false; render();
+  };
+  document.querySelectorAll("#time-menu [data-since]").forEach((b) => b.addEventListener("click", () => setRange(b.dataset.since ? { from: Number(b.dataset.since), to: null } : null)));
+  $("time-form").addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const f = $("time-from").value.trim(), t = $("time-to").value.trim();
+    const from = f ? Number(f) : null, to = t ? Number(t) : null;
+    const bad = (v) => v !== null && (!Number.isInteger(v) || v < 1900 || v > 2100);
+    if (bad(from) || bad(to) || (from === null && to === null) || (from !== null && to !== null && from > to)) {
+      $("time-err").textContent = "Enter years between 1900 and 2100, with the first no later than the second."; return;
+    }
+    $("time-err").textContent = ""; setRange({ from, to });
+  });
+  ["time-from", "time-to"].forEach((id) => $(id).addEventListener("input", () => { $("time-err").textContent = ""; }));
   $("clear-country").addEventListener("click", () => { state.country = null; render(); });
   $("list").addEventListener("click", (ev) => {
     const b = ev.target.closest("button[data-id]");
