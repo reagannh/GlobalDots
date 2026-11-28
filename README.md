@@ -25,8 +25,8 @@ Every entry cites its sources, lists the stated positions of the main parties si
 ## Quick start
 
 ```bash
-git clone https://github.com/reagannh/GlobalPol.git
-cd GlobalPol
+git clone https://github.com/reagannh/GlobalDots.git
+cd GlobalDots
 python3 -m http.server 8000   # or: npx serve
 # open http://localhost:8000
 ```
@@ -37,7 +37,7 @@ Opening `index.html` directly also works while online; the base map then loads f
 
 1. Push the repository to GitHub.
 2. Go to **Settings → Pages**, choose **Deploy from a branch**, branch `main`, folder `/ (root)`.
-3. Your map will be live at `https://reagannh.github.io/GlobalPol/`.
+3. Your map will be live at `https://reagannh.github.io/GlobalDots/`.
 
 ### Optional: run fully offline
 
@@ -79,7 +79,7 @@ Boundaries are approximate and do not imply endorsement of any claim.
 
 ## Author
 
-Created and maintained by [@reagannh](https://github.com/reagannh), built in collaboration with Claude (Anthropic's AI model), which helped write the code and research and draft entries. Every entry is checked against [NEUTRALITY.md](NEUTRALITY.md). Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
+Created and maintained by [@reagannh](https://github.com/reagannh), built in collaboration with Claude. Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

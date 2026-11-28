@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <script>try { const p = localStorage.getItem("tgp-palette"); if (["mono", "noir"].includes(p)) document.documentElement.dataset.palette = p; } catch (_) {}</script>
-  <link rel="stylesheet" href="assets/style.css?v=0.11.0">
+  <link rel="stylesheet" href="assets/style.css?v=0.11.1">
 </head>
 <body>
   <header class="top">
@@ -45,7 +45,7 @@
         <button id="zoom-reset" aria-label="Reset view">⟲</button>
       </div>
       <div id="map-status" class="map-status">Loading base map…</div>
-      <p class="disclaimer">Boundaries and names shown do not imply endorsement or acceptance by this project. Hatched areas have disputed or limited recognition. Hollow pins mark entries awaiting review. A purple ring marks entries on women and gender; a dashed teal ring marks digital activism and rights; a dotted blue ring marks AI.</p>
+      <p class="disclaimer">Boundaries and names shown do not imply endorsement or acceptance by this project. Hatched areas have disputed or limited recognition. Hollow pins mark entries awaiting review. A pulsing halo marks conflicts that are currently active. A purple ring marks entries on women and gender; a dashed teal ring marks digital activism and rights; a dotted blue ring marks AI.</p>
     </section>
 
     <aside class="panel" id="panel">
@@ -91,14 +91,14 @@
     <h3>Base map</h3>
     <p>Country shapes come from <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain) via <a href="https://github.com/topojson/world-atlas" target="_blank" rel="noopener">world-atlas</a>. They depict approximate de facto boundaries and are not a statement on any claim.</p>
     <h3>Who made this</h3>
-    <p>Created and maintained by <a href="https://github.com/reagannh" target="_blank" rel="noopener">@reagannh</a>, built in collaboration with Claude, Anthropic's AI model, which helped write the code and research and draft entries. Every entry is reviewed against the editorial policy, and contributions are welcome from anyone.</p>
+    <p>Created and maintained by <a href="https://github.com/reagannh" target="_blank" rel="noopener">@reagannh</a>, built in collaboration with Claude.</p>
     <h3>Contribute</h3>
-    <p>Corrections and new entries are welcome through GitHub issues and pull requests. See <code>CONTRIBUTING.md</code> and <code>NEUTRALITY.md</code> in the <a href="https://github.com/reagannh/GlobalPol" target="_blank" rel="noopener">GitHub repository</a>.</p>
+    <p>Corrections and new entries are welcome through GitHub issues and pull requests. See <code>CONTRIBUTING.md</code> and <code>NEUTRALITY.md</code> in the <a href="https://github.com/reagannh/GlobalDots" target="_blank" rel="noopener">GitHub repository</a>.</p>
   </dialog>
 
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-  <script src="data/entries.js?v=0.11.0"></script>
-  <script src="assets/app.js?v=0.11.0"></script>
+  <script src="data/entries.js?v=0.11.1"></script>
+  <script src="assets/app.js?v=0.11.1"></script>
 </body>
 </html>
