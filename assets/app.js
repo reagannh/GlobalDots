@@ -5,7 +5,9 @@
   // Entries with `hidden: true` stay in the data file but are not shown on the site.
   const ENTRIES = (window.ATLAS_ENTRIES || []).filter((e) => !e.hidden);
   const META = window.ATLAS_META || {};
-  const LAYERS = { conflict: "Conflict", geopolitics: "Geopolitics", politics: "Politics & elections", economy: "Economic impact", activism: "Activism" };
+  const LAYERS = { conflict: "Conflict", geopolitics: "(Geo)politics", economy: "Economic impact", activism: "Activism" };
+  // Cross-cutting themes. An entry can carry several tags, whatever its layer.
+  const TAGS = { gender: "Women & gender" };
 
   // Base-map sources, tried in order (CDN first, then a local copy in data/ if you add one).
   const MAP_SOURCES = [
@@ -66,7 +68,8 @@
     verifiedOnly: false,
     country: null,       // { id, name } when a country is selected
     selected: null,      // entry id
-    sort: "layer"        // "layer" or "latest"
+    sort: "layer",       // "layer" or "latest"
+    tag: null            // a key of TAGS, or null
   };
 
   // Country id/name -> entries
@@ -88,6 +91,7 @@
   function visible(e) {
     if (!state.layers.has(e.layer)) return false;
     if (state.verifiedOnly && !e.verified) return false;
+    if (state.tag && !(e.tags || []).includes(state.tag)) return false;
     if (state.country) {
       const keys = [...(e.countries || []), ...(e.extraFeatures || [])];
       if (!keys.includes(state.country.id) && !keys.includes(state.country.name)) return false;
@@ -102,6 +106,7 @@
   // ---------- Header counts ----------
   $("updated").textContent = META.lastUpdated ? `Data last updated ${META.lastUpdated}.` : "";
   for (const k of Object.keys(LAYERS)) $("n-" + k).textContent = ENTRIES.filter((e) => e.layer === k).length;
+  for (const t of Object.keys(TAGS)) { const el = $("n-tag-" + t); if (el) el.textContent = ENTRIES.filter((e) => (e.tags || []).includes(t)).length; }
 
   // ---------- Map ----------
   const svg = d3.select("#map");
@@ -223,11 +228,11 @@
     const byLayer = (a, b) => Object.keys(LAYERS).indexOf(a.layer) - Object.keys(LAYERS).indexOf(b.layer) || a.title.localeCompare(b.title);
     const byLatest = (a, b) => latestDate(b).localeCompare(latestDate(a)) || a.title.localeCompare(b.title);
     const data = ENTRIES.filter(visible).sort(state.sort === "latest" ? byLatest : byLayer);
-    $("list-title").textContent = state.country ? state.country.label : "All entries";
+    $("list-title").textContent = (state.country ? state.country.label : "All entries") + (state.tag ? ` · ${TAGS[state.tag]}` : "");
     $("list-count").textContent = `(${data.length})`;
     $("clear-country").hidden = !state.country;
     $("list").innerHTML = data.length
-      ? data.map((e) => `<li><button data-id="${esc(e.id)}"><i class="dot ${esc(e.layer)}"></i><span class="t">${esc(e.title)}</span><span class="m">${esc(e.type)} · ${esc(e.status)}${e.verified ? "" : " · needs review"}</span><span class="when">${e.since ? `<span>Since ${esc(e.since)}</span>` : ""}${latestDate(e) ? `<span>Latest source ${esc(fmtDate(latestDate(e)))}</span>` : `<span>Background entry</span>`}</span></button></li>`).join("")
+      ? data.map((e) => `<li><button data-id="${esc(e.id)}"><i class="dot ${esc(e.layer)}"></i><span class="t">${esc(e.title)}</span><span class="m">${esc(e.type)} · ${esc(e.status)}${e.verified ? "" : " · needs review"}${(e.tags || []).map((t) => ` · <span class="tagmark">${esc(TAGS[t] || t)}</span>`).join("")}</span><span class="when">${e.since ? `<span>Since ${esc(e.since)}</span>` : ""}${latestDate(e) ? `<span>Latest source ${esc(fmtDate(latestDate(e)))}</span>` : `<span>Background entry</span>`}</span></button></li>`).join("")
       : `<li class="empty">No entries match. ${state.country ? "This country has no entries in the selected layers yet. Contributions welcome." : "Try another search or turn layers back on."}</li>`;
   }
 
@@ -240,6 +245,7 @@
       <div class="meta">
         <span class="badge ${esc(e.layer)}">${esc(LAYERS[e.layer] || e.layer)}</span>
         <span class="badge">${esc(e.type)}</span>
+        ${(e.tags || []).map((t) => `<span class="badge tag">${esc(TAGS[t] || t)}</span>`).join("")}
         ${e.verified ? "" : `<span class="badge warn" title="${esc(e.reviewNote || "Not yet checked against current sources")}">Needs review</span>`}
       </div>
       <h2>${esc(e.title)}</h2>
@@ -293,6 +299,11 @@
     qTimer = setTimeout(() => { state.q = ev.target.value.trim().toLowerCase(); state.selected = null; render(); }, 120);
   });
   $("verified-only").addEventListener("change", (ev) => { state.verifiedOnly = ev.target.checked; render(); });
+  document.querySelectorAll(".chip[data-tag]").forEach((btn) => btn.addEventListener("click", () => {
+    state.tag = state.tag === btn.dataset.tag ? null : btn.dataset.tag;
+    document.querySelectorAll(".chip[data-tag]").forEach((b) => { b.classList.toggle("on", state.tag === b.dataset.tag); b.setAttribute("aria-pressed", state.tag === b.dataset.tag); });
+    state.selected = null; render();
+  }));
   $("sort").addEventListener("change", (ev) => { state.sort = ev.target.value; render(); });
   $("clear-country").addEventListener("click", () => { state.country = null; render(); });
   $("list").addEventListener("click", (ev) => {

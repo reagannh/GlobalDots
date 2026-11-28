@@ -18,7 +18,7 @@ const cols = [
   ["positions", (e) => (e.perspectives || []).map((p) => `${p.actor}: ${p.position}`).join(" || ")],
   ["key_facts", (e) => (e.keyFacts || []).join(" || ")],
   ["source_urls", (e) => (e.sources || []).map((s) => s.url).join(" | ")],
-  ["latest_source_date", latest], ["related", (e) => (e.related || []).join(" ")],
+  ["latest_source_date", latest], ["related", (e) => (e.related || []).join(" ")], ["tags", (e) => (e.tags || []).join(" ")],
   ["verified", (e) => (e.verified ? "yes" : "no")], ["hidden", (e) => (e.hidden ? "yes" : "no")],
   ["review_note", (e) => e.reviewNote || ""], ["last_reviewed", (e) => e.lastReviewed]
 ];

@@ -14,7 +14,7 @@
 window.ATLAS_META = {
   title: "TheGlobalPol",
   lastUpdated: "2026-11-28",
-  version: "0.7.0"
+  version: "0.8.0"
 };
 
 window.ATLAS_ENTRIES = [
@@ -99,6 +99,7 @@ window.ATLAS_ENTRIES = [
       { title: "Fighting moves to Kordofan as Sudan's east-west divide solidifies", publisher: "ACLED", url: "https://acleddata.com/report/fighting-moves-kordofan-sudans-east-west-divide-solidifies", date: "2025-12" },
       { title: "Al-Burhan's forces push towards RSF stronghold", publisher: "The National", url: "https://www.thenationalnews.com/news/mena/2026/11/18/al-burhans-forces-push-towards-rsf-stronghold-as-un-warns-of-sudan-drone-toll/", date: "2026-11-18" }
     ],
+    related: ["sudan-sexual-violence"],
     verified: true,
     lastReviewed: "2026-11-28"
   },
@@ -1077,10 +1078,10 @@ window.ATLAS_ENTRIES = [
     verified: true,
     lastReviewed: "2026-11-28"
   },
-  /* ===================== POLITICS & ELECTIONS ===================== */
+  /* ===================== (GEO)POLITICS: ELECTIONS & GOVERNMENT ===================== */
   {
     id: "us-midterms-2026",
-    layer: "politics",
+    layer: "geopolitics",
     type: "National election",
     title: "United States: 2026 midterm elections",
     countries: ["840"],
@@ -1101,7 +1102,7 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "hungary-election-2026",
-    layer: "politics",
+    layer: "geopolitics",
     type: "National election",
     title: "Hungary: Orbán defeated after 16 years",
     countries: ["348"],
@@ -1126,7 +1127,7 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "uk-eu-reset",
-    layer: "politics",
+    layer: "geopolitics",
     type: "Post-Brexit relations",
     title: "UK–EU relations ten years after the Brexit vote",
     countries: ["826"],
@@ -1178,7 +1179,7 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "brazil-election-2026",
-    layer: "politics",
+    layer: "geopolitics",
     type: "National election",
     title: "Brazil: 2026 general election",
     countries: ["076"],
@@ -1203,7 +1204,7 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "japan-election-2026",
-    layer: "politics",
+    layer: "geopolitics",
     type: "National election",
     title: "Japan: Takaichi's snap-election landslide",
     countries: ["392"],
@@ -1271,6 +1272,167 @@ window.ATLAS_ENTRIES = [
       { title: "No Kings protests sweep NYC, nation for third time", publisher: "The Washington Times", url: "https://m.washingtontimes.com/news/2026/mar/28/no-kings-protests-sweep-nyc-nation-third-time/", date: "2026-03-28" }
     ],
     related: ["us-midterms-2026"],
+    verified: true,
+    lastReviewed: "2026-11-28"
+  },
+  /* ===================== WOMEN & GENDER (tagged "gender") ===================== */
+  {
+    id: "iran-woman-life-freedom",
+    layer: "activism",
+    tags: ["gender"],
+    type: "Women's rights movement",
+    title: "Iran: compulsory hijab and 'Woman, Life, Freedom'",
+    countries: ["364"],
+    coords: [51.39, 35.7],
+    since: "Sep 2022",
+    status: "Widespread defiance; law unchanged",
+    summary: "The death of 22-year-old Mahsa (Jina) Amini in morality police custody in September 2022 set off the nationwide 'Woman, Life, Freedom' protests. The uprising was suppressed, but women appearing in public without headscarves has since become common in Tehran and other cities, and enforcement eased further during the 2026 war. Compulsory hijab remains the law: a tougher Hijab and Chastity Law passed in 2024 is suspended on the orders of the Supreme National Security Council, while hardliners press for it to be enforced.",
+    perspectives: [
+      { actor: "Women and rights activists", position: "Treat public unveiling as everyday resistance and demand an end to compulsory hijab and related punishments." },
+      { actor: "Hardline clerics and lawmakers", position: "Call the hijab a pillar of the Islamic Republic and criticise the government for retreating on enforcement." },
+      { actor: "Government of President Pezeshkian", position: "Has held back the stricter law, amid concern that a crackdown could reignite unrest." }
+    ],
+    keyFacts: [],
+    sources: [
+      { title: "Iran hesitates to clamp down on defiance of headscarf rules (AP)", publisher: "Anchorage Daily News / AP", url: "https://www.adn.com/nation-world/2026/09/16/iran-hesitates-to-clamp-down-on-defiance-of-headscarf-rules-as-war-and-economic-pressures-mount/", date: "2026-09-16" },
+      { title: "Iran plans new university hijab directive as hardliners press for enforcement", publisher: "Iran International", url: "https://www.iranintl.com/en/202609089317", date: "2026-09-08" },
+      { title: "As hijab police vanish, Iranian women say 'women dress as they like' (RFE/RL)", publisher: "RFE/RL via GlobalSecurity.org", url: "https://www.globalsecurity.org/wmd/library/news/iran/2026/06/iran-260630-rferl01.htm", date: "2026-06-30" }
+    ],
+    related: ["iran-war-2026"],
+    verified: true,
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "afghanistan-women",
+    layer: "geopolitics",
+    tags: ["gender"],
+    type: "Women's rights crisis",
+    title: "Afghanistan: restrictions on women and girls",
+    countries: ["004"],
+    coords: [69.17, 34.53],
+    since: "Aug 2021",
+    status: "Restrictions deepening",
+    summary: "Since returning to power in August 2021, the Taliban authorities have issued more than 100 decrees restricting women's and girls' access to education, work, justice, health care and public life, according to UN Women. Girls remain barred from secondary school, and only about 7% of women are employed, compared with 84% of men. UN experts say the policies amount to the crime against humanity of gender persecution, can be characterised as 'gender apartheid', and urge states to codify gender apartheid as a crime.",
+    perspectives: [
+      { actor: "Taliban authorities", position: "Say their policies are based on their interpretation of Islamic law, Afghan traditions and social norms." },
+      { actor: "UN experts and agencies", position: "Say the restrictions violate fundamental rights and warn against normalising relations with the de facto authorities." },
+      { actor: "Afghan women's rights campaigners", position: "Lead the End Gender Apartheid campaign for international legal recognition and accountability." }
+    ],
+    keyFacts: [
+      "UN Women says more than 10.7 million Afghan women and girls need humanitarian assistance in 2026."
+    ],
+    sources: [
+      { title: "Five years after the Taliban takeover: the normalization of the exclusion of women and girls", publisher: "UN Women", url: "https://www.unwomen.org/en/news-stories/press-release/2026/08/five-years-after-the-taliban-takeover-the-normalization-of-the-exclusion-of-women-and-girls-in-afghanistan", date: "2026-08-12" },
+      { title: "Afghanistan: UN experts warn against normalisation of Taliban rule", publisher: "UN Special Procedures (via srdefenders.org)", url: "https://srdefenders.org/?p=11433", date: "2026-08-13" },
+      { title: "Five years after Taliban takeover, Afghan women leave home only twice a month", publisher: "Down To Earth", url: "https://www.downtoearth.org.in/amp/story/governance/five-years-after-taliban-takeover-afghan-women-leave-home-only-twice-a-month-un-women-says", date: "2026-08-12" }
+    ],
+    related: ["pakistan-afghanistan"],
+    verified: true,
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "ni-una-menos",
+    layer: "activism",
+    tags: ["gender"],
+    type: "Feminist movement",
+    title: "Latin America: Ni Una Menos and femicide protests",
+    countries: ["032", "484", "152", "604"],
+    coords: [-58.39, -34.61],
+    since: "Jun 2015",
+    status: "Annual mobilisations; renewed in 2026",
+    summary: "Ni Una Menos ('Not one woman less') began in Argentina in 2015 after the killing of a pregnant 14-year-old, spread across Latin America within weeks, and helped make 'femicide' a widely used legal and political term. On its 11th anniversary, on 3 June 2026, thousands marched in Buenos Aires and other Argentine cities after the killing of 14-year-old Agostina Vega in Córdoba, with many protesters criticising President Javier Milei's government.",
+    perspectives: [
+      { actor: "Feminist and human rights groups", position: "Demand state action against gender violence and warn against rolling back the legal recognition of femicide." },
+      { actor: "Milei government", position: "Has proposed removing femicide from the penal code and cut programmes for victims of gender violence, as part of its cost-cutting and cultural agenda (as reported by AP)." }
+    ],
+    keyFacts: [
+      "Lawyers at Argentina's Center for Legal and Social Studies (CELS) had counted 63 legally registered femicides in 2026 by early June (AP)."
+    ],
+    sources: [
+      { title: "11 years after one teen's death sparked massive Argentine protests, a new case shakes the nation (AP)", publisher: "News4Jax / AP", url: "https://www.news4jax.com/news/world/2026/06/03/11-years-after-one-teens-death-sparked-massive-argentine-protests-a-new-case-shakes-the-nation/", date: "2026-06-03" },
+      { title: "From Ciudad Juárez to Latin America: the legacy of Ni Una Menos", publisher: "Global Voices", url: "https://globalvoices.org/2026/06/10/from-ciudad-juarez-to-latin-america-the-legacy-of-ni-una-menos/", date: "2026-06-10" },
+      { title: "Not One Less: feminisms massively in the streets", publisher: "Agencia Presentes", url: "https://agenciapresentes.org/en/2026/06/03/ni-una-menos-los-feminismos-masivamente-en-las-calles-contra-la-violencia-machista/", date: "2026-06-03" }
+    ],
+    verified: true,
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "us-abortion-rights",
+    layer: "geopolitics",
+    tags: ["gender"],
+    type: "Reproductive rights",
+    title: "United States: abortion rights after Dobbs",
+    countries: ["840"],
+    coords: [-86.5, 36.0],
+    since: "Jun 2022 (Dobbs ruling)",
+    status: "State-by-state; measures on Nov 2026 ballots",
+    summary: "Since the Supreme Court overturned Roe v. Wade in 2022, abortion law has been decided state by state, and voters in 17 states have weighed in on ballot measures. As of January 2026, 41 states restricted abortion after a certain point in pregnancy. In November 2026, voters in Idaho, Nevada and Virginia considered measures to protect abortion rights, and Missouri voters considered a measure to undo a right to abortion approved in 2024. Results should be taken from official state sources.",
+    perspectives: [
+      { actor: "Abortion-rights advocates", position: "Use ballot measures to establish constitutional protections for abortion and reproductive health care." },
+      { actor: "Anti-abortion advocates", position: "Seek to restrict abortion, including through 'personhood' bills and measures that make ballot initiatives harder to pass." }
+    ],
+    keyFacts: [
+      "Measures protecting abortion rights passed in 7 of 10 states that voted in 2024 (KFF)."
+    ],
+    sources: [
+      { title: "The status of abortion-related state ballot initiatives since Dobbs", publisher: "KFF", url: "https://www.kff.org/womens-health-policy/ballot-tracker-status-of-abortion-related-state-constitutional-amendment-measures/", date: "2026-07-13" },
+      { title: "Abortion rights are on the ballot in four states in 2026", publisher: "Guttmacher Institute", url: "https://www.guttmacher.org/node/300981", date: "2026-10" },
+      { title: "Abortion regulations by state", publisher: "Ballotpedia", url: "https://ballotpedia.org/Abortion_regulations_by_state", date: "2026-01-07" }
+    ],
+    related: ["us-midterms-2026"],
+    verified: false,
+    reviewNote: "Add November 2026 ballot measure results from official state sources.",
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "kenya-femicide",
+    layer: "activism",
+    tags: ["gender"],
+    type: "Anti-femicide protest",
+    title: "Kenya: protests against femicide",
+    countries: ["404"],
+    coords: [36.82, -1.29],
+    since: "Jan 2024",
+    status: "Recurring",
+    summary: "Women's rights groups in Kenya have staged repeated protests against killings of women since the country's largest-ever march against gender-based violence in January 2024. On 1 June 2026 hundreds marched in Nairobi, joined by former Chief Justice David Maraga, after lobby groups gave the government a 40-day ultimatum to declare gender-based violence a national crisis. Campaigners call for femicide to be made a distinct criminal offence and for official tracking of cases.",
+    perspectives: [
+      { actor: "Women's rights organisations", position: "Demand that the government declare a national crisis, prosecute perpetrators and pass a femicide law." },
+      { actor: "Government", position: "Points to steps such as the President's Technical Working Group on Femicide." }
+    ],
+    keyFacts: [],
+    sources: [
+      { title: "Protesters call on Kenyan government to halt femicide crisis", publisher: "Al Jazeera", url: "https://www.aljazeera.com/amp/news/2026/6/1/protesters-call-on-kenyan-government-to-halt-femicide-crisis", date: "2026-06-01" },
+      { title: "Protesters in Kenya call for national crisis declaration over gender-based violence (AP)", publisher: "ABC News / AP", url: "https://abcnews.com/International/wireStory/protesters-kenya-call-national-crisis-declaration-gender-based-133479363", date: "2026-06-01" },
+      { title: "Beyond the headlines: does Kenya have the political will to end femicides?", publisher: "AllAfrica", url: "https://allafrica.com/stories/202606170032.html", date: "2026-06-16" }
+    ],
+    related: ["kenya-youth-protests"],
+    verified: true,
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "sudan-sexual-violence",
+    layer: "conflict",
+    tags: ["gender"],
+    type: "Conflict-related sexual violence",
+    title: "Sudan: sexual violence as a weapon of war",
+    countries: ["729"],
+    coords: [25.35, 13.6],
+    since: "Apr 2023",
+    status: "Ongoing",
+    summary: "A June 2026 report by the UN Human Rights Office verified 546 incidents of conflict-related sexual violence in 16 of Sudan's 18 states between April 2023 and mid-April 2026, affecting at least 838 victims, nearly all of them women and girls. It documented rape, sexual slavery, forced marriage and trafficking, used as a tactic to terrorise civilians and along displacement routes. The UN says verified cases are only a fraction of the true scale. According to the report, as covered by Arab News, the RSF and allied forces were responsible for almost 90% of incidents.",
+    perspectives: [
+      { actor: "UN Human Rights Office", position: "Calls for independent investigations, accountability and reparations, warning that unaddressed sexual violence will undermine peace for years." },
+      { actor: "Sudanese women's rights activists", position: "Welcomed the report as confirming abuses they have documented since the war began." }
+    ],
+    keyFacts: [
+      "UN Women estimates that 12.4 million women and girls in Sudan need support for gender-based violence in 2026, four times as many as when the war began."
+    ],
+    sources: [
+      { title: "Report details widespread use of sexual violence in Sudan war", publisher: "UN News", url: "https://news.un.org/en/story/2026/06/1167792", date: "2026-06-23" },
+      { title: "UN finds RSF and its allies committed almost 90% of rape and sexual violence in Sudan", publisher: "Arab News", url: "https://www.arabnews.com/node/2648346/middle-east", date: "2026-06-24" },
+      { title: "More than 500 Sudan sexual violence cases verified in 2025, UN says", publisher: "Sudan Tribune", url: "https://sudantribune.com/article/315220", date: "2026-06-18" }
+    ],
+    related: ["sudan-civil-war"],
     verified: true,
     lastReviewed: "2026-11-28"
   }
