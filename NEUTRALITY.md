@@ -1,6 +1,6 @@
 # Editorial and neutrality policy
 
-TheGlobalPol covers subjects where words carry weight. This policy keeps the map accurate, fair and trustworthy for readers of any background. Every pull request that changes `data/entries.js` is reviewed against it.
+GlobalPol covers subjects where words carry weight. This policy keeps the map accurate, fair and trustworthy for readers of any background. Every pull request that changes `data/entries.js` is reviewed against it.
 
 ## 1. Facts versus claims
 

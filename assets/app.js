@@ -1,4 +1,4 @@
-/* TheGlobalPol: map application (no build step; vanilla JS + d3 + topojson-client) */
+/* GlobalPol: map application (no build step; vanilla JS + d3 + topojson-client) */
 (() => {
   "use strict";
 

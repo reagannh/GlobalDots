@@ -1,4 +1,4 @@
-# TheGlobalPol
+# GlobalPol
 
 *Being comprehensive and prudent.*
 
@@ -25,8 +25,8 @@ Every entry cites its sources, lists the stated positions of the main parties si
 ## Quick start
 
 ```bash
-git clone https://github.com/reagannh/TheGlobalPol.git
-cd TheGlobalPol
+git clone https://github.com/reagannh/GlobalPol.git
+cd GlobalPol
 python3 -m http.server 8000   # or: npx serve
 # open http://localhost:8000
 ```
@@ -37,7 +37,7 @@ Opening `index.html` directly also works while online; the base map then loads f
 
 1. Push the repository to GitHub.
 2. Go to **Settings → Pages**, choose **Deploy from a branch**, branch `main`, folder `/ (root)`.
-3. Your map will be live at `https://reagannh.github.io/TheGlobalPol/`.
+3. Your map will be live at `https://reagannh.github.io/GlobalPol/`.
 
 ### Optional: run fully offline
 
@@ -77,10 +77,14 @@ Each entry links to the specific sources used.
 Base map: [Natural Earth](https://www.naturalearthdata.com/) (public domain) via [world-atlas](https://github.com/topojson/world-atlas).
 Boundaries are approximate and do not imply endorsement of any claim.
 
+## Author
+
+Created and maintained by [@reagannh](https://github.com/reagannh). Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## License
 
 - **Code**: [MIT](LICENSE)
-- **Dataset** (`data/entries.js`): [CC BY 4.0](DATA_LICENSE.md). Please credit "TheGlobalPol contributors".
+- **Dataset** (`data/entries.js`): [CC BY 4.0](DATA_LICENSE.md). Please credit "GlobalPol contributors".
 
 ## Disclaimer
 

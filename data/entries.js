@@ -1,5 +1,5 @@
 /*
- * TheGlobalPol: dataset
+ * GlobalPol: dataset
  * ---------------------------------------------------------------
  * Each entry is one conflict, geopolitical issue or activist movement.
  * See data/SCHEMA.md for the field reference and NEUTRALITY.md for
@@ -12,7 +12,7 @@
  * current sources by a reviewer; the map shows a "Needs review" badge.
  */
 window.ATLAS_META = {
-  title: "TheGlobalPol",
+  title: "GlobalPol",
   lastUpdated: "2026-11-28",
   version: "0.8.0"
 };
