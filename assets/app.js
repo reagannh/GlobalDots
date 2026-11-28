@@ -5,7 +5,7 @@
   // Entries with `hidden: true` stay in the data file but are not shown on the site.
   const ENTRIES = (window.ATLAS_ENTRIES || []).filter((e) => !e.hidden);
   const META = window.ATLAS_META || {};
-  const LAYERS = { conflict: "Conflict", geopolitics: "Geopolitics", economy: "Economic impact", activism: "Activism" };
+  const LAYERS = { conflict: "Conflict", geopolitics: "Geopolitics", politics: "Politics & elections", economy: "Economic impact", activism: "Activism" };
 
   // Base-map sources, tried in order (CDN first, then a local copy in data/ if you add one).
   const MAP_SOURCES = [

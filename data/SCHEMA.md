@@ -5,7 +5,7 @@ Entries live in `data/entries.js` as objects in the `window.ATLAS_ENTRIES` array
 | Field | Required | Type | Notes |
 |---|---|---|---|
 | `id` | yes | string | Lowercase, digits, hyphens. Used in URLs (`#id`). Never change after publishing. |
-| `layer` | yes | `"conflict"` \| `"geopolitics"` \| `"economy"` \| `"activism"` | Which map layer. |
+| `layer` | yes | `"conflict"` \| `"geopolitics"` \| `"politics"` \| `"economy"` \| `"activism"` | Which map layer. |
 | `type` | yes | string | e.g. *Civil war*, *Insurgency*, *Ceasefire (fragile)*, *Territorial dispute*, *Strategic chokepoint*, *Alliance / bloc*, *Youth-led protest*, *Climate action*. |
 | `title` | yes | string | Short, neutral. |
 | `countries` | yes | string[] | ISO 3166-1 **numeric** codes as 3-digit strings, e.g. `"804"` (Ukraine), `"050"` (Bangladesh). These highlight countries on the map and power the country filter. |

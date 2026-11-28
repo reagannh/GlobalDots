@@ -14,7 +14,7 @@
 window.ATLAS_META = {
   title: "TheGlobalPol",
   lastUpdated: "2026-11-28",
-  version: "0.4.0"
+  version: "0.7.0"
 };
 
 window.ATLAS_ENTRIES = [
@@ -1074,6 +1074,203 @@ window.ATLAS_ENTRIES = [
       { title: "Bamako under siege (The Conversation)", publisher: "The Standard", url: "https://standardmedia.co.ke/business/amp/africa/article/2001533345/bamako-under-siege-why-malis-army-is-struggling-to-break-jihadist-blockade", date: "2025-11-03" }
     ],
     related: ["central-sahel", "alliance-of-sahel-states"],
+    verified: true,
+    lastReviewed: "2026-11-28"
+  },
+  /* ===================== POLITICS & ELECTIONS ===================== */
+  {
+    id: "us-midterms-2026",
+    layer: "politics",
+    type: "National election",
+    title: "United States: 2026 midterm elections",
+    countries: ["840"],
+    coords: [-77.04, 38.9],
+    since: "3 Nov 2026",
+    status: "Held; see official results",
+    summary: "Americans voted on 3 November 2026 for seats in the House of Representatives and the Senate, the first national vote since the 2026 Iran war and the Supreme Court's ruling on emergency tariffs. Rising fuel prices linked to the war were widely reported as a campaign issue. Final seat counts and control of each chamber should be taken from official results and the Associated Press.",
+    perspectives: [],
+    keyFacts: [],
+    sources: [
+      { title: "AP election results", publisher: "Associated Press", url: "https://apnews.com/", date: "2026-11" },
+      { title: "US, Iran reach preliminary agreement to end war (on gas prices ahead of the midterms)", publisher: "L'Orient Today", url: "https://today.lorientlejour.com/article/1538197/us-iran-reach-preliminary-agreement-to-end-war-signing-set-for-friday.html", date: "2026-06" }
+    ],
+    related: ["us-tariffs-2026", "no-kings-protests"],
+    verified: false,
+    reviewNote: "Add certified results and a summary of outcomes from official sources.",
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "hungary-election-2026",
+    layer: "politics",
+    type: "National election",
+    title: "Hungary: Orbán defeated after 16 years",
+    countries: ["348"],
+    coords: [19.04, 47.5],
+    since: "12 Apr 2026",
+    status: "New government (Tisza)",
+    summary: "In Hungary's 12 April 2026 parliamentary election, Péter Magyar's centre-right Tisza party defeated Prime Minister Viktor Orbán's Fidesz, ending 16 years of Orbán-led government; Orbán conceded on election night. Turnout was close to 80 percent and Tisza won a two-thirds majority, enough to amend the constitution. Magyar, a former Fidesz insider, campaigned on corruption, health care and public services and pledged to repair relations with the EU and NATO.",
+    perspectives: [
+      { actor: "Tisza / Péter Magyar", position: "Presented the vote as a choice between drifting toward Russia and returning to the European mainstream; pledged to unlock frozen EU funds." },
+      { actor: "Fidesz / Viktor Orbán", position: "Warned that Tisza would drag Hungary into a war with Russia, a charge Magyar denied; Orbán called the result 'painful, but clear'." }
+    ],
+    keyFacts: [
+      "With nearly all ballots counted, Tisza had 53.6% of the vote and Fidesz 37.8%, according to Hungary's election committee (as reported by RFE/RL)."
+    ],
+    sources: [
+      { title: "Hungarian opposition leader Magyar scores landslide win to oust Orbán", publisher: "RFE/RL", url: "https://www.rferl.org/a/hungarian-opposition-leader-magyar-landslide-victory-orban/33730633.html", date: "2026-04-12" },
+      { title: "Peter Magyar wins Hungary election, unseating Viktor Orbán after 16 years", publisher: "Al Jazeera", url: "https://www.aljazeera.com/news/2026/4/12/hungary-election-early-results-show-magyars-tisza-ahead-of-orbans-fidesz", date: "2026-04-12" },
+      { title: "Viktor Orbán ousted after 'painful' election result (AP)", publisher: "PBS NewsHour / AP", url: "https://www.pbs.org/newshour/amp/world/hungarian-prime-minister-viktor-orban-ousted-after-painful-election-result-ending-16-years-in-power", date: "2026-04-12" }
+    ],
+    verified: true,
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "uk-eu-reset",
+    layer: "politics",
+    type: "Post-Brexit relations",
+    title: "UK–EU relations ten years after the Brexit vote",
+    countries: ["826"],
+    coords: [-0.13, 51.5],
+    since: "2016 referendum; 'reset' since 2024",
+    status: "Gradual rapprochement",
+    summary: "The Labour government elected in July 2024 promised to 'reset' relations with the EU while keeping its red lines: no return to the single market, the customs union or free movement. A first EU–UK summit in May 2025 agreed steps on security and defence, food trade rules, youth mobility and energy. Analysts in 2026 described the reset as real but limited. Keir Starmer was replaced as prime minister by Andy Burnham in 2026, Britain's seventh prime minister since the 2016 referendum.",
+    perspectives: [
+      { actor: "UK government", position: "Seeks closer practical cooperation with the EU without reopening membership of the single market or customs union." },
+      { actor: "EU", position: "Open to deeper ties, with some officials and member states still wary of giving the UK benefits without obligations." },
+      { actor: "Brexit supporters", position: "Argue the post-Brexit settlement should not be reopened and that concessions to the EU are not worthwhile." }
+    ],
+    keyFacts: [
+      "The UK refused to allow US offensive strikes on Iran from British bases in 2026, straining UK–US relations (Observer Research Foundation)."
+    ],
+    sources: [
+      { title: "EU-UK relations: Will 2026 be the year to reset the reset?", publisher: "Centre for European Reform", url: "https://www.cer.eu/publications/archive/policy-brief/2026/eu-uk-relations-will-2026-be-year-reset-reset", date: "2026-02-03" },
+      { title: "Andy Burnham and the next phase of UK–EU relations", publisher: "University of Surrey, Centre for Britain and Europe", url: "https://blogs.surrey.ac.uk/centre-britain-and-europe/2026/08/14/andy-burnham-and-the-next-phase-of-uk-eu-relations/", date: "2026-08-14" },
+      { title: "Between necessity and constraint: the limits of a UK-EU reset", publisher: "Observer Research Foundation", url: "https://www.orfonline.org/index.php/expert-speak/between-necessity-and-constraint-the-limits-of-a-uk-eu-reset", date: "2026" }
+    ],
+    verified: true,
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "greenland-us-denmark",
+    layer: "geopolitics",
+    type: "Sovereignty dispute",
+    title: "Greenland: US pressure on Denmark",
+    countries: ["304", "208", "840"],
+    coords: [-51.7, 64.2],
+    since: "2019; crisis in Jan 2026",
+    status: "Talks after crisis",
+    summary: "In early 2026 US President Donald Trump renewed demands for control of Greenland, a self-governing territory of Denmark, refused to rule out force and threatened tariffs on countries that opposed the plan, prompting a crisis within NATO. Denmark and Greenland's leaders rejected a takeover, and trilateral talks began in Washington in January. The United States has recognized Danish sovereignty over Greenland for over a century and keeps a base there under a 1951 defence agreement.",
+    perspectives: [
+      { actor: "United States (Trump administration)", position: "Says control of Greenland is vital for US and Arctic security." },
+      { actor: "Greenland's government", position: "'If we have to choose between the United States and Denmark here and now, we choose Denmark' (Prime Minister Jens-Frederik Nielsen)." },
+      { actor: "Denmark", position: "Rejects any annexation and warns that an attack on a NATO ally would undermine the alliance's collective defence." }
+    ],
+    keyFacts: [
+      "In a January 2025 poll, 85% of Greenlanders said they would not want to leave Denmark to become part of the United States (cited by the US Congressional Research Service)."
+    ],
+    sources: [
+      { title: "Greenland, Denmark, and U.S. Relations", publisher: "Congressional Research Service", url: "https://www.everycrsreport.com/reports/IN12643.html", date: "2026-01-22" },
+      { title: "Trump threatens tariffs over Greenland", publisher: "Al Jazeera", url: "https://www.aljazeera.com/news/2026/1/16/trump-may-tariff-countries-that-dont-go-along-with-his-greenland-plan", date: "2026-01-16" },
+      { title: "US-Denmark-Greenland: current state of play and future scenarios", publisher: "Centre for Eastern Studies (OSW)", url: "https://www.osw.waw.pl/en/publikacje/analyses/2026-01-16/us-denmark-greenland-current-state-play-and-future-scenarios", date: "2026-01-16" }
+    ],
+    verified: true,
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "brazil-election-2026",
+    layer: "politics",
+    type: "National election",
+    title: "Brazil: 2026 general election",
+    countries: ["076"],
+    coords: [-47.9, -15.8],
+    since: "4 and 25 Oct 2026",
+    status: "Result contested by runner-up",
+    summary: "President Luiz Inácio Lula da Silva won a fourth term in the 25 October 2026 runoff, according to Brazil's electoral authority, after trailing Senator Flávio Bolsonaro in the first round. Bolsonaro refused to accept the result and said he would seek its annulment; a last-minute extension of voting hours had prompted accusations of interference. No presidential election has been annulled since Brazil's return to democracy.",
+    perspectives: [
+      { actor: "Lula and the Workers' Party (PT)", position: "Present the result as a democratic mandate; leaders across the region congratulated Lula." },
+      { actor: "Flávio Bolsonaro and the Liberal Party (PL)", position: "Say the count cannot be accepted and are seeking annulment." }
+    ],
+    keyFacts: [
+      "First round: Flávio Bolsonaro 47.04%, Lula 45.15% of valid votes, per the electoral court (TSE), as reported by The Rio Times."
+    ],
+    sources: [
+      { title: "Brazil election results 2026: key takeaways from Lula's historic win", publisher: "Al Jazeera", url: "https://aljazeera.com/news/2026/10/26/brazil-election-2026-key-takeaways-from-lulas-historic-win", date: "2026-10-26" },
+      { title: "Lula re-elected president in Brazil but his opponent refuses to accept result", publisher: "Sky News (via Radio X)", url: "https://www.radiox.co.uk/news/uk-world/lula-re-elected-president-in-brazil-electoral/", date: "2026-10-25" },
+      { title: "Flávio led 15 states, Lula 12 in Brazil's first round", publisher: "The Rio Times", url: "https://www.riotimesonline.com/?p=745409", date: "2026-10-04" }
+    ],
+    verified: true,
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "japan-election-2026",
+    layer: "politics",
+    type: "National election",
+    title: "Japan: Takaichi's snap-election landslide",
+    countries: ["392"],
+    coords: [139.7, 35.7],
+    since: "8 Feb 2026",
+    status: "LDP supermajority",
+    summary: "Prime Minister Sanae Takaichi, Japan's first female prime minister, called a snap election that gave her Liberal Democratic Party 316 of 465 lower-house seats on 8 February 2026, its best result since it was founded in 1955 and a two-thirds supermajority. The LDP now governs with the right-wing Japan Innovation Party after its long-time partner Komeito left the coalition. Takaichi plans higher defence spending, tax cuts and tougher security and immigration policies.",
+    perspectives: [
+      { actor: "Takaichi government", position: "Promises 'responsible and proactive' fiscal policy, stronger defence and a conservative policy shift." },
+      { actor: "Critics and markets", position: "Some worry about public finances, after long-term bond yields hit records, and about relations with China." }
+    ],
+    keyFacts: [],
+    sources: [
+      { title: "Japan's prime minister secures historic election victory", publisher: "RTÉ", url: "https://www.rte.ie/news/asia/2026/0209/1557425-japan-election", date: "2026-02-09" },
+      { title: "Japan's Takaichi to pursue conservative agenda after election landslide", publisher: "NPR", url: "https://www.npr.org/2026/02/09/nx-s1-5706602/japan-takaichi-conservative-agenda-election-landslide", date: "2026-02-09" },
+      { title: "How Takaichi won big in Japan's snap election", publisher: "Bloomberg", url: "https://bloomberg.com/graphics/2026-japan-election-results", date: "2026-02" }
+    ],
+    verified: true,
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "us-tariffs-2026",
+    layer: "economy",
+    type: "Trade policy",
+    title: "US tariffs and the Supreme Court ruling",
+    countries: ["840"],
+    coords: [-98.0, 39.0],
+    since: "2025",
+    status: "IEEPA tariffs struck down; new tariffs in place",
+    summary: "On 20 February 2026 the US Supreme Court ruled 6–3 that the International Emergency Economic Powers Act does not allow the president to impose tariffs, invalidating the 2025 'reciprocal' tariffs and the fentanyl-related tariffs on China, Canada and Mexico. Importers had paid an estimated $175 billion under these tariffs, and refunds were left to lower courts. The administration replaced them with a 15% global tariff under Section 122 of the Trade Act from 24 February; tariffs under other laws, such as Section 232, were unaffected.",
+    perspectives: [
+      { actor: "Trump administration", position: "Says trading partners remain committed to the deals negotiated and continues to use other tariff authorities." },
+      { actor: "Challengers (businesses and 12 states)", position: "Argued that only Congress has the power to impose broad tariffs." }
+    ],
+    keyFacts: [
+      "A Federal Reserve Bank of New York study found about 90% of the IEEPA tariff revenue was paid by US consumers and businesses (cited by the Levy Institute)."
+    ],
+    sources: [
+      { title: "The Supreme Court clipped Trump's tariff powers and opened new trade battlefronts", publisher: "Council on Foreign Relations", url: "https://www.cfr.org/articles/the-supreme-court-clipped-trumps-tariff-powers-and-opened-new-trade-battle-fronts", date: "2026-02" },
+      { title: "IEEPA tariffs held unlawful; Section 122 tariffs commence", publisher: "McCarter & English", url: "https://www.mccarter.com/insights/ieepa-tariffs-held-unlawful-section-122-tariffs-commence-trade-deals-likely-to-falter/", date: "2026-02" },
+      { title: "How do the new Section 122 tariffs compare to IEEPA tariffs?", publisher: "United States Studies Centre", url: "https://www.ussc.edu.au/by-the-numbers-how-do-the-new-section-122-tariffs-compare-to-ieepa-tariffs", date: "2026-02" }
+    ],
+    related: ["us-midterms-2026"],
+    verified: true,
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "no-kings-protests",
+    layer: "activism",
+    type: "Mass protest",
+    title: "United States: 'No Kings' protests",
+    countries: ["840"],
+    coords: [-74.0, 40.7],
+    since: "2025",
+    status: "Recurring",
+    summary: "'No Kings' is a coalition of US groups organizing nationwide protests against what organizers describe as an unprecedented expansion of presidential power under Donald Trump. The third national day of protest, on 28 March 2026, was the first since the Iran war began; organizers registered more than 3,300 events across all 50 states, with solidarity marches in other countries. The previous round, in October 2025, drew more than 7 million people according to organizers.",
+    perspectives: [
+      { actor: "Organizers (including the ACLU and teachers' unions)", position: "Oppose the administration's immigration enforcement, the Iran war and what they call authoritarian rule." },
+      { actor: "White House", position: "A spokeswoman described the protests as the product of 'leftist funding networks' with little real public support." }
+    ],
+    keyFacts: [],
+    sources: [
+      { title: "'No Kings' protests erupt across the US", publisher: "Al Jazeera", url: "https://www.aljazeera.com/gallery/2024/11/6/photos-no-kings-protests-erupt-across-the-us-with-a-minnesota-focus", date: "2026-03-28" },
+      { title: "No Kings day rallies roll out across the US", publisher: "Maryland Matters / States Newsroom", url: "https://marylandmatters.org/2026/03/28/repub/no-kings-day-rallies-roll-out-across-the-us-with-millions-said-to-attend-anti-trump-protests/", date: "2026-03-28" },
+      { title: "No Kings protests sweep NYC, nation for third time", publisher: "The Washington Times", url: "https://m.washingtontimes.com/news/2026/mar/28/no-kings-protests-sweep-nyc-nation-third-time/", date: "2026-03-28" }
+    ],
+    related: ["us-midterms-2026"],
     verified: true,
     lastReviewed: "2026-11-28"
   }

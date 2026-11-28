@@ -10,7 +10,8 @@ Every entry cites its sources, lists the stated positions of the main parties si
 
 ## Features
 
-- Four switchable layers: Conflicts, Geopolitics (disputes, chokepoints, blocs), Economic impact (energy, trade, food, sanctions), Activism
+- Five switchable layers: Conflicts, Geopolitics (disputes, chokepoints, blocs), Politics and elections, Economic impact (energy, trade, food, sanctions), Activism
+- Export the dataset as a spreadsheet: `node scripts/export-csv.js` writes `data/entries.csv`
 - Related entries are cross-linked (e.g. a war and its economic effects)
 - Click a country to see every entry that involves it
 - Full-text search across titles, summaries and actors
