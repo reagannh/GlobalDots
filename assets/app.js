@@ -5,6 +5,7 @@
   // Entries with `hidden: true` stay in the data file but are not shown on the site.
   const ENTRIES = (window.ATLAS_ENTRIES || []).filter((e) => !e.hidden);
   const META = window.ATLAS_META || {};
+  const RECENT_CUTOFF = (() => { const d = new Date((META.lastUpdated || new Date().toISOString().slice(0, 10)) + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() - 30); return d.toISOString().slice(0, 10); })();
   const LAYERS = { conflict: "Conflict", geopolitics: "(Geo)politics", economy: "Economic impact", activism: "Activism" };
   // Cross-cutting themes. An entry can carry several tags, whatever its layer.
   const TAGS = { gender: "Women & gender", digital: "Digital activism & rights", ai: "AI" };
@@ -73,7 +74,8 @@
     sort: "layer",       // "layer" or "latest"
     tags: new Set(),     // selected theme tags
     tagMode: "all",      // "all": entry must have every selected tag; "any": at least one
-    range: null          // null, or { from, to } in years (either may be null = open-ended)
+    range: null,         // null, or { from, to } in years (either may be null = open-ended)
+    recent: false        // only entries with a source in the 30 days before the data update
   };
 
   // Country id/name -> entries
@@ -103,6 +105,7 @@
       const ok = state.tagMode === "all" ? [...state.tags].every((t) => et.includes(t)) : et.some((t) => state.tags.has(t));
       if (!ok) return false;
     }
+    if (state.recent && !(latestDate(e) && latestDate(e) >= RECENT_CUTOFF.slice(0, latestDate(e).length))) return false;
     if (state.range) {
       // An entry spans from its start year to the year of its latest dated source;
       // it matches when that span overlaps the chosen range.
@@ -187,7 +190,8 @@
       .style("display", (d) => Math.hypot(PX(d) - projection(d.coords)[0], PY(d) - projection(d.coords)[1]) * k > 3 ? null : "none");
   }
 
-  const pinR = (d) => (d.layer === "conflict" ? 7 : d.layer === "economy" ? 5.5 : 6);
+  // Dot size = rough editorial estimate of stakes (data field "severity": 1 low, 2 medium, 3 high).
+  const pinR = (d) => ({ 1: 4.5, 2: 6, 3: 8 })[d.severity] || 5.5;
 
   function layout() {
     const el = $("map");
@@ -282,14 +286,14 @@
     const byLayer = (a, b) => Object.keys(LAYERS).indexOf(a.layer) - Object.keys(LAYERS).indexOf(b.layer) || a.title.localeCompare(b.title);
     const byLatest = (a, b) => latestDate(b).localeCompare(latestDate(a)) || a.title.localeCompare(b.title);
     const byStart = (a, b) => (startYear(b) ?? -1) - (startYear(a) ?? -1) || a.title.localeCompare(b.title);
-    const data = ENTRIES.filter(visible).sort(state.sort === "latest" ? byLatest : state.sort === "start" ? byStart : byLayer);
+    const data = ENTRIES.filter(visible).sort(state.sort === "latest" || state.recent ? byLatest : state.sort === "start" ? byStart : byLayer);
     const yearLabel = state.range ? ` · ${rangeLabel(state.range)}` : "";
-    $("list-title").textContent = (state.country ? state.country.label : "All entries") + (state.tags.size ? ` · ${[...state.tags].map((t) => TAGS[t]).join(state.tagMode === "all" ? " + " : " or ")}` : "") + yearLabel;
+    $("list-title").textContent = (state.country ? state.country.label : "All entries") + (state.tags.size ? ` · ${[...state.tags].map((t) => TAGS[t]).join(state.tagMode === "all" ? " + " : " or ")}` : "") + yearLabel + (state.recent ? " · updated in the last 30 days" : "");
     $("list-count").textContent = `(${data.length})`;
     $("csv-btn").textContent = `Download CSV (${data.length})`;
     $("clear-country").hidden = !state.country;
     $("list").innerHTML = data.length
-      ? data.map((e) => `<li><button data-id="${esc(e.id)}"><i class="dot ${esc(e.layer)}"></i><span class="t">${esc(e.title)}</span><span class="m">${esc(e.type)} · ${esc(e.status)}${e.verified ? "" : " · needs review"}${(e.tags || []).map((t) => ` · <span class="tagmark"><i class="ring ${esc(t)}"></i>${esc(TAGS[t] || t)}</span>`).join("")}</span><span class="when">${e.since ? `<span>Since ${esc(e.since)}</span>` : ""}${latestDate(e) ? `<span>Latest source ${esc(fmtDate(latestDate(e)))}</span>` : `<span>Background entry</span>`}</span></button></li>`).join("")
+      ? data.map((e) => `<li><button data-id="${esc(e.id)}"><i class="dot ${esc(e.layer)}"></i><span class="t">${esc(e.title)}</span>${e.why ? `<span class="w">${esc(e.why)}</span>` : ""}<span class="m">${esc(e.type)} · ${esc(e.status)}${e.verified ? "" : " · needs review"}${(e.tags || []).map((t) => ` · <span class="tagmark"><i class="ring ${esc(t)}"></i>${esc(TAGS[t] || t)}</span>`).join("")}</span><span class="when">${e.since ? `<span>Since ${esc(e.since)}</span>` : ""}${latestDate(e) ? `<span>Latest source ${esc(fmtDate(latestDate(e)))}</span>` : `<span>Background entry</span>`}</span></button></li>`).join("")
       : `<li class="empty">No entries match. ${state.country ? "This country has no entries in the selected layers yet. Contributions welcome." : (state.tags.size > 1 && state.tagMode === "all" ? "No entry has all the selected themes. Switch Themes to \"any\" to see entries with at least one." : "Try another search or turn layers back on.")}</li>`;
   }
 
@@ -306,6 +310,7 @@
         ${e.verified ? "" : `<span class="badge warn" title="${esc(e.reviewNote || "Not yet checked against current sources")}">Needs review</span>`}
       </div>
       <h2>${esc(e.title)}</h2>
+      ${e.why ? `<p class="why"><b>Why it matters.</b> ${esc(e.why)}</p>` : ""}
       <dl class="facts">
         <dt>Status</dt><dd>${esc(e.status)}</dd>
         ${e.since ? `<dt>Since</dt><dd>${esc(e.since)}</dd>` : ""}
@@ -371,13 +376,14 @@
   $("sort").addEventListener("change", (ev) => { state.sort = ev.target.value; render(); });
 
   // Download the entries currently listed (all of them when no filter is on) as a CSV for Excel / Sheets.
+  $("recent-btn").addEventListener("click", (ev) => { state.recent = !state.recent; ev.currentTarget.setAttribute("aria-pressed", state.recent); state.selected = null; render(); });
   $("csv-btn").addEventListener("click", () => {
     const rows = ENTRIES.filter(visible);
     const cols = [
       ["id", (e) => e.id], ["layer", (e) => LAYERS[e.layer] || e.layer], ["type", (e) => e.type], ["title", (e) => e.title],
       ["tags", (e) => (e.tags || []).map((t) => TAGS[t] || t).join("; ")],
       ["countries_iso_numeric", (e) => (e.countries || []).join(" ")], ["longitude", (e) => e.coords[0]], ["latitude", (e) => e.coords[1]],
-      ["since", (e) => e.since], ["status", (e) => e.status], ["summary", (e) => e.summary],
+      ["since", (e) => e.since], ["status", (e) => e.status], ["why_it_matters", (e) => e.why], ["summary", (e) => e.summary], ["severity_1_to_3", (e) => e.severity],
       ["positions", (e) => (e.perspectives || []).map((p) => `${p.actor}: ${p.position}`).join(" || ")],
       ["key_facts", (e) => (e.keyFacts || []).join(" || ")],
       ["sources", (e) => (e.sources || []).map((s) => `${s.title} (${s.publisher}${s.date ? ", " + s.date : ""}) ${s.url}`).join(" || ")],

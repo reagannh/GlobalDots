@@ -40,6 +40,8 @@ entries.forEach((e, i) => {
   if (e.verified && (e.sources || []).every((s) => !s.date)) warnings.push(`${where}: verified entry has no dated source`);
   if ((e.layer === "conflict" || e.type === "Territorial dispute" || e.type === "Sovereignty dispute") && (e.perspectives || []).length < 2)
     warnings.push(`${where}: conflicts and disputes should list at least two parties' stated positions`);
+  if (!e.hidden && ![1, 2, 3].includes(e.severity)) warnings.push(`${where}: severity should be 1, 2 or 3`);
+  if (!e.hidden && !e.why) warnings.push(`${where}: missing "why" (one plain sentence on why it matters)`);
   if (e.tags !== undefined && (!Array.isArray(e.tags) || e.tags.some((t) => !TAGS.includes(t)))) errors.push(`${where}: tags must be a list drawn from ${TAGS.join(", ")}`);
   if (e.hidden !== undefined && typeof e.hidden !== "boolean") errors.push(`${where}: hidden must be true or false`);
   const text = (e.summary || "").toLowerCase();

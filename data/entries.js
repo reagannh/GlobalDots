@@ -13,14 +13,16 @@
  */
 window.ATLAS_META = {
   title: "GlobalDots",
-  lastUpdated: "2026-11-28",
-  version: "0.11.0"
+  lastUpdated: "2026-11-29",
+  version: "0.13.0"
 };
 
 window.ATLAS_ENTRIES = [
   /* ===================== CONFLICTS ===================== */
   {
     id: "russia-ukraine-war",
+    severity: 3,
+    why: "The largest war in Europe since 1945, with hundreds of thousands killed or wounded and effects on global energy, food and security.",
     layer: "conflict",
     type: "Interstate war",
     title: "Russia–Ukraine war",
@@ -49,6 +51,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "gaza-israel-hamas",
+    severity: 3,
+    why: "A war that has killed tens of thousands and left most of Gaza's population displaced; whether the ceasefire holds shapes the whole region.",
     layer: "conflict",
     type: "Ceasefire (fragile)",
     title: "Gaza: Israel–Hamas war and ceasefire",
@@ -77,6 +81,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "sudan-civil-war",
+    severity: 3,
+    why: "Described by the UN as one of the world's largest humanitarian crises, with millions displaced and famine in parts of the country.",
     layer: "conflict",
     type: "Civil war",
     title: "Sudan: SAF–RSF war",
@@ -105,6 +111,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "eastern-drc",
+    severity: 3,
+    why: "One of the world's longest-running crises, displacing millions, and tied to minerals used in phones and batteries worldwide.",
     layer: "conflict",
     type: "Armed conflict",
     title: "Eastern DR Congo: M23/AFC conflict",
@@ -132,6 +140,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "myanmar-civil-war",
+    severity: 3,
+    why: "Since the 2021 coup, a nationwide civil war has displaced millions and drawn in armed groups across the country.",
     layer: "conflict",
     type: "Civil war",
     title: "Myanmar civil war",
@@ -159,6 +169,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "central-sahel",
+    severity: 3,
+    why: "Armed groups have spread across Mali, Burkina Faso and Niger, making the region one of the deadliest for militant violence.",
     layer: "conflict",
     type: "Insurgency",
     title: "Central Sahel insurgency (Mali, Burkina Faso, Niger)",
@@ -186,6 +198,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "haiti-gang-violence",
+    severity: 3,
+    why: "Gangs control most of the capital, cutting people off from food, health care and safety; an international force is trying to restore order.",
     layer: "conflict",
     type: "Organized criminal violence",
     title: "Haiti: gang violence and the Gang Suppression Force",
@@ -213,6 +227,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "iran-war-2026",
+    severity: 3,
+    why: "A direct war involving Iran in 2026 shook the Middle East and global oil markets; the ceasefire's durability affects the whole region.",
     layer: "conflict",
     type: "Interstate war (ceasefire)",
     title: "2026 Iran war and ceasefire",
@@ -242,6 +258,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "lebanon-israel-hezbollah",
+    severity: 2,
+    why: "Fighting between Israel and Hezbollah has repeatedly displaced people on both sides of the border and risks a wider regional war.",
     layer: "conflict",
     type: "Armed conflict",
     title: "Israel–Hezbollah conflict (Lebanon)",
@@ -266,6 +284,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "yemen-red-sea",
+    severity: 3,
+    why: "Years of war left one of the world's worst humanitarian crises, and attacks on shipping disrupted a key global trade route.",
     layer: "conflict",
     type: "Civil war / maritime attacks",
     title: "Yemen war and Red Sea attacks",
@@ -290,6 +310,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "syria-transition",
+    severity: 2,
+    why: "After Assad's fall, Syria is trying to rebuild a state after more than a decade of war, with millions of refugees watching.",
     layer: "conflict",
     type: "Post-war transition",
     title: "Syria: transition after Assad",
@@ -313,6 +335,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "somalia-al-shabaab",
+    severity: 2,
+    why: "A long-running insurgency that controls territory and carries out attacks in Somalia and neighbouring countries.",
     layer: "conflict",
     type: "Insurgency",
     title: "Somalia: al-Shabaab insurgency",
@@ -335,6 +359,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "ethiopia-amhara",
+    severity: 2,
+    why: "New conflicts after the Tigray war threaten stability in Africa's second most populous country.",
     layer: "conflict",
     type: "Insurgency",
     title: "Ethiopia: conflicts in Amhara and Oromia",
@@ -357,6 +383,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "south-sudan",
+    severity: 2,
+    why: "The world's youngest country risks sliding back into the civil war that killed hundreds of thousands.",
     layer: "conflict",
     type: "Political violence",
     title: "South Sudan: risk of renewed civil war",
@@ -379,6 +407,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "mozambique-cabo-delgado",
+    severity: 2,
+    why: "An insurgency in a gas-rich province has displaced hundreds of thousands and stalled major energy projects.",
     layer: "conflict",
     type: "Insurgency",
     title: "Mozambique: Cabo Delgado insurgency",
@@ -401,6 +431,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "colombia-armed-groups",
+    severity: 2,
+    why: "Colombia's attempt at 'Total Peace' with armed groups is a test of whether negotiation can end decades of violence.",
     layer: "conflict",
     type: "Armed conflict",
     title: "Colombia: armed groups and 'Total Peace'",
@@ -423,6 +455,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "pakistan-afghanistan",
+    severity: 2,
+    why: "Clashes between two neighbours over militancy and the border can destabilise a volatile region.",
     layer: "conflict",
     type: "Border clashes",
     title: "Pakistan–Afghanistan tensions",
@@ -518,6 +552,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "western-sahara",
+    severity: 1,
+    why: "One of the world's last unresolved decolonisation disputes, shaping relations between Morocco, Algeria and Europe.",
     layer: "geopolitics",
     type: "Territorial dispute",
     title: "Western Sahara",
@@ -540,6 +576,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "cyprus",
+    severity: 1,
+    why: "An EU member split in two for 50 years, where talks keep stalling.",
     layer: "geopolitics",
     type: "Territorial dispute",
     title: "Cyprus division",
@@ -562,6 +600,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "kosovo-serbia",
+    severity: 1,
+    why: "An unresolved dispute that blocks both countries' path toward the EU and can flare into violence.",
     layer: "geopolitics",
     type: "Sovereignty dispute",
     title: "Kosovo–Serbia relations",
@@ -585,6 +625,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "korean-peninsula",
+    severity: 2,
+    why: "A nuclear-armed North Korea and a tense standoff that involves the US, China and Japan.",
     layer: "geopolitics",
     type: "Armistice / nuclear tension",
     title: "Korean Peninsula",
@@ -607,6 +649,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "strait-of-hormuz",
+    severity: 3,
+    why: "About a fifth of the world's oil passes through this strait, so any disruption raises prices worldwide.",
     layer: "geopolitics",
     type: "Strategic chokepoint",
     title: "Strait of Hormuz",
@@ -632,6 +676,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "bab-el-mandeb",
+    severity: 2,
+    why: "The gateway between the Red Sea and the Indian Ocean; attacks here forced ships on long detours around Africa.",
     layer: "geopolitics",
     type: "Strategic chokepoint",
     title: "Bab el-Mandeb and the Suez route",
@@ -652,6 +698,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "strait-of-malacca",
+    severity: 1,
+    why: "One of the busiest shipping lanes in the world, carrying much of the trade between Asia, the Middle East and Europe.",
     layer: "geopolitics",
     type: "Strategic chokepoint",
     title: "Strait of Malacca",
@@ -671,6 +719,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "panama-canal",
+    severity: 1,
+    why: "A key shortcut for world trade that has become a point of US pressure and is vulnerable to drought.",
     layer: "geopolitics",
     type: "Strategic chokepoint",
     title: "Panama Canal",
@@ -693,6 +743,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "alliance-of-sahel-states",
+    severity: 2,
+    why: "Military governments in Mali, Burkina Faso and Niger broke with West African neighbours and turned toward Russia.",
     layer: "geopolitics",
     type: "Alliance / bloc",
     title: "Alliance of Sahel States (AES)",
@@ -717,6 +769,8 @@ window.ATLAS_ENTRIES = [
   /* ===================== GLOBAL ACTIVISM ===================== */
   {
     id: "nepal-gen-z",
+    severity: 2,
+    why: "Young people organising online toppled a government in days, a model watched by youth movements elsewhere.",
     tags: ["digital"],
     layer: "activism",
     type: "Youth-led protest",
@@ -738,6 +792,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "madagascar-gen-z",
+    severity: 2,
+    why: "Protests over water and power cuts led to the fall of the government and a military-led transition.",
     layer: "activism",
     type: "Youth-led protest",
     title: "Madagascar: Gen Z protests",
@@ -757,6 +813,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "morocco-genz212",
+    severity: 1,
+    why: "Young Moroccans organised on Discord to demand better schools and hospitals instead of World Cup stadiums.",
     tags: ["digital"],
     layer: "activism",
     type: "Youth-led protest",
@@ -778,6 +836,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "peru-gen-z",
+    severity: 1,
+    why: "Young Peruvians took to the streets against corruption and insecurity amid years of political instability.",
     tags: ["digital"],
     layer: "activism",
     type: "Youth-led protest",
@@ -798,6 +858,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "kenya-youth-protests",
+    severity: 2,
+    why: "Youth-led protests that began over taxes have become a recurring challenge to the government, met with deadly force.",
     tags: ["digital"],
     layer: "activism",
     type: "Youth-led protest",
@@ -818,6 +880,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "indonesia-protests",
+    severity: 2,
+    why: "Protests in the world's third-largest democracy test how President Prabowo's government handles dissent.",
     tags: ["digital"],
     layer: "activism",
     type: "Student-led protest",
@@ -845,6 +909,8 @@ window.ATLAS_ENTRIES = [
 
   {
     id: "philippines-anti-corruption",
+    severity: 1,
+    why: "Anger over money stolen from flood-control projects in a country hit hard by floods brought people onto the streets.",
     layer: "activism",
     type: "Anti-corruption protest",
     title: "Philippines: flood-control corruption protests",
@@ -864,6 +930,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "mexico-gen-z",
+    severity: 1,
+    why: "Young Mexicans marched against violence and insecurity, adopting symbols from Gen Z protests abroad.",
     layer: "activism",
     type: "Youth-led protest",
     title: "Mexico: Gen Z marches",
@@ -884,6 +952,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "serbia-student-movement",
+    severity: 2,
+    why: "A deadly roof collapse sparked one of Europe's largest student-led movements against corruption.",
     layer: "activism",
     type: "Student-led protest",
     title: "Serbia: student-led anti-corruption movement",
@@ -903,6 +973,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "europe-protests-2026",
+    severity: 1,
+    why: "A wave of protests across several European countries over corruption, rule of law and the cost of living.",
     layer: "activism",
     type: "Anti-corruption / anti-austerity protest",
     title: "Europe: protests in Greece, Slovakia, France and Romania",
@@ -922,6 +994,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "bangladesh-july-uprising",
+    severity: 2,
+    why: "The 2024 uprising ended a 15-year government; how the transition goes matters for 170 million people.",
     layer: "activism",
     type: "Student-led uprising",
     title: "Bangladesh: legacy of the July 2024 uprising",
@@ -941,6 +1015,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "cop31-climate",
+    severity: 2,
+    why: "The yearly UN climate talks decide how fast the world cuts emissions and who pays for the damage.",
     layer: "activism",
     type: "Climate action",
     title: "COP31 climate talks, Antalya",
@@ -966,6 +1042,8 @@ window.ATLAS_ENTRIES = [
   /* ===================== ECONOMIC IMPACT ===================== */
   {
     id: "econ-hormuz-oil-shock",
+    severity: 3,
+    why: "When fighting near Hormuz disrupts oil and gas, fuel, transport and food prices rise far from the war.",
     layer: "economy",
     type: "Energy price shock",
     title: "Oil and gas shock from the 2026 Iran war",
@@ -992,6 +1070,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "econ-suez-red-sea",
+    severity: 2,
+    why: "Attacks on Red Sea shipping cut Egypt's canal income and made global trade slower and more expensive.",
     layer: "economy",
     type: "Trade route disruption",
     title: "Suez Canal revenues and Red Sea shipping",
@@ -1016,6 +1096,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "econ-black-sea-grain",
+    severity: 2,
+    why: "Ukraine is a major grain exporter, so attacks on its ports affect food prices in import-dependent countries.",
     layer: "economy",
     type: "Food supply disruption",
     title: "Black Sea grain exports under attack",
@@ -1042,6 +1124,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "econ-russia-oil-revenue",
+    severity: 2,
+    why: "Oil money funds Russia's war, so sanctions and strikes on refineries are part of how the war is fought.",
     layer: "economy",
     type: "Sanctions and energy revenue",
     title: "Russia's oil revenue: sanctions and refinery strikes",
@@ -1070,6 +1154,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "econ-sahel-fuel",
+    severity: 2,
+    why: "A blockade of fuel convoys shows how armed groups can choke a country's economy without taking its cities.",
     layer: "economy",
     type: "Blockade economy",
     title: "Mali: economic impact of the fuel blockade",
@@ -1094,6 +1180,8 @@ window.ATLAS_ENTRIES = [
   /* ===================== (GEO)POLITICS: ELECTIONS & GOVERNMENT ===================== */
   {
     id: "us-midterms-2026",
+    severity: 2,
+    why: "The midterms decide which party controls Congress, and with it how much of the president's agenda can pass.",
     layer: "geopolitics",
     type: "National election",
     title: "United States: 2026 midterm elections",
@@ -1115,6 +1203,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "hungary-election-2026",
+    severity: 2,
+    why: "The defeat of Viktor Orbán after 16 years changes Hungary's course inside the EU.",
     layer: "geopolitics",
     type: "National election",
     title: "Hungary: Orbán defeated after 16 years",
@@ -1140,6 +1230,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "uk-eu-reset",
+    severity: 1,
+    why: "Ten years after the Brexit vote, the UK and EU are rebuilding ties on trade, travel and security.",
     layer: "geopolitics",
     type: "Post-Brexit relations",
     title: "UK–EU relations ten years after the Brexit vote",
@@ -1166,6 +1258,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "greenland-us-denmark",
+    severity: 2,
+    why: "US pressure to gain control of Greenland strained relations with Denmark and raised questions about the NATO alliance.",
     layer: "geopolitics",
     type: "Sovereignty dispute",
     title: "Greenland: US pressure on Denmark",
@@ -1192,6 +1286,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "brazil-election-2026",
+    severity: 2,
+    why: "Latin America's largest democracy held a polarised election whose result the runner-up contested.",
     layer: "geopolitics",
     type: "National election",
     title: "Brazil: 2026 general election",
@@ -1217,6 +1313,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "japan-election-2026",
+    severity: 2,
+    why: "A landslide gave Japan's ruling party a supermajority, giving it room to change defence and economic policy.",
     layer: "geopolitics",
     type: "National election",
     title: "Japan: Takaichi's snap-election landslide",
@@ -1240,6 +1338,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "us-tariffs-2026",
+    severity: 2,
+    why: "US tariffs affect prices and trade for nearly every country, and a court ruling changed which ones are legal.",
     layer: "economy",
     type: "Trade policy",
     title: "US tariffs and the Supreme Court ruling",
@@ -1266,6 +1366,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "no-kings-protests",
+    severity: 2,
+    why: "Some of the largest coordinated protests in US history, against what organisers see as executive overreach.",
     layer: "activism",
     type: "Mass protest",
     title: "United States: 'No Kings' protests",
@@ -1291,6 +1393,8 @@ window.ATLAS_ENTRIES = [
   /* ===================== WOMEN & GENDER (tagged "gender") ===================== */
   {
     id: "iran-woman-life-freedom",
+    severity: 2,
+    why: "Women defying the compulsory hijab have become one of the most visible challenges to Iran's government.",
     layer: "activism",
     tags: ["gender"],
     type: "Women's rights movement",
@@ -1317,6 +1421,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "afghanistan-women",
+    severity: 3,
+    why: "Afghanistan is the only country that bars girls from secondary school and university, cutting women out of public life.",
     layer: "geopolitics",
     tags: ["gender"],
     type: "Women's rights crisis",
@@ -1345,6 +1451,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "ni-una-menos",
+    severity: 2,
+    why: "A movement against the killing of women that spread from Argentina across Latin America and beyond.",
     layer: "activism",
     tags: ["gender"],
     type: "Feminist movement",
@@ -1371,6 +1479,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "us-abortion-rights",
+    severity: 2,
+    why: "Since Roe v. Wade was overturned, whether abortion is legal depends on which state you live in.",
     layer: "geopolitics",
     tags: ["gender"],
     type: "Reproductive rights",
@@ -1399,6 +1509,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "kenya-femicide",
+    severity: 2,
+    why: "A rise in killings of women has brought Kenyans onto the streets demanding protection and justice.",
     layer: "activism",
     tags: ["gender"],
     type: "Anti-femicide protest",
@@ -1424,6 +1536,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "sudan-sexual-violence",
+    severity: 3,
+    why: "UN investigators and aid groups report sexual violence used systematically against women and girls in Sudan's war.",
     layer: "conflict",
     tags: ["gender"],
     type: "Conflict-related sexual violence",
@@ -1452,6 +1566,8 @@ window.ATLAS_ENTRIES = [
   /* ===================== SOUTHEAST ASIA ===================== */
   {
     id: "singapore-politics",
+    severity: 1,
+    why: "A small state with outsized economic weight, whose stable one-party-dominant system is slowly changing.",
     layer: "geopolitics",
     type: "Domestic politics",
     title: "Singapore: politics after GE2025",
@@ -1478,6 +1594,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "malaysia-politics",
+    severity: 1,
+    why: "A coalition government trying to hold together a diverse country ahead of the next general election.",
     layer: "geopolitics",
     type: "Domestic politics",
     title: "Malaysia: Anwar's unity government heads toward elections",
@@ -1503,6 +1621,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "thailand-cambodia-border",
+    severity: 2,
+    why: "A border dispute between two ASEAN members turned into deadly fighting, testing the bloc's ability to keep peace.",
     layer: "conflict",
     type: "Border conflict",
     title: "Thailand–Cambodia border conflict",
@@ -1530,6 +1650,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "asean-2026",
+    severity: 1,
+    why: "Southeast Asia's regional bloc, now 11 members, is where its governments manage disputes and trade.",
     layer: "geopolitics",
     type: "Alliance / bloc",
     title: "ASEAN: an 11-member bloc",
@@ -1555,6 +1677,8 @@ window.ATLAS_ENTRIES = [
   /* ===================== DIGITAL ACTIVISM & RIGHTS (tagged "digital") ===================== */
   {
     id: "gen-z-digital-protest",
+    severity: 1,
+    why: "A shared protest culture, organised on Discord and TikTok and marked by the One Piece flag, links youth movements across continents.",
     layer: "activism",
     tags: ["digital"],
     type: "Digital organising",
@@ -1582,6 +1706,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "internet-shutdowns",
+    severity: 2,
+    why: "Governments cut the internet during protests, elections and exams, silencing people and hiding abuses.",
     layer: "geopolitics",
     tags: ["digital"],
     type: "Digital rights",
@@ -1609,6 +1735,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "iran-internet-shutdown",
+    severity: 2,
+    why: "Iran's blackouts cut tens of millions of people off from information and each other during a crisis.",
     layer: "geopolitics",
     tags: ["digital"],
     type: "Digital rights",
@@ -1637,6 +1765,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "australia-under16-social-media",
+    severity: 1,
+    why: "The first national ban on social media for under-16s, now being copied by other countries.",
     layer: "geopolitics",
     tags: ["digital"],
     type: "Platform regulation",
@@ -1664,6 +1794,8 @@ window.ATLAS_ENTRIES = [
   /* ===================== ARTIFICIAL INTELLIGENCE (tagged "ai") ===================== */
   {
     id: "eu-ai-act",
+    severity: 2,
+    why: "The world's first broad AI law sets rules other countries watch, and its delay shows the pull between safety and competitiveness.",
     layer: "geopolitics",
     tags: ["ai"],
     type: "AI regulation",
@@ -1689,6 +1821,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "autonomous-weapons-un",
+    severity: 2,
+    why: "Weapons that choose targets without a human decision are already being used, and there is still no treaty on them.",
     layer: "geopolitics",
     tags: ["ai"],
     type: "Arms control",
@@ -1715,6 +1849,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "ai-election-deepfakes",
+    severity: 2,
+    why: "Cheap AI fakes can put words in candidates' mouths days before a vote, making it harder to know what's real.",
     layer: "geopolitics",
     tags: ["ai", "digital"],
     type: "Elections and disinformation",
@@ -1741,6 +1877,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "ai-data-center-backlash",
+    severity: 2,
+    why: "AI runs on huge data centers, and local opposition over power bills and water is now blocking them.",
     layer: "activism",
     tags: ["ai"],
     type: "Local and environmental protest",
@@ -1765,6 +1903,8 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "ai-sexual-deepfakes",
+    severity: 2,
+    why: "Anyone can now make fake nude images of a real person in seconds, and almost all the victims are women and girls.",
     layer: "geopolitics",
     tags: ["gender", "ai", "digital"],
     type: "Image-based abuse and AI regulation",

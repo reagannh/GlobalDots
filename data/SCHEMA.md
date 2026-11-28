@@ -52,3 +52,8 @@ Entries live in `data/entries.js` as objects in the `window.ATLAS_ENTRIES` array
 ```
 
 Find ISO numeric codes at <https://www.iso.org/obp/ui/#search> or in the `id` field of the world-atlas TopoJSON.
+
+## Reader-facing fields
+
+- `why` (string): one plain-language sentence on why this matters, shown first in the list and the detail panel. Write it for a general reader; keep it neutral and factual.
+- `severity` (1, 2 or 3): a rough editorial estimate of the stakes, shown as dot size. 3 = large-scale loss of life, humanitarian crisis or worldwide economic effect; 2 = significant national or regional consequences; 1 = slower-moving, policy-level or local issues. This is a judgement, not a measurement.
