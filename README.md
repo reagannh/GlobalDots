@@ -11,7 +11,7 @@ Every entry cites its sources, lists the stated positions of the main parties si
 ## Features
 
 - Four switchable layers: Conflicts, (Geo)politics (disputes, chokepoints, blocs, elections), Economic impact (energy, trade, food, sanctions), Activism
-- Theme filters that cut across layers, starting with **Women & gender**
+- Theme filters that cut across layers: **Women & gender** and **Digital activism & rights**
 - Export the dataset as a spreadsheet: `node scripts/export-csv.js` writes `data/entries.csv`
 - Related entries are cross-linked (e.g. a war and its economic effects)
 - Click a country to see every entry that involves it

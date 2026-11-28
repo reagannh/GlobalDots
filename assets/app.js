@@ -7,7 +7,9 @@
   const META = window.ATLAS_META || {};
   const LAYERS = { conflict: "Conflict", geopolitics: "(Geo)politics", economy: "Economic impact", activism: "Activism" };
   // Cross-cutting themes. An entry can carry several tags, whatever its layer.
-  const TAGS = { gender: "Women & gender" };
+  const TAGS = { gender: "Women & gender", digital: "Digital activism & rights" };
+  // Each tag draws its own ring around a pin, at its own distance, so an entry can show both.
+  const RING_GAP = { gender: 3.5, digital: 6.5 };
 
   // Base-map sources, tried in order (CDN first, then a local copy in data/ if you add one).
   const MAP_SOURCES = [
@@ -147,7 +149,7 @@
     root.attr("transform", ev.transform);
     gPins.selectAll("circle.pin").attr("r", (d) => pinR(d) / k);
     gPins.selectAll("circle.pulse").attr("r", (d) => pinR(d) / k);
-    gPins.selectAll("circle.tagring").attr("r", (d) => (pinR(d) + 3.5) / k);
+    gPins.selectAll("circle.tagring").attr("r", (d) => (pinR(d.e) + RING_GAP[d.t]) / k);
   }).on("end", () => spreadPins());
   svg.call(zoom).on("dblclick.zoom", null);
   $("zoom-in").onclick = () => svg.transition().duration(250).call(zoom.scaleBy, 1.6);
@@ -157,8 +159,9 @@
   // Pins that would overlap at the current zoom are nudged apart (anchored to their true
   // location); a thin leader line joins a moved pin to its real position.
   let pos = new Map();
-  const PX = (d) => (pos.get(d.id) || projection(d.coords))[0];
-  const PY = (d) => (pos.get(d.id) || projection(d.coords))[1];
+  const key = (d) => (d.e ? d.e.id : d.id);
+  const PX = (d) => (pos.get(key(d)) || projection(d.coords))[0];
+  const PY = (d) => (pos.get(key(d)) || projection(d.coords))[1];
   function spreadPins() {
     const data = ENTRIES.filter(visible);
     const nodes = data.map((d) => { const [ax, ay] = projection(d.coords); return { d, ax, ay, x: ax, y: ay }; });
@@ -236,9 +239,10 @@
     const data = ENTRIES.filter(visible);
     const pulses = data.filter((d) => d.layer === "conflict" && /^active/i.test(d.status || ""));
     gPins.selectAll("line.leader").data(data, (d) => d.id).join("line").attr("class", "leader").lower();
-    gPins.selectAll("circle.tagring").data(data.filter((d) => (d.tags || []).includes("gender")), (d) => d.id).join("circle")
-      .attr("class", "tagring gender")
-      .attr("r", (d) => (pinR(d) + 3.5) / k)
+    const rings = data.flatMap((e) => (e.tags || []).filter((t) => RING_GAP[t]).map((t) => ({ e, t, id: e.id + ":" + t, coords: e.coords })));
+    gPins.selectAll("circle.tagring").data(rings, (d) => d.id).join("circle")
+      .attr("class", (d) => "tagring " + d.t)
+      .attr("r", (d) => (pinR(d.e) + RING_GAP[d.t]) / k)
       .attr("cx", PX).attr("cy", PY);
     gPins.selectAll("circle.pulse").data(pulses, (d) => d.id).join("circle")
       .attr("class", (d) => "pulse " + d.layer)

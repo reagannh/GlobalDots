@@ -12,7 +12,7 @@
   color-scheme: light;
   --bg: #ffffff; --sea: #f1f1f1; --land: #ffffff; --land-hi: #e4e4e4; --land-hover: #d6d6d6; --land-sel: #c4c4c4;
   --grat: #e6e6e6; --border: #9a9a9a; --ink: #0a0a0a; --muted: #666666; --panel: #ffffff; --line: #e5e5e5;
-  --conflict: #708238; --geopolitics: #0a0a0a; --economy: #b0dc4a; --gender: #8b5cf6; --activism: #5c5c5c; --warn: #5a6a2a; --focus: #0a0a0a;
+  --conflict: #708238; --geopolitics: #0a0a0a; --economy: #b0dc4a; --gender: #8b5cf6; --digital: #0d9488; --activism: #5c5c5c; --warn: #5a6a2a; --focus: #0a0a0a;
   --map-bg: #f1f1f1;
   --border-opacity: 1; --pin-glow: none;
   --font-head: "Newsreader", Georgia, serif; --font-data: "JetBrains Mono", ui-monospace, monospace;
@@ -23,7 +23,7 @@
   color-scheme: dark;
   --bg: #0a0a0a; --sea: #0a0a0a; --land: #1a1a1a; --land-hi: #2a2a2a; --land-hover: #363636; --land-sel: #444444;
   --grat: #141414; --border: #4a4a4a; --ink: #f2f2f2; --muted: #9a9a9a; --panel: #0f0f0f; --line: #242424;
-  --conflict: #e8b84a; --geopolitics: #ffffff; --economy: #a35b2e; --gender: #b794f6; --activism: #d4d4d4; --warn: #e8b84a; --focus: #e8b84a;
+  --conflict: #e8b84a; --geopolitics: #ffffff; --economy: #a35b2e; --gender: #b794f6; --digital: #5eead4; --activism: #d4d4d4; --warn: #e8b84a; --focus: #e8b84a;
   --map-bg: #0a0a0a;
   --border-opacity: 1; --pin-glow: none;
   --font-head: "Newsreader", Georgia, serif; --font-data: "JetBrains Mono", ui-monospace, monospace;
@@ -235,3 +235,6 @@ dialog .close { float: right; width: 44px; height: 44px; font-size: 24px; backgr
 .leader { stroke: var(--muted); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .7; pointer-events: none }
 .csv-btn { min-height: 40px; padding: 0 12px; font-size: 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); cursor: pointer }
 .csv-btn:hover { border-color: var(--muted) }
+.tagring.digital { fill: none; stroke: var(--digital); stroke-width: 1.6; stroke-dasharray: 3 2; vector-effect: non-scaling-stroke; pointer-events: none }
+.ring.digital { border: 2px dashed var(--digital) }
+.badge.tag.digital { color: var(--digital); border-color: currentColor }

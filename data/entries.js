@@ -14,7 +14,7 @@
 window.ATLAS_META = {
   title: "The GlobalPol Project",
   lastUpdated: "2026-11-28",
-  version: "0.9.3"
+  version: "0.10.0"
 };
 
 window.ATLAS_ENTRIES = [
@@ -717,6 +717,7 @@ window.ATLAS_ENTRIES = [
   /* ===================== GLOBAL ACTIVISM ===================== */
   {
     id: "nepal-gen-z",
+    tags: ["digital"],
     layer: "activism",
     type: "Youth-led protest",
     title: "Nepal: Gen Z anti-corruption uprising",
@@ -724,12 +725,13 @@ window.ATLAS_ENTRIES = [
     coords: [85.3, 27.7],
     since: "Sep 2025",
     status: "Elections held (check outcome)",
-    summary: "Youth-led anti-corruption protests in September 2025, sparked in part by a social-media ban, led to the resignation of Prime Minister K.P. Sharma Oli. Deadly crackdowns marked the unrest. An interim government scheduled elections for March 2026, and young organizers continue to debate a 'Gen-Z Mandate'.",
+    summary: "Youth-led anti-corruption protests in September 2025, sparked in part by a social-media ban, led to the resignation of Prime Minister K.P. Sharma Oli. Deadly crackdowns marked the unrest. Protesters organised over Instagram and TikTok and then held a vote on Discord servers that chose former chief justice Sushila Karki to lead the interim government, which scheduled elections for March 2026.",
     perspectives: [],
     keyFacts: [],
     sources: [
       { title: "The flashpoint generation", publisher: "Global Voices", url: "https://globalvoices.org/2025/11/24/the-flashpoint-generation-how-gen-z-is-rewriting-the-rules-of-protest-the-world-over/", date: "2025-11-24" },
-      { title: "Are Gen Z's calls for change being heard?", publisher: "Chatham House", url: "https://www.chathamhouse.org/publications/the-world-today/2026-06/are-gen-zs-calls-change-being-heard", date: "2026-06" }
+      { title: "Are Gen Z's calls for change being heard?", publisher: "Chatham House", url: "https://www.chathamhouse.org/publications/the-world-today/2026-06/are-gen-zs-calls-change-being-heard", date: "2026-06" },
+      { title: "How Gen Z movements around the globe shared tactics and challenges", publisher: "Waging Nonviolence", url: "https://wagingnonviolence.org/2026/01/how-gen-z-movements-shared-tactics-and-challenges/", date: "2026-01" }
     ],
     verified: true,
     lastReviewed: "2026-11-28"
@@ -755,6 +757,7 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "morocco-genz212",
+    tags: ["digital"],
     layer: "activism",
     type: "Youth-led protest",
     title: "Morocco: GenZ212",
@@ -775,6 +778,7 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "peru-gen-z",
+    tags: ["digital"],
     layer: "activism",
     type: "Youth-led protest",
     title: "Peru: Generation Z protests",
@@ -794,6 +798,7 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "kenya-youth-protests",
+    tags: ["digital"],
     layer: "activism",
     type: "Youth-led protest",
     title: "Kenya: youth-led protests",
@@ -813,6 +818,7 @@ window.ATLAS_ENTRIES = [
   },
   {
     id: "indonesia-protests",
+    tags: ["digital"],
     layer: "activism",
     type: "Student-led protest",
     title: "Indonesia: protests against Prabowo's policies",
@@ -1543,6 +1549,115 @@ window.ATLAS_ENTRIES = [
       { title: "From KL to Manila: charting ASEAN's next course", publisher: "Manila Bulletin", url: "https://mb.com.ph/2025/11/03/from-kl-to-manila-charting-aseans-next-course", date: "2025-11-03" }
     ],
     related: ["thailand-cambodia-border", "myanmar-civil-war", "singapore-politics", "malaysia-politics"],
+    verified: true,
+    lastReviewed: "2026-11-28"
+  },
+  /* ===================== DIGITAL ACTIVISM & RIGHTS (tagged "digital") ===================== */
+  {
+    id: "gen-z-digital-protest",
+    layer: "activism",
+    tags: ["digital"],
+    type: "Digital organising",
+    title: "Gen Z protest culture: Discord, TikTok and the One Piece flag",
+    countries: ["524", "360", "450", "504", "604", "608"],
+    coords: [86.0, 12.0],
+    since: "2024",
+    status: "Ongoing",
+    summary: "The youth-led protests that spread from Bangladesh and Kenya in 2024 to Indonesia, Nepal, the Philippines, Madagascar, Morocco and Peru in 2025 share digital tactics: grievances spread through memes and trends on TikTok, Instagram and X, while logistics move to Discord, Telegram and livestreams, with no formal leaders. In Nepal, protesters held a vote on Discord to choose an interim prime minister. A shared symbol, the Straw Hat pirate flag from the Japanese manga One Piece, spread from Indonesia to demonstrations on several continents.",
+    perspectives: [
+      { actor: "Organisers and researchers", position: "See leaderless, platform-based organising as harder for states to suppress than movements built around leaders." },
+      { actor: "Governments", position: "Several have responded with platform bans, internet restrictions or arrests of online organisers." },
+      { actor: "Sceptics", position: "Question whether leaderless online movements can turn street pressure into lasting political change." }
+    ],
+    keyFacts: [],
+    sources: [
+      { title: "How Gen Z movements around the globe shared tactics and challenges", publisher: "Waging Nonviolence", url: "https://wagingnonviolence.org/2026/01/how-gen-z-movements-shared-tactics-and-challenges/", date: "2026-01" },
+      { title: "From screens to streets: a new wave of youth-led protests", publisher: "GIGA Focus", url: "https://www.giga-hamburg.de/publications/giga-focus/from-screens-to-streets-a-new-wave-of-youth-led-protests", date: "2026" },
+      { title: "Why Gen Z protesters worldwide are flying an anime pirate flag", publisher: "NPR", url: "https://npr.org/2025/10/05/nx-s1-5560980/gen-z-protesters-one-piece-pirate-flag", date: "2025-10-05" },
+      { title: "From hashtags to streets: how Gen Z is redefining protest politics", publisher: "Geo News", url: "https://www.geo.tv/latest/674650-from-hashtags-to-streets-how-gen-z-is-redefining-protest-politics", date: "2026" }
+    ],
+    related: ["nepal-gen-z", "indonesia-protests", "morocco-genz212", "peru-gen-z", "madagascar-gen-z", "kenya-youth-protests"],
+    verified: true,
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "internet-shutdowns",
+    layer: "geopolitics",
+    tags: ["digital"],
+    type: "Digital rights",
+    title: "Internet shutdowns worldwide",
+    countries: [],
+    coords: [62.0, 8.0],
+    since: "2016 (global tracking began)",
+    status: "Record high in 2025",
+    summary: "Governments and armed groups cut off internet access at least 313 times in 52 countries in 2025, the highest number since Access Now and the #KeepItOn coalition began tracking in 2016; not a single day of the year passed without a shutdown somewhere. Asia-Pacific accounted for more than half of all shutdowns. Authorities increasingly block specific platforms such as WhatsApp, TikTok or Telegram, and protests and political instability were the second most common trigger after conflict. People in 100 countries have now experienced a shutdown.",
+    perspectives: [
+      { actor: "Digital rights groups (#KeepItOn coalition)", position: "Describe shutdowns as attacks on human rights that cut people off from news, work, education and emergency services, and often hide abuses." },
+      { actor: "Governments that impose shutdowns", position: "Usually cite national security, public order, exam cheating or the spread of misinformation." }
+    ],
+    keyFacts: [
+      "Access Now recorded 94 shutdowns targeting specific platforms in 40 countries in 2025 (as reported by TechRadar)."
+    ],
+    sources: [
+      { title: "Rising repression meets global resistance: internet shutdowns in 2025", publisher: "Access Now", url: "https://www.accessnow.org/internet-shutdowns-2025/", date: "2026-03-31" },
+      { title: "India, Asia-Pacific and the surge of internet shutdowns in 2025: 10 key takeaways", publisher: "The Wire", url: "https://thewire.in/government/india-asia-pacific-and-the-surge-of-internet-shutdowns-in-2025-10-key-takeaways", date: "2026-04" },
+      { title: "2025 was the worst year on record for internet shutdowns", publisher: "TechRadar", url: "https://www.techradar.com/vpn/vpn-privacy-security/2025-was-the-worst-year-on-record-for-internet-shutdowns-as-censors-move-to-more-targeted-blocks", date: "2026-04" }
+    ],
+    related: ["iran-internet-shutdown"],
+    verified: true,
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "iran-internet-shutdown",
+    layer: "geopolitics",
+    tags: ["digital"],
+    type: "Digital rights",
+    title: "Iran: record internet blackouts in 2026",
+    countries: ["364"],
+    coords: [59.6, 36.3],
+    since: "Jan 2026",
+    status: "Partly restored; heavy restrictions",
+    summary: "Iran cut off the global internet on 8 January 2026 during nationwide anti-government protests, and imposed a near-total blackout again when the United States and Israel attacked on 28 February. Connectivity stayed at about 1% of normal levels for weeks, making it the longest nationwide shutdown on record, according to the monitor NetBlocks, while a domestic intranet kept working. Access was partly restored on 26 May, after 88 days, but a tiered system dubbed 'Internet Pro' gives some users wider access than others.",
+    perspectives: [
+      { actor: "Iranian authorities", position: "Describe the restrictions as a temporary wartime security necessity; President Pezeshkian has said he opposes limiting citizens' access." },
+      { actor: "Iranian users, businesses and digital rights groups", position: "Say the blackouts crippled livelihoods and silenced reporting on the protests and the war, and criticise a 'two-tier internet' that favours elites." }
+    ],
+    keyFacts: [
+      "Most Iranians spent close to two-thirds of 2026 offline by early April, counting the January and wartime blackouts (Al Jazeera)."
+    ],
+    sources: [
+      { title: "Frustration grows as Iran's wartime internet shutdown breaks grim record", publisher: "Al Jazeera", url: "https://www.aljazeera.com/news/2026/4/5/frustration-grows-as-irans-wartime-internet-shutdown-breaks-grim-record", date: "2026-04-05" },
+      { title: "Iran partially restores internet access after months-long shutdown (AFP)", publisher: "Khaleej Times", url: "https://www.khaleejtimes.com/world/mena/iran-partially-restores-internet-access-after-months-long-shutdown-2", date: "2026-05-26" },
+      { title: "From war to sovereignty: the normalization of tiered internet in Iran", publisher: "IODA, Georgia Tech", url: "https://ioda.inetintel.cc.gatech.edu/reports/from-war-to-sovereignty-the-normalization-of-tiered-internet-in-iran/", date: "2026-04" },
+      { title: "A nation cut off: Iran's internet blackout leaves citizens offline while elites stay connected", publisher: "The New Arab", url: "https://www.newarab.com/features/iran-two-tier-internet-cuts-citizens-elites-stay-online", date: "2026-05-11" }
+    ],
+    related: ["iran-war-2026", "iran-woman-life-freedom", "internet-shutdowns"],
+    verified: true,
+    lastReviewed: "2026-11-28"
+  },
+  {
+    id: "australia-under16-social-media",
+    layer: "geopolitics",
+    tags: ["digital"],
+    type: "Platform regulation",
+    title: "Australia's under-16 social media ban and its imitators",
+    countries: ["036", "458", "250", "208", "724"],
+    coords: [149.13, -35.28],
+    since: "10 Dec 2025",
+    status: "In force; others drafting similar laws",
+    summary: "On 10 December 2025 Australia became the first country to require platforms such as TikTok, Instagram, Facebook, Snapchat and YouTube to stop under-16s from holding accounts, with fines of up to A$50 million. About 4.7 million accounts were deactivated or restricted in the first weeks, but the eSafety regulator later raised 'significant concerns' about compliance by five major platforms. France, Denmark, Spain and Malaysia are among the countries moving toward similar limits, and the European Parliament has voted for an under-16 threshold.",
+    perspectives: [
+      { actor: "Australian government and child-safety advocates", position: "Say the ban protects children's mental health and gives families power back from tech companies." },
+      { actor: "Digital rights and youth advocates", position: "Warn about privacy risks of age verification, easy workarounds and cutting young people off from online communities and political expression." },
+      { actor: "Platforms", position: "Have complied in part while arguing that age checks are hard to enforce and that responsibility should be shared with app stores and parents." }
+    ],
+    keyFacts: [],
+    sources: [
+      { title: "Australia enforces social media ban for under-16s as other jurisdictions consider similar legislation", publisher: "International Bar Association", url: "https://www.ibanet.org/Australia-enforces-social-media-ban-for-under-16s", date: "2026-01-09" },
+      { title: "Early lessons from Australia's teen social media ban for the rest of the world", publisher: "Tech Policy Press", url: "https://techpolicy.press/early-lessons-from-australias-teen-social-media-ban-for-the-rest-of-the-world", date: "2026-04-01" },
+      { title: "Australia threatens legal action over under-16 social media ban breaches", publisher: "PetaPixel", url: "https://petapixel.com/2026/03/31/australia-threatens-legal-action-over-under-16-social-media-ban-breaches", date: "2026-03-31" }
+    ],
+    related: ["malaysia-politics"],
     verified: true,
     lastReviewed: "2026-11-28"
   }
