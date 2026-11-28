@@ -306,7 +306,7 @@
     try { localStorage.setItem("tgp-palette", p); } catch (_) { /* storage unavailable */ }
   };
   $("palette").addEventListener("change", (ev) => setPalette(ev.target.value));
-  setPalette(document.documentElement.dataset.palette || "signal");
+  setPalette(document.documentElement.dataset.palette || "noir");
   svg.on("click", (ev) => { if (ev.target.tagName === "path" && ev.target.classList.contains("sphere")) { state.country = null; render(); } });
 
   function fromHash() {

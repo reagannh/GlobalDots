@@ -81,12 +81,12 @@
   --font-head: "Space Grotesk", "IBM Plex Sans", sans-serif; --font-data: "JetBrains Mono", ui-monospace, monospace;
   --chip-radius: 2px; --title-transform: uppercase; --title-fill: #0a0a0a;
 }
-/* Minimal dark: black, greys + bright accents */
+/* Minimal dark (default): black and greys, gold for conflicts only */
 :root[data-palette=noir] {
   color-scheme: dark;
   --bg: #0a0a0a; --sea: #0a0a0a; --land: #1a1a1a; --land-hi: #2a2a2a; --land-hover: #363636; --land-sel: #444444;
-  --grat: #161616; --border: #5c5c5c; --ink: #f2f2f2; --muted: #9a9a9a; --panel: #0f0f0f; --line: #242424;
-  --conflict: #ff453a; --geopolitics: #3fa9ff; --economy: #30e0a1; --activism: #ffd60a; --warn: #ffd60a; --focus: #ffd60a;
+  --grat: #141414; --border: #4a4a4a; --ink: #f2f2f2; --muted: #9a9a9a; --panel: #0f0f0f; --line: #242424;
+  --conflict: #e8b84a; --geopolitics: #ffffff; --economy: #9e9e9e; --activism: #d4d4d4; --warn: #e8b84a; --focus: #e8b84a;
   --map-bg: #0a0a0a;
   --border-opacity: 1; --pin-glow: none;
   --font-head: "Space Grotesk", "IBM Plex Sans", sans-serif; --font-data: "JetBrains Mono", ui-monospace, monospace;
@@ -258,3 +258,6 @@ dialog .close { float: right; width: 44px; height: 44px; font-size: 24px; backgr
   .facts { grid-template-columns: minmax(0, 1fr) }
   .facts dt { margin-top: 6px }
 }
+
+:root[data-palette=noir] .pin { stroke: #0a0a0a; stroke-width: 1.2 }
+:root[data-palette=noir] .pin.unverified { stroke-width: 2 }
