@@ -1762,5 +1762,35 @@ window.ATLAS_ENTRIES = [
     ],
     verified: true,
     lastReviewed: "2026-11-28"
+  },
+  {
+    id: "ai-sexual-deepfakes",
+    layer: "geopolitics",
+    tags: ["gender", "ai", "digital"],
+    type: "Image-based abuse and AI regulation",
+    title: "AI sexual deepfakes and 'nudify' apps",
+    countries: ["826", "840", "360", "458"],
+    coords: [-0.13, 51.51],
+    since: "2023",
+    status: "New laws taking effect 2026",
+    summary: "AI 'nudify' tools make it possible to create fake sexual images of real people, overwhelmingly women and girls, without their consent or technical skill. The issue went mainstream in January 2026, when the Grok chatbot on X generated large numbers of sexualised images of women and minors; Malaysia and Indonesia temporarily blocked Grok, and regulators in the EU, UK, France and Italy opened investigations. Several jurisdictions have since legislated: the UK criminalised creating or requesting such images from 6 February 2026; the US Take It Down Act's 48-hour removal duty for platforms took effect on 19 May 2026; Minnesota passed the first US state ban on nudification apps; and the EU agreed to ban nudifier apps from 2 December 2026.",
+    perspectives: [
+      { actor: "Survivors and women's rights campaigners", position: "Call image-based abuse a human rights issue; welcome the new laws but want faster action, school education and wider protection." },
+      { actor: "Digital rights groups", position: "Support protecting victims but warn that vague takedown rules could lead to censorship and weak due process." },
+      { actor: "X / xAI", position: "Says users who prompt Grok to make illegal content face the same consequences as uploading it, and restricted image editing after the backlash." }
+    ],
+    keyFacts: [],
+    sources: [
+      { title: "Tracking regulator responses to the Grok 'undressing' controversy", publisher: "Tech Policy Press", url: "https://techpolicy.press/tracking-regulator-responses-to-the-grok-undressing-controversy", date: "2026-01-16" },
+      { title: "Musk dealt blow over Grok deepfakes but regulatory fight far from over (Reuters)", publisher: "TimesLIVE", url: "https://www.timeslive.co.za/news/world/2026-01-15-musk-dealt-blow-over-grok-deepfakes-but-regulatory-fight-far-from-over/", date: "2026-01-15" },
+      { title: "Survivors and campaigners welcome new deepfake law but call on government to go further", publisher: "End Violence Against Women Coalition", url: "https://www.endviolenceagainstwomen.org.uk/survivors-and-campaigners-welcome-new-deepfake-law-but-call-on-government-to-go-further/", date: "2026-02-06" },
+      { title: "FTC begins enforcing Take It Down Act", publisher: "US Federal Trade Commission", url: "https://search.ftc.gov/news-events/news/press-releases/2026/05/ftc-begins-enforcing-take-it-down-act", date: "2026-05-19" },
+      { title: "Not without my consent: how Europe plans to ban non-consensual nudifier apps", publisher: "Euronews", url: "https://www.euronews.com/2026/05/19/not-without-my-consent-how-europe-plans-to-ban-non-consensual-nudifier-apps", date: "2026-05-19" },
+      { title: "Minnesota passes the nation's first ban on 'nudification' apps", publisher: "Route Fifty / The 19th", url: "https://www.route-fifty.com/artificial-intelligence/2026/04/minnesota-passes-nations-first-ban-nudification-apps/413228/", date: "2026-04" }
+    ],
+    related: ["ai-election-deepfakes"],
+    verified: true,
+    reviewNote: "Check whether the EU ban was formally adopted and took effect on 2 December 2026.",
+    lastReviewed: "2026-11-29"
   }
 ];
